@@ -983,11 +983,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794068824,
-        "narHash": "sha256-Dn8aRaHklligUBKcSaicKt7RxqDw2JLB4Yl+vSRbXG4=",
+        "lastModified": 1795922635,
+        "narHash": "sha256-KeKLKUufBiPh4SKdw5LNXlbYw59/X46de8G13qd6pYE=",
         "ref": "refs/heads/main",
-        "rev": "eed3600927294be0619ef4ab7ee3eb8a97ff9b55",
-        "revCount": 31,
+        "rev": "6e7520819be25d77628e917304cef9fe9b1e2629",
+        "revCount": 36,
         "type": "git",
         "url": "https://git.marcel.cool/z39znYAkBEASv5SXaMGoFXFTYZwhn.git"
       },

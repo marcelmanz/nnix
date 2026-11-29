@@ -51,11 +51,15 @@ in {
   '';
 
   systemd.user.services.radicle-node = {
-    Unit.Description = "Radicle node";
+    Unit = {
+      Description = "Radicle node";
+      StartLimitIntervalSec = 0;
+    };
     Service = {
-      ExecStart = "${pkgs.radicle-node}/bin/radicle-node";
+      ExecStart = "${pkgs.radicle-node}/bin/radicle-node --force";
       Environment = ["PATH=${pkgs.lib.makeBinPath [pkgs.git]}" "RUST_LOG=info"];
       Restart = "on-failure";
+      RestartSec = "10s";
     };
     Install.WantedBy = ["default.target"];
   };
