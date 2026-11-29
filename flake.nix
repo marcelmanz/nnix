@@ -99,7 +99,7 @@
     };
     resona.url = "git+https://codeberg.org/marcelmanz/resona";
     bitpr = {
-      url = "git+https://git.marcel.cool/z4Z6nPHxsUqNaf4M4RhbMrrhRmvEE.git";
+      url = "git+https://git.marcel.cool/bitpr.git";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.crane.follows = "crane";
       inputs.fenix.follows = "fenix";
