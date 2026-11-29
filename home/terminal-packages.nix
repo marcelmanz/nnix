@@ -33,7 +33,7 @@ with pkgs; [
   beets
   bind
   biome
-  bitpr
+  prq
   bkt
   bluetuith
   bottom

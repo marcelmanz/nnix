@@ -1,31 +1,5 @@
 {
   "nodes": {
-    "bitpr": {
-      "inputs": {
-        "crane": [
-          "crane"
-        ],
-        "fenix": [
-          "fenix"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795987584,
-        "narHash": "sha256-wOtjtFawD6MGi2qJ1NN/dbktaZofeqredtcXliBbUHM=",
-        "ref": "refs/heads/main",
-        "rev": "e29bfab2fded4d107dc50243a6b9bd59df014582",
-        "revCount": 138,
-        "type": "git",
-        "url": "https://git.marcel.cool/bitpr.git"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://git.marcel.cool/bitpr.git"
-      }
-    },
     "brave-origin-channels": {
       "inputs": {
         "nixpkgs": [
@@ -996,6 +970,32 @@
         "url": "https://git.marcel.cool/z39znYAkBEASv5SXaMGoFXFTYZwhn.git"
       }
     },
+    "prq": {
+      "inputs": {
+        "crane": [
+          "crane"
+        ],
+        "fenix": [
+          "fenix"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795989196,
+        "narHash": "sha256-sEnGbTJkstLXgAmRTIb8l5T9UDQ++FX/9QzGB5JRDgc=",
+        "ref": "refs/heads/main",
+        "rev": "6759d4a29be8818a5c888c699bf08a1ccd236cbc",
+        "revCount": 141,
+        "type": "git",
+        "url": "https://git.marcel.cool/prq.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.marcel.cool/prq.git"
+      }
+    },
     "psysonic": {
       "inputs": {
         "nixpkgs": "nixpkgs_9"
@@ -1064,7 +1064,6 @@
     },
     "root": {
       "inputs": {
-        "bitpr": "bitpr",
         "brave-origin-channels": "brave-origin-channels",
         "cliflux": "cliflux",
         "crane": "crane",
@@ -1090,6 +1089,7 @@
         "openlogi": "openlogi",
         "pir": "pir",
         "projectw": "projectw",
+        "prq": "prq",
         "psysonic": "psysonic",
         "reedline-bash": "reedline-bash",
         "resona": "resona",

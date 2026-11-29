@@ -6,7 +6,7 @@
 }: let
   # Radicle repo ID without `rad:` -> Codeberg repo that has the mirror's deploy key.
   mirrors = {
-    z4Z6nPHxsUqNaf4M4RhbMrrhRmvEE = "ssh://git@codeberg.org/marcelmanz/bitpr.git";
+    z4Z6nPHxsUqNaf4M4RhbMrrhRmvEE = "ssh://git@codeberg.org/marcelmanz/prq.git";
   };
   storage = rid: "/var/lib/radicle/storage/${rid}";
 in {
