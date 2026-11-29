@@ -493,8 +493,9 @@ in {
               "/api/" = httpdLocation;
               "/raw/" = httpdLocation;
               "~ ^/[^/]+\\.git(/|$)" = httpdLocation;
-              # git.marcel.cool/<repo name> redirects to that repo.
+              # git.marcel.cool/<repo name> redirects to that repo, for repos I'm a delegate of.
               "~ ^/[^/.]+$".extraConfig = ''
+                set $radicle_owner "did:key:z6MkjaayU3LXnyyeA2LQ5BnNN98bECs1BcQMSszTEPL59y18";
                 js_import short_links from ${./radicle/short-links.js};
                 js_content short_links.redirect;
                 limit_req zone=radicle burst=50 nodelay;

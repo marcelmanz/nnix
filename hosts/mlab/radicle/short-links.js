@@ -4,7 +4,11 @@ async function redirect(r) {
   if (reply.status === 200) {
     const repo = JSON.parse(reply.responseText).find((repo) => {
       const project = repo.payloads["xyz.radicle.project"];
-      return project && project.data.name === name;
+      return (
+        project &&
+        project.data.name === name &&
+        repo.delegates.some((delegate) => delegate.id === r.variables.radicle_owner)
+      );
     });
     if (repo) {
       const host = r.variables.host;
