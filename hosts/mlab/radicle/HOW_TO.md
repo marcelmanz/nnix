@@ -15,6 +15,7 @@ https://git.marcel.cool and served to peers on `ssh.marcel.cool:8776`.
 | ---------------------------- | ------------------------------------------------------------ |
 | `default.nix`                | radicle-node + radicle-httpd (port from `proxy.nix`)         |
 | `default.nix`                | radicle-search + Meilisearch, repo search on git.marcel.cool |
+| `codeberg-mirror.nix`        | pushes canonical branches and tags to Codeberg mirrors       |
 | `radicle.pub`                | node public key                                              |
 | `secrets/ssh.yaml`           | `radicle_node_key`, the node private key (sops)              |
 | `../proxy.nix`               | `git.marcel.cool`: explorer UI + httpd API/git routes        |
@@ -54,6 +55,28 @@ git remote set-url --add --push origin "$(git remote get-url --push rad)"
 ```
 
 Clone over HTTPS: `git clone https://git.marcel.cool/<rid-without-rad:>.git`
+
+## Mirror a repo to Codeberg
+
+1. `radit` to seed it on mlab.
+2. Add the mirror's public key to the Codeberg repo as a deploy key with
+   write access:
+
+   ```sh
+   sops decrypt --extract '["radicle_codeberg_mirror_key"]' secrets/mlab.yaml \
+     | ssh-keygen -y -f /dev/stdin
+   ```
+
+3. Add the repo to `mirrors` in `codeberg-mirror.nix` and deploy.
+
+To mirror tags too, make them canonical once per repo:
+
+```sh
+rad id update --title "Make tags canonical" \
+  --payload xyz.radicle.crefs rules '{"refs/tags/*": {"threshold": 1, "allow": "delegates"}}'
+```
+
+Logs: `journalctl -u radicle-codeberg-mirror`.
 
 ## Day to day
 
