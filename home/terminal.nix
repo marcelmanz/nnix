@@ -270,6 +270,7 @@ in {
       ".bash-preexec.sh".source = link "${dots}/.bash-preexec.sh";
       ".config/starship.toml".source = link "${dots}/.config/starship.toml";
       ".config/shellcheckrc".source = link "${dots}/.config/shellcheckrc";
+      ".config/bitpr/config.toml".source = link "${dots}/.config/bitpr/config.toml";
       ".local/bin/clipfile" = {
         source = link "${dots}/scripts/clipfile";
         force = true;

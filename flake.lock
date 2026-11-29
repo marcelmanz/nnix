@@ -13,11 +13,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795961811,
-        "narHash": "sha256-rAlfytCNXELL6e+ZOTpsdBw5YqJa5CElk0/i27aSiHA=",
+        "lastModified": 1795987584,
+        "narHash": "sha256-wOtjtFawD6MGi2qJ1NN/dbktaZofeqredtcXliBbUHM=",
         "ref": "refs/heads/main",
-        "rev": "196c5a2d12c90941335cbf9672dda3fe4c43fde2",
-        "revCount": 112,
+        "rev": "e29bfab2fded4d107dc50243a6b9bd59df014582",
+        "revCount": 138,
         "type": "git",
         "url": "https://git.marcel.cool/bitpr.git"
       },
