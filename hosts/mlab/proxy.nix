@@ -396,6 +396,7 @@ in {
   services.nginx = {
     enable = true;
     clientMaxBodySize = "0";
+    additionalModules = [pkgs.nginxModules.njs];
 
     appendHttpConfig = ''
       limit_req_zone $binary_remote_addr zone=webcam:10m rate=10r/m;
@@ -485,11 +486,20 @@ in {
           base
           // {
             root = explorer;
+            # The repo list that short-links.js reads is too big for the default subrequest buffer.
+            extraConfig = "subrequest_output_buffer_size 1m;";
             locations = {
               "/".tryFiles = "$uri $uri/ /index.html";
               "/api/" = httpdLocation;
               "/raw/" = httpdLocation;
               "~ ^/[^/]+\\.git(/|$)" = httpdLocation;
+              # git.marcel.cool/<repo name> redirects to that repo.
+              "~ ^/[^/.]+$".extraConfig = ''
+                js_import short_links from ${./radicle/short-links.js};
+                js_content short_links.redirect;
+                limit_req zone=radicle burst=50 nodelay;
+                limit_req_status 429;
+              '';
             };
           };
 

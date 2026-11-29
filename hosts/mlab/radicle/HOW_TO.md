@@ -56,6 +56,8 @@ git remote set-url --add --push origin "$(git remote get-url --push rad)"
 
 Clone over HTTPS: `git clone https://git.marcel.cool/<rid-without-rad:>.git`
 
+Short link to a repo page: `https://git.marcel.cool/<repo name>`
+
 ## Mirror a repo to Codeberg
 
 1. `radit` to seed it on mlab.
