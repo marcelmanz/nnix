@@ -151,6 +151,25 @@ in {
     };
   };
 
+  systemd.user.services.pyprland = {
+    Unit = {
+      Description = "Pyprland Hyprland extensions daemon";
+      After = ["graphical-session.target"];
+      PartOf = ["graphical-session.target"];
+    };
+
+    Install = {
+      WantedBy = ["graphical-session.target"];
+    };
+
+    Service = {
+      ExecStart = "${pkgs.pyprland}/bin/pypr";
+      Restart = "always";
+      RestartSec = 1;
+      KillMode = "process";
+    };
+  };
+
   programs.firefox = {
     enable = true;
 
