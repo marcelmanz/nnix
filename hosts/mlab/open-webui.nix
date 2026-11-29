@@ -31,6 +31,9 @@ in {
       ENABLE_SIGNUP = "False";
       DEFAULT_USER_ROLE = "pending";
 
+      ENABLE_OLLAMA_API = "True";
+      OLLAMA_BASE_URL = "http://127.0.0.1:${toString config.services.ollama.port}";
+
       ENABLE_OPENAI_API = "True";
       OPENAI_API_BASE_URLS = "${synthetic.baseUrl};${hfRouter}/v1";
       OPENAI_API_CONFIGS = builtins.toJSON {
@@ -55,6 +58,20 @@ in {
       ENABLE_WEB_SEARCH = "True";
       WEB_SEARCH_ENGINE = "searxng";
       SEARXNG_QUERY_URL = "http://127.0.0.1:${toString services.searxng.port}/search?q=<query>";
+
+      DEFAULT_MODEL_PARAMS = builtins.toJSON {
+        function_calling = "native";
+        think = false;
+        num_batch = 256;
+      };
+      TASK_MODEL_PARAMS = builtins.toJSON {
+        think = false;
+        num_batch = 256;
+        max_tokens = 1000;
+      };
+      DEFAULT_MODEL_METADATA = builtins.toJSON {
+        defaultFeatureIds = ["web_search"];
+      };
     };
   };
 }

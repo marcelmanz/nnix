@@ -8,5 +8,6 @@
     ./prowlarr.nix
     ./chaptarr.nix
     ./unpackerr.nix
+    ./spanish-profile.nix
   ];
 }

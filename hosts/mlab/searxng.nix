@@ -29,6 +29,13 @@
       search = {
         formats = ["html" "json"]; # openwebui requires json output
       };
+
+      engines = [
+        {
+          name = "brave";
+          disabled = true;
+        }
+      ];
     };
   };
 }
