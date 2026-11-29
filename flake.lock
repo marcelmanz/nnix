@@ -13,17 +13,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1795961058,
-        "narHash": "sha256-k/G/iZ4eIejtUpDXEYBV6k0yFd1aTGqQ3KdjXoi+wFA=",
+        "lastModified": 1795961811,
+        "narHash": "sha256-rAlfytCNXELL6e+ZOTpsdBw5YqJa5CElk0/i27aSiHA=",
         "ref": "refs/heads/main",
-        "rev": "4b0ce596447dd3cec2eb5b5b6740a581d490f7a0",
-        "revCount": 108,
+        "rev": "196c5a2d12c90941335cbf9672dda3fe4c43fde2",
+        "revCount": 112,
         "type": "git",
-        "url": "https://codeberg.org/marcelmanz/bitpr"
+        "url": "https://git.marcel.cool/z4Z6nPHxsUqNaf4M4RhbMrrhRmvEE.git"
       },
       "original": {
         "type": "git",
-        "url": "https://codeberg.org/marcelmanz/bitpr"
+        "url": "https://git.marcel.cool/z4Z6nPHxsUqNaf4M4RhbMrrhRmvEE.git"
       }
     },
     "brave-origin-channels": {
