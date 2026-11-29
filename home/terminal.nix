@@ -106,6 +106,10 @@ in {
   programs.direnv = {
     enable = true;
     nix-direnv.enable = true;
+    stdlib = ''
+      eval "$(declare -f use_flake | sed '1s/use_flake/_nix_direnv_use_flake/')"
+      use_flake() { local keep_shell=$SHELL; _nix_direnv_use_flake "$@"; export SHELL=$keep_shell; }
+    '';
   };
 
   programs.rbw = {

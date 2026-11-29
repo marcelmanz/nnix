@@ -58,6 +58,7 @@ in {
       ENABLE_WEB_SEARCH = "True";
       WEB_SEARCH_ENGINE = "searxng";
       SEARXNG_QUERY_URL = "http://127.0.0.1:${toString services.searxng.port}/search?q=<query>";
+      WEB_FETCH_MAX_CONTENT_LENGTH = "8000";
 
       DEFAULT_MODEL_PARAMS = builtins.toJSON {
         function_calling = "native";

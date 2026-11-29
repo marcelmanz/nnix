@@ -13,11 +13,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795799837,
-        "narHash": "sha256-Rpx1MhkuNeLVSCAoj9ZhXTdC5//jzOu6j1uJGIHUmZ0=",
+        "lastModified": 1795808043,
+        "narHash": "sha256-VhWW9xcBPHXWATGv3YNMJkh0G8Zmo4k46phbbroCUbI=",
         "ref": "refs/heads/main",
-        "rev": "90be61eb97214c69309cd8800a678fa141e77d63",
-        "revCount": 78,
+        "rev": "3d302b775023d843e410a23c917429ddda2d2ab8",
+        "revCount": 86,
         "type": "git",
         "url": "https://codeberg.org/marcelmanz/bitpr"
       },
