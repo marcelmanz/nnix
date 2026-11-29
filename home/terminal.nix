@@ -136,9 +136,10 @@ in {
         identityFile = "~/.ssh/github_ed25519";
         identitiesOnly = true;
       };
-      "bitbucket.org" = {
+      "bitbucket.org ssh.bitbucket.org" = {
         user = "git";
         identityFile = "~/.ssh/id_rsa_bitbucket";
+        identitiesOnly = true;
         logLevel = "ERROR";
       };
       "gitlab.com" = {
