@@ -19,7 +19,11 @@ in {
     vendorHash = "sha256-IWowYwcpP9AOPf+n5a5LD6f7hbPxyDBA6FB9X1IsbrE=";
   };
 
-  vikunja-nightly = prev.runCommand "vikunja-nightly" {meta.mainProgram = "vikunja";} ''
-    install -Dm755 ${inputs.vikunja-nightly}/vikunja-unstable-linux-amd64 $out/bin/vikunja
+  vikunja-nightly = prev.runCommand "vikunja-nightly" {
+    meta.mainProgram = "vikunja";
+    nativeBuildInputs = [final.unzip];
+  } ''
+    unzip -p ${inputs.vikunja-nightly} vikunja-unstable-linux-amd64 > vikunja
+    install -Dm755 vikunja $out/bin/vikunja
   '';
 }

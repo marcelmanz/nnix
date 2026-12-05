@@ -1308,13 +1308,12 @@
     "vikunja-nightly": {
       "flake": false,
       "locked": {
-        "lastModified": 1796084059,
-        "narHash": "sha256-ReUeOrToPgQUPMNONpZjDgVk6NiOnWD8H+wBXcyiKXs=",
-        "type": "tarball",
+        "narHash": "sha256-zLrL50GnbEx6puwSVIQdsVFGlkNgLRgcEJJ68WPHqEM=",
+        "type": "file",
         "url": "https://dl.vikunja.io/vikunja/unstable/vikunja-unstable-linux-amd64-full.zip"
       },
       "original": {
-        "type": "tarball",
+        "type": "file",
         "url": "https://dl.vikunja.io/vikunja/unstable/vikunja-unstable-linux-amd64-full.zip"
       }
     },

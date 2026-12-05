@@ -94,7 +94,7 @@
       flake = false;
     };
     vikunja-nightly = {
-      url = "https://dl.vikunja.io/vikunja/unstable/vikunja-unstable-linux-amd64-full.zip";
+      url = "file+https://dl.vikunja.io/vikunja/unstable/vikunja-unstable-linux-amd64-full.zip";
       flake = false;
     };
     resona.url = "git+https://codeberg.org/marcelmanz/resona";
