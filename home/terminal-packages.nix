@@ -147,6 +147,7 @@ with pkgs; [
   openssl
   optipng
   pamixer
+  pandoc
   parted
   pass-wayland
   passff-host

@@ -65,13 +65,38 @@ in {
   # with BlueZ when the ag role is present (hfp_hf alone is not enough).
   # REMEMBER: if the FiiO EH11 A2DP "Host is down" wedge returns, hfp_ag
   # in this roles line is the knob — drop it and XM4 loses the mic instead.
-  # Must be lua syntax for WirePlumber 0.4.x; the 0.5 monitor.bluez.properties
-  # form is silently ignored here.
-  xdg.configFile."wireplumber/bluetooth.lua.d/51-a2dp-only.lua".text = ''
-    bluez_monitor.properties["bluez5.roles"] = "[ a2dp_sink a2dp_source hfp_hf hfp_ag hsp_hs ]"
-    bluez_monitor.properties["bluez5.codecs"] = "[ ldac aac sbc_xq sbc ]"
-    bluez_monitor.properties["bluez5.enable-sbc-xq"] = true
-    bluez_monitor.properties["bluez5.enable-hw-volume"] = true
+  # Must be SPA-JSON for the nix WirePlumber 0.5 below; 0.4 lua files are
+  # silently ignored.
+  xdg.configFile."wireplumber/wireplumber.conf.d/51-a2dp-only.conf".text = ''
+    monitor.bluez.properties = {
+      bluez5.roles = [ a2dp_sink a2dp_source hfp_hf hfp_ag hsp_hs ]
+      bluez5.codecs = [ ldac aac sbc_xq sbc ]
+      bluez5.enable-sbc-xq = true
+      bluez5.enable-hw-volume = true
+    }
+  '';
+
+  xdg.configFile."systemd/user/pipewire.service.d/nix.conf".text = ''
+    [Service]
+    ExecStart=
+    ExecStart=${pkgs.pipewire}/bin/pipewire
+  '';
+  xdg.configFile."systemd/user/pipewire-pulse.service.d/nix.conf".text = ''
+    [Service]
+    ExecStart=
+    ExecStart=${pkgs.pipewire}/bin/pipewire-pulse
+  '';
+  xdg.configFile."systemd/user/filter-chain.service.d/nix.conf".text = ''
+    [Service]
+    ExecStart=
+    ExecStart=${pkgs.pipewire}/bin/pipewire -c filter-chain.conf
+  '';
+  xdg.configFile."systemd/user/wireplumber.service.d/nix.conf".text = ''
+    [Service]
+    ExecStart=
+    ExecStart=${pkgs.wireplumber}/bin/wireplumber
+    Environment=WIREPLUMBER_CONFIG_DIR=%h/.config/wireplumber:${pkgs.wireplumber}/share/wireplumber
+    Environment=WIREPLUMBER_DATA_DIR=${pkgs.wireplumber}/share/wireplumber
   '';
   # ponytail: also keep the broken 0.5-syntax file from coming back if some
   # other config layer re-adds it; roles lua above wins on conflict.
@@ -93,6 +118,64 @@ in {
     secrets.srht_ssh_key = {
       sopsFile = ../../secrets/ssh.yaml;
       path = "${config.home.homeDirectory}/.ssh/srht_ed25519";
+    };
+  };
+
+  systemd.user.services.fiio-a2dp-rescue = {
+    Unit = {
+      Description = "Connect A2DP when the FiiO EH11 reconnects with only HFP";
+      After = ["pipewire-pulse.service" "wireplumber.service"];
+    };
+
+    Install = {
+      WantedBy = ["default.target"];
+    };
+
+    Service = {
+      ExecStart = let
+        rescue = pkgs.writeShellApplication {
+          name = "bt-a2dp-rescue";
+          runtimeInputs = with pkgs; [pulseaudio systemd gawk gnugrep coreutils];
+          text = ''
+            mac="$1"
+            card="bluez_card.''${mac//:/_}"
+            device_path="/org/bluez/hci0/dev_''${mac//:/_}"
+            a2dp_sink_uuid=0000110b-0000-1000-8000-00805f9b34fb
+            last_attempt=0
+
+            card_block() {
+              pactl list cards | awk -v name="Name: $card" '/^Card #/ {p = 0} $0 ~ name"$" {p = 1} p'
+            }
+
+            missing_a2dp() {
+              local block
+              block=$(card_block)
+              [ -n "$block" ] && ! grep -qE 'a2dp-sink[a-z_-]*: .*available: yes' <<<"$block"
+            }
+
+            rescue() {
+              missing_a2dp || return 0
+              sleep 5
+              missing_a2dp || return 0
+              local now
+              now=$(date +%s)
+              ((now - last_attempt >= 30)) || return 0
+              last_attempt=$now
+              echo "$mac connected without A2DP, connecting it"
+              busctl call org.bluez "$device_path" org.bluez.Device1 ConnectProfile s "$a2dp_sink_uuid" || return 0
+              sleep 3
+              pactl set-card-profile "$card" a2dp-sink || true
+            }
+
+            rescue
+            pactl subscribe | while read -r event; do
+              case "$event" in *" on card "*) rescue ;; esac
+            done
+          '';
+        };
+      in "${rescue}/bin/bt-a2dp-rescue 40:ED:98:1F:08:BE";
+      Restart = "always";
+      RestartSec = "5s";
     };
   };
 

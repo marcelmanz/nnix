@@ -69,7 +69,8 @@ in {
     qbittorrent
     # radicle-desktop
     ripdrag
-    ladybird
+    # TODO: re-enable; upstream CameraServer now needs libyuv (see overlays/ladybird.nix).
+    # ladybird
     roboto
     roboto-mono
     roboto-serif
@@ -686,6 +687,8 @@ in {
     # ".config/mako/config".source = link "${dots}/.config/mako/config";
     ".config/ironbar/config.toml".source = link "${dots}/.config/ironbar/config.toml";
     ".config/ostui/config".source = link "${dots}/.config/ostui/config";
+    ".config/zathura/dark/zathurarc".source = link "${dots}/.config/zathura/dark/zathurarc";
+    ".config/zathura/light/zathurarc".source = link "${dots}/.config/zathura/light/zathurarc";
 
     # Firefox extension configs
     ".config/vimmatic/vimmatic.json".source = link "${dots}/.config/vimmatic/vimmatic.json";
