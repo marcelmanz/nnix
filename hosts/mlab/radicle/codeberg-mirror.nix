@@ -27,7 +27,7 @@ in {
       LoadCredential = "codeberg-key:${config.sops.secrets.radicle_codeberg_mirror_key.path}";
       ExecStart =
         lib.mapAttrsToList (
-          rid: url: "${lib.getExe pkgs.gitMinimal} -C ${storage rid} push --atomic --quiet ${url} refs/heads/*:refs/heads/* refs/tags/*:refs/tags/*"
+          rid: url: "${lib.getExe pkgs.gitMinimal} -C ${storage rid} push --atomic --quiet --force ${url} refs/heads/*:refs/heads/* refs/tags/*:refs/tags/*"
         )
         mirrors;
       ProtectSystem = "strict";
