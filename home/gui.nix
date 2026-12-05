@@ -69,7 +69,8 @@ in {
     qbittorrent
     # radicle-desktop
     ripdrag
-    ladybird
+    # TODO: re-enable; upstream CameraServer now needs libyuv (see overlays/ladybird.nix).
+    # ladybird
     roboto
     roboto-mono
     roboto-serif

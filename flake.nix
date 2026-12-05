@@ -169,6 +169,7 @@
           pi-coding-agent = pir.packages.${system}.pi;
         })
         (import ./overlays/pi-jiti-cache.nix)
+        (import ./overlays/hookup-jailbreak.nix)
         (final: prev: {nuit = nu-alias-converter.packages.${system}.default;})
         (import ./overlays/rust.nix {inherit pkgs crane inputs;})
         (final: prev: {hax = import ./packages/hax/package.nix {inherit pkgs;};})
