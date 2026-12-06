@@ -36,6 +36,24 @@
     stall on an unreachable resolver first. Wants systemd-resolved split DNS
     routing only ~marcel.cool to 192.168.1.140, scoped to the home connection.
 
+- [ ] Give the work laptop its own Radicle key
+  - It shares the NixOS key (z6MkjaayU3LXnyyeA2LQ5BnNN98bECs1BcQMSszTEPL59y18),
+    so both push to one namespace and the seeds reject the fork as
+    "diverged rad/sigrefs". NixOS keeps the key; on 2026-12-05 I aligned its
+    storage with mlab (sigrefs 8c77331).
+  - On work: `mv ~/.radicle/keys ~/.radicle/keys.shared-bak`, then `make hm`
+    (the radicleKey activation generates a fresh key; don't use `rad auth`, it
+    rewrites the nix-managed config.json), then
+    `systemctl --user restart radicle-node` and `rad self --did`.
+  - On NixOS, for each repo the laptop pushes to (prq first):
+    `rad id update --title "Add work laptop" --delegate <work-did> --threshold 1`
+    then `rad sync --announce`.
+  - On work, re-`rad clone` each repo, or point its push URL at the new NID:
+    `git remote set-url --push rad rad://<rid>/<new-nid>`.
+  - Keep `main` fast-forward between the two machines (pull before push): with
+    threshold 1 and two delegates a split `main` has no canonical head.
+  - Once it works, delete `~/.radicle/keys.shared-bak` on work.
+
 - [x] Setup a radio
 
 - [x] Setup an auto sync of bandcamp buys

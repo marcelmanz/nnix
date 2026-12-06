@@ -156,7 +156,6 @@
         (import ./overlays/mautrix-whatsapp.nix)
         (import ./overlays/hyprland-glaze-fix.nix)
         (import ./overlays/myna-font.nix {inherit inputs;})
-        (import ./overlays/authelia-pnpm-hash.nix)
         (import ./overlays/open-webui-mcp1.nix)
         (import ./overlays/ostui-vim.nix)
         (import ./overlays/vikunja.nix {inherit inputs;})

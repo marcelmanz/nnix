@@ -13,6 +13,7 @@
 
     settings = {
       PAPERLESS_URL = "https://paperless.marcel.cool";
+      PAPERLESS_ALLOWED_HOSTS = "paperless.marcel.cool,127.0.0.1,localhost";
       PAPERLESS_DBHOST = "/run/postgresql";
       PAPERLESS_DBNAME = "paperless";
       PAPERLESS_DBUSER = "paperless";
