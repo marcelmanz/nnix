@@ -234,6 +234,7 @@ with pkgs; [
   wlr-layout-ui
   wlr-randr
   wob
+  wifitui
   xan
   xlsx2csv
   yt-dlp

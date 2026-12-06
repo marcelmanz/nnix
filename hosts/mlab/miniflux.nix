@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   _lib,
   services,
   ...
@@ -16,6 +17,13 @@
     };
     adminCredentialsFile = config.sops.secrets.miniflux_admin_credentials.path;
   };
+
+  systemd.services.miniflux.serviceConfig.DynamicUser = lib.mkForce false;
+  users.users.miniflux = {
+    isSystemUser = true;
+    group = "miniflux";
+  };
+  users.groups.miniflux = {};
 
   sops.secrets."miniflux_admin_credentials" = {};
   sops.secrets."miniflux_api" = {};
