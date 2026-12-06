@@ -119,6 +119,10 @@
         owner = "dev";
         mode = "0400";
       };
+      "github_dev_token" = {
+        owner = "dev";
+        mode = "0400";
+      };
       "livekit_api_secret" = {};
       "livekit_api_key" = {};
       "mautrix_whatsapp_pickle_key" = {owner = "mautrix-whatsapp";};
@@ -642,6 +646,23 @@
     };
     users.dev = {
       imports = [./home.nix];
+      home.packages = [pkgs.prq];
+      home.file.".config/prq/config.toml".text = ''
+        inputs = ["~/clones/own"]
+        use_inputs = "fallback"
+
+        [[forge]]
+        id = "github"
+        kind = "github"
+        label = "gh"
+        token_command = "cat /run/secrets/github_dev_token"
+
+        [[forge]]
+        id = "codeberg"
+        kind = "gitea"
+        label = "cb"
+        token_command = "cat /run/secrets/codeberg_dev_token"
+      '';
       programs.ssh = {
         enable = true;
         enableDefaultConfig = false;

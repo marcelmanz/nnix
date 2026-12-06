@@ -8,6 +8,7 @@
   tvBoxMac = "70:68:71:f9:e9:e6";
   tvBoxRemote = "remote.living_room_xiao_mitv";
   tvBoxMediaPlayer = "media_player.living_room_xiao_mitv";
+  tvBoxRemoteConfigEntryId = "01M7AN2XXWT94PV7QF4J8M2YT5";
   xgimiHost = "192.168.1.206";
   xgimiKey = pkgs.writeShellApplication {
     name = "xgimi-key";
@@ -649,6 +650,13 @@ in {
     ];
     config = {
       default_config = {};
+      logger = {
+        default = "warning";
+        logs = {
+          "homeassistant.components.androidtv_remote" = "debug";
+          androidtvremote2 = "debug";
+        };
+      };
       homeassistant = {
         name = "Home";
         time_zone = config.time.timeZone;
@@ -673,6 +681,43 @@ in {
             {
               action = "switch.turn_on";
               target.entity_id = "switch.xiaomi_tv_box";
+            }
+          ];
+        }
+        {
+          alias = "Reload TV remote when box is up but remote is unavailable";
+          id = "tv_remote_reload_when_box_up";
+          mode = "single";
+          trigger = [
+            {
+              platform = "state";
+              entity_id = "binary_sensor.xiaomi_tv_box";
+              from = "off";
+              to = "on";
+            }
+            {
+              platform = "state";
+              entity_id = tvBoxRemote;
+              to = "unavailable";
+              for = "00:00:20";
+            }
+          ];
+          condition = [
+            {
+              condition = "state";
+              entity_id = "binary_sensor.xiaomi_tv_box";
+              state = "on";
+            }
+            {
+              condition = "state";
+              entity_id = tvBoxRemote;
+              state = "unavailable";
+            }
+          ];
+          action = [
+            {
+              action = "homeassistant.reload_config_entry";
+              data.entry_id = tvBoxRemoteConfigEntryId;
             }
           ];
         }

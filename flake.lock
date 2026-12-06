@@ -957,11 +957,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795922635,
-        "narHash": "sha256-KeKLKUufBiPh4SKdw5LNXlbYw59/X46de8G13qd6pYE=",
+        "lastModified": 1796582269,
+        "narHash": "sha256-wx0gHOBwTCbvxI5Va9rYcrXK7FqFO3SQPCLcrUmMK7I=",
         "ref": "refs/heads/main",
-        "rev": "6e7520819be25d77628e917304cef9fe9b1e2629",
-        "revCount": 36,
+        "rev": "725d9887a88507f4ab32e7c9035d93cc246a3d30",
+        "revCount": 37,
         "type": "git",
         "url": "https://git.marcel.cool/z39znYAkBEASv5SXaMGoFXFTYZwhn.git"
       },
@@ -983,11 +983,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796312905,
-        "narHash": "sha256-5cYw1utlecJiK68uxmHIl8prnR1SgPTqDj+HWOJ5pCM=",
+        "lastModified": 1796593286,
+        "narHash": "sha256-pWHWXRJKMR/uM0XNg6TwC8G3M5+lbSS16QspPL5spWI=",
         "ref": "refs/heads/main",
-        "rev": "c8f582c6251bdbb2142a299bb7d5fa6a55aa91cd",
-        "revCount": 191,
+        "rev": "c5ec164755837e8694328fe7aef8168758b44d04",
+        "revCount": 205,
         "type": "git",
         "url": "https://git.marcel.cool/prq.git"
       },
