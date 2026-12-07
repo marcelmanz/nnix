@@ -42,6 +42,75 @@
     log: ${stateDir}/native-ci.log
   '';
 
+  reportsUrl = "https://git.marcel.cool/ci";
+
+  commentOnPatches = pkgs.writeShellApplication {
+    name = "radicle-ci-comment";
+    runtimeInputs = [pkgs.coreutils pkgs.gnugrep pkgs.jq pkgs.radicle-node];
+    text = ''
+      seen=${stateDir}/comments
+      mkdir -p "$seen"
+
+      home=$(mktemp -d -p "$RUNTIME_DIRECTORY")
+      mkdir "$home/keys"
+      install -m 600 "$CREDENTIALS_DIRECTORY/node-key" "$home/keys/radicle"
+      cp ${config.services.radicle.publicKey} "$home/keys/radicle.pub"
+      cp ${config.services.radicle.configFile} "$home/config.json"
+      ln -s ${radHome}/storage "$home/storage"
+      ln -s ${radHome}/cobs "$home/cobs"
+      ln -s ${radHome}/node "$home/node"
+      export RAD_HOME=$home RAD_PASSPHRASE=
+
+      runs=$(${lib.getExe' pkgs.radicle-ci-broker "cibtool"} --db ${stateDir}/ci-broker.db run list --json)
+
+      jq -c '
+        map(select(.whence.Patch != null))
+        | sort_by(.timestamp)
+        | group_by(.whence.Patch.revision.id)
+        | map(last)
+        | .[]
+        | {
+            repo: .repo_id,
+            revision: .whence.Patch.revision.id,
+            commit: (.whence.Patch.commit[0:7]),
+            url: .adapter_info_url,
+            status: (
+              if .state == "running" then "running"
+              elif ((.result | tostring) | test("fail|error"; "i")) then "failed"
+              elif ((.result | tostring) | test("succe"; "i")) then "passed"
+              else (.state | tostring)
+              end
+            )
+          }
+      ' <<<"$runs" | while read -r run; do
+        revision=$(jq -r .revision <<<"$run")
+        status=$(jq -r .status <<<"$run")
+        state_file=$seen/$revision
+
+        if [ -f "$state_file" ] && [ "$(cut -d' ' -f1 "$state_file")" = "$status" ]; then
+          continue
+        fi
+
+        repo=$(jq -r .repo <<<"$run")
+        commit=$(jq -r .commit <<<"$run")
+        link=$(jq -r .url <<<"$run")
+        if [ "$status" = running ]; then
+          link=${reportsUrl}/''${repo#rad:}.html
+        fi
+        message="CI $status on $commit: $link"
+
+        if [ -f "$state_file" ]; then
+          comment=$(cut -d' ' -f2 "$state_file")
+          rad patch comment "$revision" --repo "$repo" --edit "$comment" -m "$message" >/dev/null
+        else
+          output=$(rad patch comment "$revision" --repo "$repo" -m "$message")
+          comment=$(grep -oE '\b[0-9a-f]{7}\b' <<<"$output" | head -1)
+        fi
+        echo "$status $comment" >"$state_file"
+      done
+    '';
+  };
+
   runnerPackages = with pkgs; [
     bash
     coreutils
@@ -52,8 +121,10 @@
     gnused
     gnutar
     gzip
+    iproute2
     nix
     openssh
+    util-linux
     xz
   ];
 in {
@@ -88,6 +159,35 @@ in {
       TasksMax = 2048;
       CPUQuota = "800%";
       TimeoutStopSec = "30s";
+    };
+  };
+
+  systemd.services.radicle-ci-comment = {
+    description = "Comment Radicle CI results on patches";
+    after = ["radicle-node.service"];
+    wants = ["radicle-node.service"];
+    serviceConfig = {
+      Type = "oneshot";
+      User = "radicle";
+      Group = "radicle";
+      ExecStart = lib.getExe commentOnPatches;
+      LoadCredential = "node-key:${config.sops.secrets.radicle_node_key.path}";
+      RuntimeDirectory = "radicle-ci-comment";
+      RuntimeDirectoryMode = "0700";
+      StateDirectory = "radicle-ci";
+      ReadWritePaths = ["${radHome}/storage" "${radHome}/cobs"];
+      ProtectSystem = "strict";
+      ProtectHome = true;
+      PrivateTmp = true;
+      NoNewPrivileges = true;
+    };
+  };
+
+  systemd.timers.radicle-ci-comment = {
+    wantedBy = ["timers.target"];
+    timerConfig = {
+      OnBootSec = "2min";
+      OnUnitActiveSec = "30s";
     };
   };
 
