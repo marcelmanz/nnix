@@ -34,9 +34,8 @@
 }
 
 body {
-  max-width: 62rem;
-  margin: 0 auto;
-  padding: 2rem 1.25rem 4rem;
+  margin: 0;
+  padding: 2rem 2vw 4rem;
   background: var(--bg);
   color: var(--fg);
   font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
