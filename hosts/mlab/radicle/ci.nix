@@ -97,6 +97,8 @@
         if [ "$status" = running ]; then
           link=${reportsUrl}/''${repo#rad:}.html
         fi
+        # The explorer routes same-origin https links client-side; http forces a real page load.
+        link=''${link/#https:\/\//http:\/\/}
         message="CI $status on $commit: $link"
 
         if [ -f "$state_file" ]; then
