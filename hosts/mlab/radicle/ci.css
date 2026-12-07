@@ -101,3 +101,6 @@ body > div > blockquote:last-of-type pre { max-height: none; }
 body > div:first-of-type ul { list-style: none; padding-left: 0; }
 body > div:first-of-type li { margin: 0.1rem 0; }
 body > div:first-of-type li a code { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+
+.crumbs { margin-bottom: 1.2rem; font-size: 0.85rem; color: var(--muted); }
+.crumbs .sep { margin: 0 0.45rem; }
