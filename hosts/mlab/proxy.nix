@@ -488,6 +488,7 @@ in {
             extraConfig = "subrequest_output_buffer_size 1m;";
             locations = {
               "/".tryFiles = "$uri $uri/ /index.html";
+              "^~ /ci/".alias = "/var/lib/radicle-ci/reports/";
               "/api/" = httpdLocation;
               "/raw/" = httpdLocation;
               "~ \"^/z[1-9A-HJ-NP-Za-km-z]{20,}\\.git(/|$)\"" = httpdLocation // {priority = 900;};

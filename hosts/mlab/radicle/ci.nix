@@ -14,6 +14,7 @@
     db: ${stateDir}/ci-broker.db
     report_dir: ${stateDir}/reports
     queue_len_interval: 1min
+    update_job_cobs: false
     adapters:
       native:
         command: ${lib.getExe pkgs.radicle-native-ci}
@@ -36,7 +37,8 @@
   '';
 
   nativeConfig = pkgs.writeText "native-ci.yaml" ''
-    state: ${stateDir}/runs
+    state: ${stateDir}/reports/runs
+    base_url: https://git.marcel.cool/ci/runs
     log: ${stateDir}/native-ci.log
   '';
 
@@ -92,6 +94,6 @@ in {
   systemd.tmpfiles.rules = [
     "d ${stateDir}/home 0700 radicle radicle -"
     "d ${stateDir}/reports 0755 radicle radicle -"
-    "d ${stateDir}/runs 0755 radicle radicle -"
+    "d ${stateDir}/reports/runs 0755 radicle radicle -"
   ];
 }
