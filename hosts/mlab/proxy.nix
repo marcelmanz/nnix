@@ -493,6 +493,8 @@ in {
                 # The broker and native-ci pages have fixed inline styles; this adds a dark/light theme.
                 extraConfig = ''
                   sub_filter '</head>' '<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/ci-theme.css"></head>';
+                  sub_filter '<b>FAILURE</b>' '<b class="result failure">FAILURE</b>';
+                  sub_filter '<b>SUCCESS</b>' '<b class="result success">SUCCESS</b>';
                   sub_filter_once on;
                 '';
               };
