@@ -1,0 +1,91 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fafafa;
+  --fg: #1c1e21;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --row: #f3f4f6;
+  --code: #eef0f3;
+  --link: #2563eb;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --bad: #b91c1c;
+  --bad-bg: #fee2e2;
+  --run: #b45309;
+  --run-bg: #fef3c7;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115;
+    --fg: #e5e7eb;
+    --muted: #9ca3af;
+    --line: #272b33;
+    --row: #161920;
+    --code: #1b1f27;
+    --link: #7aa7ff;
+    --ok: #4ade80;
+    --ok-bg: #12301f;
+    --bad: #f87171;
+    --bad-bg: #3a1618;
+    --run: #fbbf24;
+    --run-bg: #33260b;
+  }
+}
+
+body {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+h1 { font-size: 1.6rem; margin: 0 0 1rem; }
+h2 { font-size: 1.1rem; margin: 2.2rem 0 0.8rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--line); }
+
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+ul { padding-left: 1.2rem; }
+li { margin: 0.2rem 0; }
+
+code, pre, span.who, span.run_id, span.adapter-run-id, span.broker-run-id, span.timestamp {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+code { padding: 0.1em 0.35em; border-radius: 4px; background: var(--code); font-size: 0.88em; }
+
+blockquote { margin: 0.6rem 0; }
+pre {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--code);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th { color: var(--muted); font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+th, td { padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--line); word-break: break-word; }
+tr:nth-child(even) { background: transparent; }
+tbody tr:hover, tr:hover td { background: var(--row); }
+
+span.adapter-run-id, span.broker-run-id, span.timestamp, span.job-cob-id { color: var(--muted); font-size: 0.78rem; }
+
+span.success, span.failure, span.unknown, .run-status span[class~="success"], .run-status span[class~="failure"], .run-status span[class~="running"] {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+span.success, .run-status span[class~="success"] { color: var(--ok); background: var(--ok-bg); }
+span.failure, .run-status span[class~="failure"] { color: var(--bad); background: var(--bad-bg); }
+span.running, .run-status span[class~="running"] { color: var(--run); background: var(--run-bg); }
+span.unknown { color: var(--muted); background: var(--row); }
+
+b { font-weight: 700; }

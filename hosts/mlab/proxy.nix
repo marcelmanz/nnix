@@ -488,7 +488,18 @@ in {
             extraConfig = "subrequest_output_buffer_size 1m;";
             locations = {
               "/".tryFiles = "$uri $uri/ /index.html";
-              "^~ /ci/".alias = "/var/lib/radicle-ci/reports/";
+              "^~ /ci/" = {
+                alias = "/var/lib/radicle-ci/reports/";
+                # The broker and native-ci pages have fixed inline styles; this adds a dark/light theme.
+                extraConfig = ''
+                  sub_filter '</head>' '<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="/ci-theme.css"></head>';
+                  sub_filter_once on;
+                '';
+              };
+              "= /ci-theme.css" = {
+                alias = ./radicle/ci.css;
+                extraConfig = "default_type text/css;";
+              };
               "/api/" = httpdLocation;
               "/raw/" = httpdLocation;
               "~ \"^/z[1-9A-HJ-NP-Za-km-z]{20,}\\.git(/|$)\"" = httpdLocation // {priority = 900;};
