@@ -6,7 +6,7 @@
 }: let
   meilisearchUrl = "http://127.0.0.1:${toString config.services.meilisearch.listenPort}";
 in {
-  imports = [./codeberg-mirror.nix];
+  imports = [./codeberg-mirror.nix ./ci.nix];
 
   sops.secrets."radicle_node_key".sopsFile = ../../../secrets/ssh.yaml;
   sops.secrets."meilisearch_master_key" = {};

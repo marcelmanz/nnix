@@ -591,6 +591,7 @@
       openssh.authorizedKeys.keys = [
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN7c4J3kFLiJYHqUh9zkybQu0pjOu8tyofUnsd67se9m mlab server key"
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIvff/camqPCFP3s0xfpjyMcw3y3V3/lEbh9Y1Q3Nj0M nix-on-droid@localhost"
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK+jACzICRHC3k1NbyBWCjDJ5rcca0SMCXML6tBCPyPI devlab"
       ];
     };
 
