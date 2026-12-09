@@ -60,3 +60,35 @@
 
 - [x] Setup SOPS properly
   - [x] Setup passwords for vps apps via sops
+
+- [ ] Give the work laptop its own Radicle key
+  - It shares this laptop's node ID (z6MkjaayU3LXnyyeA2LQ5BnNN98bECs1BcQMSszTEPL59y18),
+    so the mlab seed sees two live sessions for one node and resets the
+    laptop's as "conflicting session". Nothing syncs to git.marcel.cool and
+    `nix flake update prq` pins the old commit.
+  - The radicleKey activation in home/terminal.nix only generates a key when
+    ~/.radicle/keys/radicle is missing, so a copied key stays.
+  - On the work laptop: `rad self --nid` to confirm it matches.
+  - Then stop the node: `systemctl --user stop radicle-node`.
+  - Move the shared key and the node db aside:
+    `mv ~/.radicle/keys ~/.radicle/keys.shared-old`,
+    `mv ~/.radicle/node ~/.radicle/node.old`.
+  - Rebuild so the activation generates a new key, start the node, and check
+    `rad self --nid` is now different.
+  - Add the new ID as a delegate of the repos it should push to, with
+    `rad id update` from the main laptop. Without it, it can only open
+    patches.
+  - Check `rad sync status` in the prq repo for forked sigrefs from the time
+    both machines used one ID.
+  - Back on the main laptop: confirm no "Closing conflicting session" lines in
+    `ssh mlab journalctl -u radicle-node`, run `rad sync --announce`, and
+    check `git ls-remote https://git.marcel.cool/prq.git main` shows the
+    latest commit. Then `nixu prq`.
+- [ ] Close the Radicle connection before suspend on the main laptop
+  - After a resume the node reconnects while the seed still holds the old
+    session, so it gets reset as a conflict until the seed times it out.
+  - Add a system unit to the laptop's host config that stops the user's
+    radicle-node before sleep.target and starts it after resume.
+  - Untested sketch: oneshot with RemainAfterExit, wantedBy and before
+    sleep.target, ExecStart `systemctl --user -M marcel@ stop radicle-node`,
+    ExecStop the same with start. Check the stop runs before suspend.
