@@ -45,11 +45,22 @@
     (the radicleKey activation generates a fresh key; don't use `rad auth`, it
     rewrites the nix-managed config.json), then
     `systemctl --user restart radicle-node` and `rad self --did`.
-  - On NixOS, for each repo the laptop pushes to (prq first):
-    `rad id update --title "Add work laptop" --delegate <work-did> --threshold 1`
+  - The node refuses to start until `~/.radicle/node/fingerprint` is moved
+    aside too (it caches the old key's fingerprint).
+  - [x] Done on work 2026-12-09: new DID
+    did:key:z6MkenGiFhswhDk6F8oMiX6TAikepwHez3myZyYmva6JGXQ8, node running.
+    Old node db and fingerprint are in `~/.radicle/node/*.old` and
+    `fingerprint.shared-old`.
+  - [ ] Next, on NixOS, for each repo the laptop pushes to (prq first):
+    `rad id update --title "Add work laptop" --delegate did:key:z6MkenGiFhswhDk6F8oMiX6TAikepwHez3myZyYmva6JGXQ8 --threshold 1`
     then `rad sync --announce`.
-  - On work, re-`rad clone` each repo, or point its push URL at the new NID:
+  - [ ] Then on work, re-`rad clone` each repo, or point its push URL at the
+    new NID (z6MkenGiFhswhDk6F8oMiX6TAikepwHez3myZyYmva6JGXQ8):
     `git remote set-url --push rad rad://<rid>/<new-nid>`.
+  - [ ] Check `ssh mlab journalctl -u radicle-node` has no "Closing
+    conflicting session" lines, and that
+    `git ls-remote https://git.marcel.cool/prq.git main` shows the latest
+    commit. Then `nixu prq`.
   - Keep `main` fast-forward between the two machines (pull before push): with
     threshold 1 and two delegates a split `main` has no canonical head.
   - Once it works, delete `~/.radicle/keys.shared-bak` on work.
