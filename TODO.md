@@ -51,16 +51,22 @@
     did:key:z6MkenGiFhswhDk6F8oMiX6TAikepwHez3myZyYmva6JGXQ8, node running.
     Old node db and fingerprint are in `~/.radicle/node/*.old` and
     `fingerprint.shared-old`.
-  - [ ] Next, on NixOS, for each repo the laptop pushes to (prq first):
+  - [x] Done on NixOS 2026-12-09 for prq: work laptop added as a delegate
+    with threshold 1, and `rad sync --announce` synced it to the seed.
+  - [ ] Same on NixOS for every other repo the work laptop pushes to:
     `rad id update --title "Add work laptop" --delegate did:key:z6MkenGiFhswhDk6F8oMiX6TAikepwHez3myZyYmva6JGXQ8 --threshold 1`
     then `rad sync --announce`.
   - [ ] Then on work, re-`rad clone` each repo, or point its push URL at the
     new NID (z6MkenGiFhswhDk6F8oMiX6TAikepwHez3myZyYmva6JGXQ8):
     `git remote set-url --push rad rad://<rid>/<new-nid>`.
-  - [ ] Check `ssh mlab journalctl -u radicle-node` has no "Closing
-    conflicting session" lines, and that
-    `git ls-remote https://git.marcel.cool/prq.git main` shows the latest
-    commit. Then `nixu prq`.
+  - [x] Done 2026-12-09: the seed and Codeberg serve the latest prq commit
+    (ba4cd7b), and `nixu prq` moved the flake input to it.
+  - [ ] Commit flake.lock, then rebuild on NixOS and on work to get `A`, `:`
+    and `T` from the new prq.
+  - [ ] In a day or two, check `ssh mlab journalctl -u radicle-node` has no
+    repeated "Closing conflicting session" lines for either laptop's ID. One
+    for z6MkrLMM... at 04:22 on 2026-12-09 is not either laptop, ignore it
+    unless it repeats.
   - Keep `main` fast-forward between the two machines (pull before push): with
     threshold 1 and two delegates a split `main` has no canonical head.
   - Once it works, delete `~/.radicle/keys.shared-bak` on work.
@@ -72,32 +78,10 @@
 - [x] Setup SOPS properly
   - [x] Setup passwords for vps apps via sops
 
-- [ ] Give the work laptop its own Radicle key
-  - It shares this laptop's node ID (z6MkjaayU3LXnyyeA2LQ5BnNN98bECs1BcQMSszTEPL59y18),
-    so the mlab seed sees two live sessions for one node and resets the
-    laptop's as "conflicting session". Nothing syncs to git.marcel.cool and
-    `nix flake update prq` pins the old commit.
-  - The radicleKey activation in home/terminal.nix only generates a key when
-    ~/.radicle/keys/radicle is missing, so a copied key stays.
-  - On the work laptop: `rad self --nid` to confirm it matches.
-  - Then stop the node: `systemctl --user stop radicle-node`.
-  - Move the shared key and the node db aside:
-    `mv ~/.radicle/keys ~/.radicle/keys.shared-old`,
-    `mv ~/.radicle/node ~/.radicle/node.old`.
-  - Rebuild so the activation generates a new key, start the node, and check
-    `rad self --nid` is now different.
-  - Add the new ID as a delegate of the repos it should push to, with
-    `rad id update` from the main laptop. Without it, it can only open
-    patches.
-  - Check `rad sync status` in the prq repo for forked sigrefs from the time
-    both machines used one ID.
-  - Back on the main laptop: confirm no "Closing conflicting session" lines in
-    `ssh mlab journalctl -u radicle-node`, run `rad sync --announce`, and
-    check `git ls-remote https://git.marcel.cool/prq.git main` shows the
-    latest commit. Then `nixu prq`.
 - [ ] Close the Radicle connection before suspend on the main laptop
-  - After a resume the node reconnects while the seed still holds the old
-    session, so it gets reset as a conflict until the seed times it out.
+  - After a resume the node can reconnect while the seed still holds the old
+    session, so it is reset as a conflict until the seed times it out. Only
+    do this if it still happens now that the work laptop has its own key.
   - Add a system unit to the laptop's host config that stops the user's
     radicle-node before sleep.target and starts it after resume.
   - Untested sketch: oneshot with RemainAfterExit, wantedBy and before
