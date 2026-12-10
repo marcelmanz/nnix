@@ -624,7 +624,7 @@ in {
       # Other
       "application/epub+zip" = ["org.pwmt.zathura-pdf-mupdf.desktop"];
       "application/x-bittorrent" = ["org.qbittorrent.qBittorrent.desktop"];
-      "inode/directory" = ["nnn-open.desktop"];
+      "inode/directory" = ["nnn-foot.desktop"];
     };
   in {
     enable = true;

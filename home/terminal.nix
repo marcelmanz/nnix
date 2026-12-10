@@ -242,6 +242,7 @@ in {
       ".config/vale"
       ".config/opencode"
       ".config/tombi"
+      ".config/rumdl"
       ".config/zellij"
       ".config/zk"
       ".config/cliflux"
