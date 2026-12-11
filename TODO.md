@@ -48,25 +48,25 @@
   - The node refuses to start until `~/.radicle/node/fingerprint` is moved
     aside too (it caches the old key's fingerprint).
   - [x] Done on work 2026-12-09: new DID
-    did:key:z6MkenGiFhswhDk6F8oMiX6TAikepwHez3myZyYmva6JGXQ8, node running.
-    Old node db and fingerprint are in `~/.radicle/node/*.old` and
-    `fingerprint.shared-old`.
+        did:key:z6MkenGiFhswhDk6F8oMiX6TAikepwHez3myZyYmva6JGXQ8, node running.
+        Old node db and fingerprint are in `~/.radicle/node/*.old` and
+        `fingerprint.shared-old`.
   - [x] Done on NixOS 2026-12-09 for prq: work laptop added as a delegate
-    with threshold 1, and `rad sync --announce` synced it to the seed.
+        with threshold 1, and `rad sync --announce` synced it to the seed.
   - [ ] Same on NixOS for every other repo the work laptop pushes to:
-    `rad id update --title "Add work laptop" --delegate did:key:z6MkenGiFhswhDk6F8oMiX6TAikepwHez3myZyYmva6JGXQ8 --threshold 1`
-    then `rad sync --announce`.
+        `rad id update --title "Add work laptop" --delegate did:key:z6MkenGiFhswhDk6F8oMiX6TAikepwHez3myZyYmva6JGXQ8 --threshold 1`
+        then `rad sync --announce`.
   - [x] Then on work, re-`rad clone` each repo, or point its push URL at the
-    new NID (z6MkenGiFhswhDk6F8oMiX6TAikepwHez3myZyYmva6JGXQ8):
-    `git remote set-url --push rad rad://<rid>/<new-nid>`.
+        new NID (z6MkenGiFhswhDk6F8oMiX6TAikepwHez3myZyYmva6JGXQ8):
+        `git remote set-url --push rad rad://<rid>/<new-nid>`.
   - [x] Done 2026-12-09: the seed and Codeberg serve the latest prq commit
-    (ba4cd7b), and `nixu prq` moved the flake input to it.
+        (ba4cd7b), and `nixu prq` moved the flake input to it.
   - [x] Commit flake.lock, then rebuild on NixOS and on work to get `A`, `:`
-    and `T` from the new prq.
+        and `T` from the new prq.
   - [ ] In a day or two, check `ssh mlab journalctl -u radicle-node` has no
-    repeated "Closing conflicting session" lines for either laptop's ID. One
-    for z6MkrLMM... at 04:22 on 2026-12-09 is not either laptop, ignore it
-    unless it repeats.
+        repeated "Closing conflicting session" lines for either laptop's ID. One
+        for z6MkrLMM... at 04:22 on 2026-12-09 is not either laptop, ignore it
+        unless it repeats.
   - Keep `main` fast-forward between the two machines (pull before push): with
     threshold 1 and two delegates a split `main` has no canonical head.
   - Once it works, delete `~/.radicle/keys.shared-bak` on work.

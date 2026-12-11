@@ -191,7 +191,9 @@ def collect(
             syncthing.get("/rest/db/completion", folder=f, device=options.device)
             for f in folders
         ]
-        export_stats = syncthing.get("/rest/stats/folder").get(options.export_folder, {})
+        export_stats = syncthing.get("/rest/stats/folder").get(
+            options.export_folder, {}
+        )
         connection = (
             syncthing.get("/rest/system/connections")
             .get("connections", {})
@@ -259,7 +261,10 @@ def verdict(snapshot: dict) -> tuple[str, str, str]:
         else:
             detail = "Updating the databases and playlists."
         return "exporting", "Export running", detail
-    if unit.get("Result", "success") != "success" or unit.get("ExecMainStatus", "0") != "0":
+    if (
+        unit.get("Result", "success") != "success"
+        or unit.get("ExecMainStatus", "0") != "0"
+    ):
         return (
             "failed",
             "Last export failed",
@@ -269,7 +274,11 @@ def verdict(snapshot: dict) -> tuple[str, str, str]:
     if not progress:
         return "unknown", "No export yet", "The first export has not run yet."
     if progress.get("phase") != "done":
-        return "failed", "Last export was interrupted", "The next export will resume it."
+        return (
+            "failed",
+            "Last export was interrupted",
+            "The next export will resume it.",
+        )
     if "unreachable" in sync:
         return "unknown", "Syncthing unreachable", sync["unreachable"]
     if sync["error"]:
@@ -329,7 +338,9 @@ def stick_view(stick: dict) -> dict:
         "stalled": "The laptop stopped reporting",
     }.get(state, "")
     if state == "stalled":
-        detail = "The copy may have been interrupted. Check the notification on the laptop."
+        detail = (
+            "The copy may have been interrupted. Check the notification on the laptop."
+        )
     return {
         "hidden": not title,
         "active": state in STICK_ACTIVE_STATES,
@@ -407,7 +418,9 @@ def build_view(snapshot: dict) -> dict:
         "fields": {
             "verdict-title": title,
             "verdict-detail": detail,
-            "progress-label": f"{processed:,} / {total:,} tracks" if total else "Starting",
+            "progress-label": f"{processed:,} / {total:,} tracks"
+            if total
+            else "Starting",
             "progress-current": progress.get("current") or "",
             "progress-remaining": remaining_text(
                 snapshot["remaining"], progress.get("phase")

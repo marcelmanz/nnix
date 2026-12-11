@@ -209,6 +209,18 @@ in {
           }
         ];
       };
+      "tgw50" = {
+        hostname = "10.42.0.50";
+        user = "root";
+        proxyJump = "wseng@10.20.10.27";
+        # sshd only accepts CA-signed certs or the password, so share one authenticated connection
+        controlMaster = "auto";
+        controlPath = "~/.ssh/cm-%r@%h:%p";
+        controlPersist = "8h";
+        serverAliveInterval = 60;
+        # device terminfo db is minimal
+        SetEnv = {TERM = "vt100";};
+      };
     };
   };
 

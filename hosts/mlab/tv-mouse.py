@@ -92,8 +92,12 @@ log = logging.getLogger("tv-mouse")
 
 
 def l2cap_socket():
-    sock = socket.socket(socket.AF_BLUETOOTH, socket.SOCK_SEQPACKET, socket.BTPROTO_L2CAP)
-    sock.setsockopt(SOL_BLUETOOTH, BT_SECURITY, struct.pack("BB", BT_SECURITY_MEDIUM, 0))
+    sock = socket.socket(
+        socket.AF_BLUETOOTH, socket.SOCK_SEQPACKET, socket.BTPROTO_L2CAP
+    )
+    sock.setsockopt(
+        SOL_BLUETOOTH, BT_SECURITY, struct.pack("BB", BT_SECURITY_MEDIUM, 0)
+    )
     sock.setblocking(False)
     return sock
 
@@ -194,7 +198,10 @@ class HidLink:
         if self.connected or not os.path.exists(HOST_FILE):
             return
         async with self.reconnect_lock:
-            if self.connected or time.monotonic() - self.last_reconnect < RECONNECT_INTERVAL_SECONDS:
+            if (
+                self.connected
+                or time.monotonic() - self.last_reconnect < RECONNECT_INTERVAL_SECONDS
+            ):
                 return
             self.last_reconnect = time.monotonic()
             with open(HOST_FILE) as f:
@@ -224,7 +231,8 @@ class HidLink:
                 try:
                     await loop.sock_sendall(
                         self.interrupt,
-                        bytes([HIDP_DATA_INPUT]) + self.report(buttons, step_x, step_y, step_wheel),
+                        bytes([HIDP_DATA_INPUT])
+                        + self.report(buttons, step_x, step_y, step_wheel),
                     )
                 except (OSError, AttributeError):
                     self.close()
@@ -294,13 +302,19 @@ class TvMouse:
 
     async def bluez_interface(self, path, interface):
         introspection = await self.bus.introspect("org.bluez", path)
-        return self.bus.get_proxy_object("org.bluez", path, introspection).get_interface(interface)
+        return self.bus.get_proxy_object(
+            "org.bluez", path, introspection
+        ).get_interface(interface)
 
     async def setup_bluez(self):
-        self.bus = await MessageBus(bus_type=BusType.SYSTEM, negotiate_unix_fd=True).connect()
+        self.bus = await MessageBus(
+            bus_type=BusType.SYSTEM, negotiate_unix_fd=True
+        ).connect()
         self.bus.export(PROFILE_PATH, Profile())
         self.bus.export(AGENT_PATH, PairingAgent())
-        profile_manager = await self.bluez_interface("/org/bluez", "org.bluez.ProfileManager1")
+        profile_manager = await self.bluez_interface(
+            "/org/bluez", "org.bluez.ProfileManager1"
+        )
         await profile_manager.call_register_profile(
             PROFILE_PATH,
             "00001124-0000-1000-8000-00805f9b34fb",
@@ -324,7 +338,9 @@ class TvMouse:
     async def start_pairing(self):
         if self.pairing_until > time.monotonic():
             return
-        agent_manager = await self.bluez_interface("/org/bluez", "org.bluez.AgentManager1")
+        agent_manager = await self.bluez_interface(
+            "/org/bluez", "org.bluez.AgentManager1"
+        )
         adapter = await self.bluez_interface(ADAPTER_PATH, "org.bluez.Adapter1")
         await agent_manager.call_register_agent(AGENT_PATH, "NoInputNoOutput")
         await agent_manager.call_request_default_agent(AGENT_PATH)

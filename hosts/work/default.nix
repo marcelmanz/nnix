@@ -224,6 +224,15 @@ in {
 
   services.swayosd.enable = true;
 
+  # The server pushes routes for everything work needs; its default route times out on most other IPv4 hosts (GitHub, Google).
+  home.activation.wsVpnSplitTunnel = config.lib.dag.entryAfter ["writeBoundary"] ''
+    nmcli=/usr/bin/nmcli
+    if $nmcli -t -f NAME connection show | grep -qx "WS VPN EU" \
+      && [ "$($nmcli -g ipv4.never-default connection show "WS VPN EU")" != "yes" ]; then
+      run $nmcli connection modify "WS VPN EU" ipv4.never-default yes
+    fi
+  '';
+
   systemd.user.services.openlogi-agent = {
     Unit = {
       Description = "OpenLogi background agent (Logitech HID++ device control)";

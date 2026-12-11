@@ -30,6 +30,7 @@ in {
     strawberry
     ironbar
 
+    decent-sampler
     audacity
     cinny
     # librewolf # no active commiter in nixpkgs

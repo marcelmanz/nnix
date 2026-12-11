@@ -67,13 +67,27 @@ def ensure_custom_format(base, key):
         "name": NAME,
         "includeCustomFormatWhenRenaming": False,
         "specifications": [
-            specification(schemas, "ReleaseTitleSpecification", "Castilian title", SPAIN_TITLE),
-            specification(schemas, "ReleaseTitleSpecification", "Latin American title", LATIN_TITLE, negate=True),
+            specification(
+                schemas, "ReleaseTitleSpecification", "Castilian title", SPAIN_TITLE
+            ),
+            specification(
+                schemas,
+                "ReleaseTitleSpecification",
+                "Latin American title",
+                LATIN_TITLE,
+                negate=True,
+            ),
         ],
     }
     existing = by_name(api(base, key, "GET", "/customformat"), NAME)
     if existing:
-        return api(base, key, "PUT", f"/customformat/{existing['id']}", {**custom_format, "id": existing["id"]})
+        return api(
+            base,
+            key,
+            "PUT",
+            f"/customformat/{existing['id']}",
+            {**custom_format, "id": existing["id"]},
+        )
     return api(base, key, "POST", "/customformat", custom_format)
 
 
@@ -84,8 +98,12 @@ def ensure_quality_profile(base, key, custom_format, any_language):
         profile = {**by_name(profiles, BASE_PROFILE), "name": NAME}
         del profile["id"]
 
-    format_items = [item for item in profile["formatItems"] if item["format"] != custom_format["id"]]
-    format_items.append({"format": custom_format["id"], "name": NAME, "score": SPANISH_SCORE})
+    format_items = [
+        item for item in profile["formatItems"] if item["format"] != custom_format["id"]
+    ]
+    format_items.append(
+        {"format": custom_format["id"], "name": NAME, "score": SPANISH_SCORE}
+    )
     profile["formatItems"] = format_items
     profile["minFormatScore"] = SPANISH_SCORE
     # Radarr rejects releases outside the profile language before custom formats are scored

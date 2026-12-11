@@ -20,17 +20,17 @@ the visuals on the webcam is phase 2, started only once phase 1 works.
 
 ## Stream contract
 
-| Path | Publisher | Video | Audio | Read access |
-| ---- | --------- | ----- | ----- | ----------- |
-| `visuals` | mlab `visuals-publish` (runOnDemand) | H.264 1080p30, `-bf 0`, GOP 30 | AAC 160k, from `radio.mp3` | always (public radio) |
-| `webcam` | unchanged | | | unchanged |
-| `webcamav` | unchanged (resona) | | | unchanged |
+| Path       | Publisher                            | Video                          | Audio                      | Read access           |
+| ---------- | ------------------------------------ | ------------------------------ | -------------------------- | --------------------- |
+| `visuals`  | mlab `visuals-publish` (runOnDemand) | H.264 1080p30, `-bf 0`, GOP 30 | AAC 160k, from `radio.mp3` | always (public radio) |
+| `webcam`   | unchanged                            |                                |                            | unchanged             |
+| `webcamav` | unchanged (resona)                   |                                |                            | unchanged             |
 
 Endpoints:
 
-| Who | URL |
-| --- | --- |
-| Xiaomi box (LAN) | `rtsp://192.168.1.140:8554/visuals`, via `visuals.m3u` |
+| Who               | URL                                                                         |
+| ----------------- | --------------------------------------------------------------------------- |
+| Xiaomi box (LAN)  | `rtsp://192.168.1.140:8554/visuals`, via `visuals.m3u`                      |
 | radio.marcel.cool | `/visuals-hls/index.m3u8` (nginx to mediamtx HLS `127.0.0.1:8890/visuals/`) |
 
 The box uses RTSP rather than HLS: it is already LAN-only on 8554

@@ -19,7 +19,9 @@ MIRRORS_DIR = Path(os.environ["MIRRORS_DIR"])
 BUNDLES_DIR = STATE_DIR / "bundles"
 GIT_USER = os.environ.get("GIT_USER", "dev")
 INDEX = Path(__file__).with_name("index.html")
-REPO_RE = re.compile(r"^(?:(?:https|ssh)://[A-Za-z0-9][A-Za-z0-9._~:/@%+-]*|[A-Za-z0-9][A-Za-z0-9._-]*@[A-Za-z0-9][A-Za-z0-9.-]*:[A-Za-z0-9._~/%+-]+)$")
+REPO_RE = re.compile(
+    r"^(?:(?:https|ssh)://[A-Za-z0-9][A-Za-z0-9._~:/@%+-]*|[A-Za-z0-9][A-Za-z0-9._-]*@[A-Za-z0-9][A-Za-z0-9.-]*:[A-Za-z0-9._~/%+-]+)$"
+)
 SSH_HOSTS_RE = re.compile(r"^https://(github\.com|codeberg\.org|git\.sr\.ht)/(.+?)/?$")
 PROJECT_ID_RE = re.compile(r"^[a-z][a-z0-9]*(_[a-z0-9]+)*$")
 SUMMARY_LIMIT = 4000
@@ -55,8 +57,17 @@ def save_json(path, data):
 
 async def run_in_container(*args):
     proc = await asyncio.create_subprocess_exec(
-        "nixos-container", "run", CONTAINER, "--", "runuser", "-l", "agent", "-c", " ".join(map(_quote, args)),
-        stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT,
+        "nixos-container",
+        "run",
+        CONTAINER,
+        "--",
+        "runuser",
+        "-l",
+        "agent",
+        "-c",
+        " ".join(map(_quote, args)),
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.STDOUT,
     )
     output, _ = await proc.communicate()
     return proc.returncode, output.decode(errors="replace")
@@ -64,9 +75,18 @@ async def run_in_container(*args):
 
 async def run_as_git_user(*args):
     proc = await asyncio.create_subprocess_exec(
-        "runuser", "-u", GIT_USER, "--", "env", f"HOME=/home/{GIT_USER}", "GIT_TERMINAL_PROMPT=0",
-        "GIT_SSH_COMMAND=ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new", *args,
-        cwd=MIRRORS_DIR, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT,
+        "runuser",
+        "-u",
+        GIT_USER,
+        "--",
+        "env",
+        f"HOME=/home/{GIT_USER}",
+        "GIT_TERMINAL_PROMPT=0",
+        "GIT_SSH_COMMAND=ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new",
+        *args,
+        cwd=MIRRORS_DIR,
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.STDOUT,
     )
     output, _ = await proc.communicate()
     if proc.returncode != 0:
@@ -76,8 +96,17 @@ async def run_as_git_user(*args):
 
 async def read_from_container(*args):
     proc = await asyncio.create_subprocess_exec(
-        "nixos-container", "run", CONTAINER, "--", "runuser", "-l", "agent", "-c", " ".join(map(_quote, args)),
-        stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE,
+        "nixos-container",
+        "run",
+        CONTAINER,
+        "--",
+        "runuser",
+        "-l",
+        "agent",
+        "-c",
+        " ".join(map(_quote, args)),
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.PIPE,
     )
     output, errors = await proc.communicate()
     if proc.returncode != 0:
@@ -90,7 +119,9 @@ def mirror_path(project_id):
 
 
 async def update_mirror(project_id):
-    await run_as_git_user("git", "-C", str(mirror_path(project_id)), "fetch", "--quiet", "origin")
+    await run_as_git_user(
+        "git", "-C", str(mirror_path(project_id)), "fetch", "--quiet", "origin"
+    )
 
 
 async def run_or_fail(*args):
@@ -124,24 +155,51 @@ class Session:
         if self.cursor_path.exists():
             try:
                 cursor = json.loads(self.cursor_path.read_text())
-                self.offset, self.running, self.last_text = cursor["offset"], cursor["running"], cursor["last_text"]
+                self.offset, self.running, self.last_text = (
+                    cursor["offset"],
+                    cursor["running"],
+                    cursor["last_text"],
+                )
             except (ValueError, KeyError):
-                self.offset = self.output_path.stat().st_size if self.output_path.exists() else 0
+                self.offset = (
+                    self.output_path.stat().st_size if self.output_path.exists() else 0
+                )
 
     def meta(self):
         return {
-            "id": self.id, "project": self.project, "title": self.title, "branch": self.branch, "created": self.created,
-            "running": self.running, "alive": self.attached(), "result": self.result,
+            "id": self.id,
+            "project": self.project,
+            "title": self.title,
+            "branch": self.branch,
+            "created": self.created,
+            "running": self.running,
+            "alive": self.attached(),
+            "result": self.result,
         }
 
     def save(self):
-        save_json(SESSIONS_DIR / f"{self.id}.json", {
-            "id": self.id, "project": self.project, "title": self.title, "branch": self.branch, "base": self.base,
-            "created": self.created, "result": self.result,
-        })
+        save_json(
+            SESSIONS_DIR / f"{self.id}.json",
+            {
+                "id": self.id,
+                "project": self.project,
+                "title": self.title,
+                "branch": self.branch,
+                "base": self.base,
+                "created": self.created,
+                "result": self.result,
+            },
+        )
 
     def save_cursor(self):
-        save_json(self.cursor_path, {"offset": self.offset, "running": self.running, "last_text": self.last_text})
+        save_json(
+            self.cursor_path,
+            {
+                "offset": self.offset,
+                "running": self.running,
+                "last_text": self.last_text,
+            },
+        )
 
     def append(self, record):
         if self.deleted:
@@ -161,10 +219,14 @@ class Session:
         return self.tailer is not None and not self.tailer.done()
 
     def has_unread_output(self):
-        return self.output_path.exists() and self.output_path.stat().st_size > self.offset
+        return (
+            self.output_path.exists() and self.output_path.stat().st_size > self.offset
+        )
 
     async def unit_active(self):
-        proc = await asyncio.create_subprocess_exec("systemctl", "is-active", "--quiet", self.unit)
+        proc = await asyncio.create_subprocess_exec(
+            "systemctl", "is-active", "--quiet", self.unit
+        )
         return await proc.wait() == 0
 
     def attach(self):
@@ -178,19 +240,43 @@ class Session:
             return
         if not self.input_path.exists():
             os.mkfifo(self.input_path, 0o600)
-        inner = " ".join([
-            "cd", _quote(worktree_path(self.id)), "&&", "exec", "pi", "--mode", "rpc", "--continue",
-            "--session-dir", _quote(f"/workspace/.sessions/{self.id}"),
-            "--append-system-prompt", _quote(task_instructions(self)),
-        ])
+        inner = " ".join(
+            [
+                "cd",
+                _quote(worktree_path(self.id)),
+                "&&",
+                "exec",
+                "pi",
+                "--mode",
+                "rpc",
+                "--continue",
+                "--session-dir",
+                _quote(f"/workspace/.sessions/{self.id}"),
+                "--append-system-prompt",
+                _quote(task_instructions(self)),
+            ]
+        )
         runner = (
             'exec 3<>"$1"; nixos-container run "$2" -- runuser -l agent -c "$3" <&3 >>"$4" 2>&1; '
             'echo "{\\"type\\": \\"bridge_exit\\", \\"code\\": $?}" >>"$4"'
         )
         proc = await asyncio.create_subprocess_exec(
-            "systemd-run", "--quiet", "--collect", f"--unit={self.unit}", f"--setenv=PATH={os.environ['PATH']}",
-            "--", shutil.which("sh"), "-c", runner, "agent-task", str(self.input_path), CONTAINER, inner, str(self.output_path),
-            stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT,
+            "systemd-run",
+            "--quiet",
+            "--collect",
+            f"--unit={self.unit}",
+            f"--setenv=PATH={os.environ['PATH']}",
+            "--",
+            shutil.which("sh"),
+            "-c",
+            runner,
+            "agent-task",
+            str(self.input_path),
+            CONTAINER,
+            inner,
+            str(self.output_path),
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.STDOUT,
         )
         output, _ = await proc.communicate()
         if proc.returncode != 0:
@@ -215,7 +301,10 @@ class Session:
                         await asyncio.sleep(0.2)
                         continue
                     last_check = time.monotonic()
-                    if await self.unit_active() or (line := self.read_output_line(output)) is not None:
+                    if (
+                        await self.unit_active()
+                        or (line := self.read_output_line(output)) is not None
+                    ):
                         continue
                     break
                 self.offset += len(line)
@@ -235,8 +324,15 @@ class Session:
         if kind == "agent_start":
             self.running = True
             self.result = None
-        elif kind == "message_end" and record.get("message", {}).get("role") == "assistant":
-            text = "".join(c.get("text", "") for c in record["message"].get("content", []) if c.get("type") == "text")
+        elif (
+            kind == "message_end"
+            and record.get("message", {}).get("role") == "assistant"
+        ):
+            text = "".join(
+                c.get("text", "")
+                for c in record["message"].get("content", [])
+                if c.get("type") == "text"
+            )
             if text.strip():
                 self.last_text = text
         elif kind == "bridge_exit":
@@ -249,8 +345,12 @@ class Session:
 
     async def finish(self, aborted):
         path = worktree_path(self.id)
-        _, commits = await run_in_container("git", "-C", path, "log", "--oneline", f"{self.base}..HEAD")
-        _, diffstat = await run_in_container("git", "-C", path, "diff", "--stat", self.base)
+        _, commits = await run_in_container(
+            "git", "-C", path, "log", "--oneline", f"{self.base}..HEAD"
+        )
+        _, diffstat = await run_in_container(
+            "git", "-C", path, "diff", "--stat", self.base
+        )
         _, status = await run_in_container("git", "-C", path, "status", "--short")
         self.result = {
             "aborted": aborted,
@@ -283,7 +383,9 @@ class Session:
             os.close(fd)
 
     async def stop(self):
-        proc = await asyncio.create_subprocess_exec("systemctl", "stop", self.unit, stderr=asyncio.subprocess.DEVNULL)
+        proc = await asyncio.create_subprocess_exec(
+            "systemctl", "stop", self.unit, stderr=asyncio.subprocess.DEVNULL
+        )
         await proc.wait()
 
 
@@ -295,7 +397,15 @@ def load_state():
         projects[data["id"]] = data
     for meta_file in SESSIONS_DIR.glob("*.json"):
         data = json.loads(meta_file.read_text())
-        sessions[data["id"]] = Session(data["id"], data["project"], data["title"], data["branch"], data["base"], data["created"], data.get("result"))
+        sessions[data["id"]] = Session(
+            data["id"],
+            data["project"],
+            data["title"],
+            data["branch"],
+            data["base"],
+            data["created"],
+            data.get("result"),
+        )
 
 
 def prefer_ssh(repo):
@@ -340,26 +450,50 @@ async def create_project(request):
     body = await request.json()
     repo = prefer_ssh(str(body.get("repo") or "").strip())
     if repo and not REPO_RE.match(repo):
-        raise web.HTTPBadRequest(text="repo must be an https://, ssh:// or git@host:path url")
+        raise web.HTTPBadRequest(
+            text="repo must be an https://, ssh:// or git@host:path url"
+        )
     project_id = str(body.get("id") or "").strip() or project_id_from_repo(repo)
     if not PROJECT_ID_RE.match(project_id):
-        raise web.HTTPBadRequest(text="project id must look like word or word_x (lowercase letters, digits, underscores)")
+        raise web.HTTPBadRequest(
+            text="project id must look like word or word_x (lowercase letters, digits, underscores)"
+        )
     async with create_lock:
         if repo:
             for project in projects.values():
                 if same_repo(project["repo"], repo):
                     return web.json_response(project)
         if project_id in projects:
-            raise web.HTTPConflict(text=f"project {project_id} already exists for {projects[project_id]['repo'] or 'an empty repo'}")
+            raise web.HTTPConflict(
+                text=f"project {project_id} already exists for {projects[project_id]['repo'] or 'an empty repo'}"
+            )
         path = project_path(project_id)
         if repo:
             mirror = str(mirror_path(project_id))
-            await run_as_git_user("git", "clone", "--quiet", "--bare", "--", repo, mirror)
-            await run_as_git_user("git", "-C", mirror, "config", "remote.origin.fetch", "+refs/heads/*:refs/heads/*")
-            await run_or_fail("git", "clone", "--quiet", "--", f"file:///mirrors/{project_id}.git", path)
+            await run_as_git_user(
+                "git", "clone", "--quiet", "--bare", "--", repo, mirror
+            )
+            await run_as_git_user(
+                "git",
+                "-C",
+                mirror,
+                "config",
+                "remote.origin.fetch",
+                "+refs/heads/*:refs/heads/*",
+            )
+            await run_or_fail(
+                "git",
+                "clone",
+                "--quiet",
+                "--",
+                f"file:///mirrors/{project_id}.git",
+                path,
+            )
         else:
             await run_or_fail("git", "init", "--quiet", path)
-            await run_or_fail("git", "-C", path, "commit", "--quiet", "--allow-empty", "-m", "init")
+            await run_or_fail(
+                "git", "-C", path, "commit", "--quiet", "--allow-empty", "-m", "init"
+            )
         project = {"id": project_id, "repo": repo, "created": time.time()}
         save_json(PROJECTS_DIR / f"{project_id}.json", project)
         projects[project_id] = project
@@ -367,7 +501,9 @@ async def create_project(request):
 
 
 async def list_sessions(request):
-    return web.json_response(sorted((s.meta() for s in sessions.values()), key=lambda m: -m["created"]))
+    return web.json_response(
+        sorted((s.meta() for s in sessions.values()), key=lambda m: -m["created"])
+    )
 
 
 def next_session_id(project_id):
@@ -394,8 +530,23 @@ async def create_session(request):
             await update_mirror(project["id"])
             await run_or_fail("git", "-C", path, "fetch", "--quiet", "origin")
             start_point = "origin/HEAD"
-        await run_or_fail("git", "-C", path, "worktree", "add", "--quiet", "-b", branch, worktree_path(session_id), start_point)
-        base = (await run_or_fail("git", "-C", worktree_path(session_id), "rev-parse", "HEAD")).strip()
+        await run_or_fail(
+            "git",
+            "-C",
+            path,
+            "worktree",
+            "add",
+            "--quiet",
+            "-b",
+            branch,
+            worktree_path(session_id),
+            start_point,
+        )
+        base = (
+            await run_or_fail(
+                "git", "-C", worktree_path(session_id), "rev-parse", "HEAD"
+            )
+        ).strip()
         title = message.splitlines()[0][:80]
         session = Session(session_id, project["id"], title, branch, base, time.time())
         session.save()
@@ -410,7 +561,13 @@ def _quote(arg):
 
 async def events(request):
     session = find(request)
-    response = web.StreamResponse(headers={"Content-Type": "text/event-stream", "Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+    response = web.StreamResponse(
+        headers={
+            "Content-Type": "text/event-stream",
+            "Cache-Control": "no-cache",
+            "X-Accel-Buffering": "no",
+        }
+    )
     await response.prepare(request)
     cursor = int(request.headers.get("Last-Event-ID", "-1")) + 1
     waiter = asyncio.Event()
@@ -436,7 +593,9 @@ async def send_prompt(session, message):
     command = {"type": "prompt", "message": message}
     if session.running:
         command["streamingBehavior"] = "steer"
-    session.append({"type": "user_prompt", "message": message, "timestamp": time.time()})
+    session.append(
+        {"type": "user_prompt", "message": message, "timestamp": time.time()}
+    )
     await session.send(command)
 
 
@@ -475,7 +634,16 @@ async def push(request):
         raise web.HTTPBadRequest(text="this project has no remote to push to")
     await update_mirror(project["id"])
     bundle = await read_from_container(
-        "git", "-C", worktree_path(session.id), "bundle", "create", "--quiet", "-", session.branch, "--not", "--remotes=origin",
+        "git",
+        "-C",
+        worktree_path(session.id),
+        "bundle",
+        "create",
+        "--quiet",
+        "-",
+        session.branch,
+        "--not",
+        "--remotes=origin",
     )
     mirror = str(mirror_path(project["id"]))
     BUNDLES_DIR.mkdir(parents=True, exist_ok=True)
@@ -484,10 +652,25 @@ async def push(request):
         bundle_file.flush()
         os.chmod(bundle_file.name, 0o644)
         await run_as_git_user(
-            "git", "-c", "fetch.fsckObjects=true", "-C", mirror, "fetch", "--quiet", bundle_file.name,
+            "git",
+            "-c",
+            "fetch.fsckObjects=true",
+            "-C",
+            mirror,
+            "fetch",
+            "--quiet",
+            bundle_file.name,
             f"refs/heads/{session.branch}:refs/heads/{session.branch}",
         )
-    output = await run_as_git_user("git", "-C", mirror, "push", "--porcelain", "origin", f"refs/heads/{session.branch}")
+    output = await run_as_git_user(
+        "git",
+        "-C",
+        mirror,
+        "push",
+        "--porcelain",
+        "origin",
+        f"refs/heads/{session.branch}",
+    )
     session.append({"type": "bridge_push", "text": output.strip()})
     return web.json_response({"ok": True, "output": output})
 
@@ -501,17 +684,37 @@ async def delete_session(request):
         if session.tailer is not None:
             session.tailer.cancel()
         path = project_path(session.project)
-        await run_in_container("git", "-C", path, "worktree", "remove", "--force", worktree_path(session.id))
+        await run_in_container(
+            "git",
+            "-C",
+            path,
+            "worktree",
+            "remove",
+            "--force",
+            worktree_path(session.id),
+        )
         await run_in_container("git", "-C", path, "worktree", "prune")
         await run_in_container("git", "-C", path, "branch", "-D", session.branch)
         if projects[session.project]["repo"]:
             try:
-                await run_as_git_user("git", "-C", str(mirror_path(session.project)), "branch", "-D", session.branch)
+                await run_as_git_user(
+                    "git",
+                    "-C",
+                    str(mirror_path(session.project)),
+                    "branch",
+                    "-D",
+                    session.branch,
+                )
             except web.HTTPBadGateway:
                 pass
         await run_in_container("rm", "-rf", f"/workspace/.sessions/{session.id}")
         (SESSIONS_DIR / f"{session.id}.json").unlink(missing_ok=True)
-        for path in (session.log_path, session.input_path, session.output_path, session.cursor_path):
+        for path in (
+            session.log_path,
+            session.input_path,
+            session.output_path,
+            session.cursor_path,
+        ):
             path.unlink(missing_ok=True)
     return web.json_response({"ok": True})
 
@@ -525,20 +728,22 @@ async def reattach(app):
 load_state()
 app = web.Application()
 app.on_startup.append(reattach)
-app.add_routes([
-    web.get("/", index),
-    web.get("/api/projects", list_projects),
-    web.post("/api/projects", create_project),
-    web.post("/api/projects/{project}/sessions", create_session),
-    web.get("/api/sessions", list_sessions),
-    web.get("/api/sessions/{id}/events", events),
-    web.post("/api/sessions/{id}/prompt", prompt),
-    web.post("/api/sessions/{id}/continue", resume),
-    web.post("/api/sessions/{id}/abort", abort),
-    web.post("/api/sessions/{id}/stop", stop),
-    web.post("/api/sessions/{id}/push", push),
-    web.delete("/api/sessions/{id}", delete_session),
-    web.get(r"/{project:[a-z][a-z0-9_]*}", page),
-    web.get(r"/{project:[a-z][a-z0-9_]*}/{task:[a-z][a-z0-9_]*}", page),
-])
+app.add_routes(
+    [
+        web.get("/", index),
+        web.get("/api/projects", list_projects),
+        web.post("/api/projects", create_project),
+        web.post("/api/projects/{project}/sessions", create_session),
+        web.get("/api/sessions", list_sessions),
+        web.get("/api/sessions/{id}/events", events),
+        web.post("/api/sessions/{id}/prompt", prompt),
+        web.post("/api/sessions/{id}/continue", resume),
+        web.post("/api/sessions/{id}/abort", abort),
+        web.post("/api/sessions/{id}/stop", stop),
+        web.post("/api/sessions/{id}/push", push),
+        web.delete("/api/sessions/{id}", delete_session),
+        web.get(r"/{project:[a-z][a-z0-9_]*}", page),
+        web.get(r"/{project:[a-z][a-z0-9_]*}/{task:[a-z][a-z0-9_]*}", page),
+    ]
+)
 web.run_app(app, host="127.0.0.1", port=PORT, shutdown_timeout=2)
