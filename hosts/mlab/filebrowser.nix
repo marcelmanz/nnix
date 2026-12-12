@@ -7,7 +7,10 @@
     server = {
       listen = "127.0.0.1";
       externalUrl = services.files.href;
-      database = "/var/lib/filebrowser-quantum/database.db";
+      database = {
+        path = "/var/lib/filebrowser-quantum/database.sqlite";
+        migrateFrom = "/var/lib/filebrowser-quantum/database.db";
+      };
       cacheDir = "/var/cache/filebrowser-quantum";
 
       # New files land group-writable so bandcampsync, azuracast and syncthing
