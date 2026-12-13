@@ -11,6 +11,15 @@
     export GST_PLUGIN_SYSTEM_PATH_1_0="${pkgs.lib.makeSearchPath "lib/gstreamer-1.0" (with pkgs.gst_all_1; [gstreamer.out gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav])}''${GST_PLUGIN_SYSTEM_PATH_1_0:+:$GST_PLUGIN_SYSTEM_PATH_1_0}"
     exec ${pkgs.cinny-desktop}/bin/cinny "$@"
   '';
+  sweethome3dHiDpi = pkgs.symlinkJoin {
+    name = "sweethome3d-hidpi";
+    paths = [pkgs.sweethome3d];
+    nativeBuildInputs = [pkgs.makeWrapper];
+    postBuild = ''
+      wrapProgram $out/bin/sweethome3d --set JAVA_TOOL_OPTIONS "-Dsun.java2d.uiScale=1.5"
+    '';
+    meta.mainProgram = "sweethome3d";
+  };
 in {
   # GDM's systemd-user session (Hyprland included) only reads environment.d, never .bashrc,
   # so without this, hm-installed programs are invisible to anything launched outside a bash shell.
@@ -50,6 +59,7 @@ in {
     (config.lib.nixGL.wrap imv)
     # (config.lib.nixGL.wrap niri)
     (config.lib.nixGL.wrap freetube)
+    (config.lib.nixGL.wrap sweethome3dHiDpi)
     (config.lib.nixGL.wrap mermaid-cli)
     (config.lib.nixGL.wrap aonsoku)
     (config.lib.nixGL.wrap localsend)

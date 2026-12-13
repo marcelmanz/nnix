@@ -56,12 +56,12 @@
   - [ ] Same on NixOS for every other repo the work laptop pushes to:
     `rad id update --title "Add work laptop" --delegate did:key:z6MkenGiFhswhDk6F8oMiX6TAikepwHez3myZyYmva6JGXQ8 --threshold 1`
     then `rad sync --announce`.
-  - [ ] Then on work, re-`rad clone` each repo, or point its push URL at the
+  - [x] Then on work, re-`rad clone` each repo, or point its push URL at the
     new NID (z6MkenGiFhswhDk6F8oMiX6TAikepwHez3myZyYmva6JGXQ8):
     `git remote set-url --push rad rad://<rid>/<new-nid>`.
   - [x] Done 2026-12-09: the seed and Codeberg serve the latest prq commit
     (ba4cd7b), and `nixu prq` moved the flake input to it.
-  - [ ] Commit flake.lock, then rebuild on NixOS and on work to get `A`, `:`
+  - [x] Commit flake.lock, then rebuild on NixOS and on work to get `A`, `:`
     and `T` from the new prq.
   - [ ] In a day or two, check `ssh mlab journalctl -u radicle-node` has no
     repeated "Closing conflicting session" lines for either laptop's ID. One
