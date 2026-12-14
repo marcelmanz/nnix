@@ -4,10 +4,16 @@
   ...
 }: let
   configFile = (pkgs.formats.yaml {}).generate "filebrowser-quantum.yaml" {
-    server = {
+    http = {
       listen = "127.0.0.1";
       externalUrl = services.files.href;
-      database = "/var/lib/filebrowser-quantum/database.db";
+    };
+
+    server = {
+      database = {
+        path = "/var/lib/filebrowser-quantum/database.sqlite";
+        migrateFrom = "/var/lib/filebrowser-quantum/database.db.old";
+      };
       cacheDir = "/var/cache/filebrowser-quantum";
 
       # New files land group-writable so bandcampsync, azuracast and syncthing
@@ -56,8 +62,6 @@
     frontend.name = "mlab files";
 
     userDefaults.account.permissions = {
-      modify = true;
-      delete = true;
       share = true;
       realtime = true;
     };

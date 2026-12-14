@@ -117,6 +117,7 @@ with pkgs; [
   lsr
   luau
   markdown-oxide
+  matrix-commander-rs
   marksman
   mdformat
   mdwatch
