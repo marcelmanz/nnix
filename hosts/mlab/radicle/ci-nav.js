@@ -21,8 +21,13 @@
   const nav = document.createElement("nav");
   nav.className = "crumbs";
   crumbs.forEach(([label, href], index) => {
-    if (index) nav.append(Object.assign(document.createElement("span"), { className: "sep", textContent: "/" }));
-    const node = href ? Object.assign(document.createElement("a"), { href }) : document.createElement("span");
+    if (index)
+      nav.append(
+        Object.assign(document.createElement("span"), { className: "sep", textContent: "/" }),
+      );
+    const node = href
+      ? Object.assign(document.createElement("a"), { href })
+      : document.createElement("span");
     node.textContent = label;
     nav.append(node);
   });

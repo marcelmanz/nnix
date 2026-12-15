@@ -83,7 +83,11 @@ def list_profile_videos(handle, count):
         timeout=300,
     )
     if result.returncode != 0:
-        raise RuntimeError(result.stderr.strip().splitlines()[-1] if result.stderr.strip() else "yt-dlp failed")
+        raise RuntimeError(
+            result.stderr.strip().splitlines()[-1]
+            if result.stderr.strip()
+            else "yt-dlp failed"
+        )
     return [json.loads(line) for line in result.stdout.splitlines() if line.strip()]
 
 
@@ -113,14 +117,21 @@ def fetch_into_offtiktok(tiktok_url):
     if post.get("type") == "video" and mp4_url:
         try:
             if video_size(mp4_url) < MIN_VIDEO_BYTES:
-                return "broken", post_id, "TikTok CDN refused the download; purge it in offtiktok and check again", post
+                return (
+                    "broken",
+                    post_id,
+                    "TikTok CDN refused the download; purge it in offtiktok and check again",
+                    post,
+                )
         except Exception as error:
             return "broken", post_id, f"video file not reachable: {error}"[:300], post
     return "saved", post_id, None, post
 
 
 def save_to_offtiktok(handle, tiktok_id):
-    status, post_id, error, _ = fetch_into_offtiktok(f"https://www.tiktok.com/@{handle}/video/{tiktok_id}")
+    status, post_id, error, _ = fetch_into_offtiktok(
+        f"https://www.tiktok.com/@{handle}/video/{tiktok_id}"
+    )
     return status, post_id, error
 
 
@@ -130,20 +141,32 @@ def save_single_video(tiktok_url):
     if not tiktok_id:
         match = re.search(r"/video/(\d+)", tiktok_url)
         tiktok_id = match.group(1) if match else tiktok_url
-    handle = (post.get("author") or {}).get("handle") or (parse_handle(tiktok_url) or "")
+    handle = (post.get("author") or {}).get("handle") or (
+        parse_handle(tiktok_url) or ""
+    )
     with db() as conn:
         conn.execute(
             """INSERT INTO videos (tiktok_id, handle, title, status, post_id, error, seen_at)
                VALUES (?, ?, ?, ?, ?, ?, ?)
                ON CONFLICT(tiktok_id) DO UPDATE SET status = excluded.status, post_id = excluded.post_id, error = excluded.error""",
-            (tiktok_id, handle, (post.get("postDescription") or "").strip() or None, status, post_id, error, int(time.time())),
+            (
+                tiktok_id,
+                handle,
+                (post.get("postDescription") or "").strip() or None,
+                status,
+                post_id,
+                error,
+                int(time.time()),
+            ),
         )
 
 
 def check_profile(handle, first_check):
     now = int(time.time())
     try:
-        entries = list_profile_videos(handle, FIRST_LIST_COUNT if first_check else DAILY_LIST_COUNT)
+        entries = list_profile_videos(
+            handle, FIRST_LIST_COUNT if first_check else DAILY_LIST_COUNT
+        )
     except Exception as error:
         with db() as conn:
             conn.execute(
@@ -153,14 +176,26 @@ def check_profile(handle, first_check):
         return
 
     with db() as conn:
-        known = {row["tiktok_id"] for row in conn.execute("SELECT tiktok_id FROM videos WHERE handle = ?", (handle,))}
+        known = {
+            row["tiktok_id"]
+            for row in conn.execute(
+                "SELECT tiktok_id FROM videos WHERE handle = ?", (handle,)
+            )
+        }
         for index, entry in enumerate(entries):
             if entry["id"] in known:
                 continue
             status = "skipped" if first_check and index >= BACKFILL_COUNT else "pending"
             conn.execute(
                 "INSERT OR IGNORE INTO videos (tiktok_id, handle, title, upload_date, status, seen_at) VALUES (?, ?, ?, ?, ?, ?)",
-                (entry["id"], handle, entry.get("title"), entry.get("upload_date"), status, now),
+                (
+                    entry["id"],
+                    handle,
+                    entry.get("title"),
+                    entry.get("upload_date"),
+                    status,
+                    now,
+                ),
             )
         to_fetch = [
             row["tiktok_id"]
@@ -189,7 +224,9 @@ def run_checks(handles=None):
     with open(LOCK_PATH, "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         with db() as conn:
-            rows = conn.execute("SELECT handle, last_checked FROM profiles ORDER BY handle").fetchall()
+            rows = conn.execute(
+                "SELECT handle, last_checked FROM profiles ORDER BY handle"
+            ).fetchall()
         for row in rows:
             if handles is None or row["handle"] in handles:
                 check_profile(row["handle"], first_check=row["last_checked"] is None)
@@ -200,7 +237,11 @@ def run_checks_in_background(handles=None):
 
 
 def format_time(timestamp):
-    return time.strftime("%Y-%m-%d %H:%M", time.localtime(timestamp)) if timestamp else "never"
+    return (
+        time.strftime("%Y-%m-%d %H:%M", time.localtime(timestamp))
+        if timestamp
+        else "never"
+    )
 
 
 def format_date(upload_date):
@@ -224,17 +265,20 @@ def render_page(message=""):
                ORDER BY COALESCE(upload_date, strftime('%Y%m%d', seen_at, 'unixepoch')) DESC, seen_at DESC LIMIT 300"""
         ).fetchall()
 
-    profile_rows = "".join(
-        f"""<tr>
-          <td><a href="https://www.tiktok.com/@{e(p['handle'])}">@{e(p['handle'])}</a></td>
-          <td>{p['saved']}</td>
-          <td>{format_time(p['last_checked'])}</td>
-          <td class="error">{e(p['last_error'] or '')}</td>
-          <td><form method="post" action="/remove" onsubmit="return confirm('Stop following @{e(p['handle'])}?')">
-            <input type="hidden" name="handle" value="{e(p['handle'])}"><button>Remove</button></form></td>
+    profile_rows = (
+        "".join(
+            f"""<tr>
+          <td><a href="https://www.tiktok.com/@{e(p["handle"])}">@{e(p["handle"])}</a></td>
+          <td>{p["saved"]}</td>
+          <td>{format_time(p["last_checked"])}</td>
+          <td class="error">{e(p["last_error"] or "")}</td>
+          <td><form method="post" action="/remove" onsubmit="return confirm('Stop following @{e(p["handle"])}?')">
+            <input type="hidden" name="handle" value="{e(p["handle"])}"><button>Remove</button></form></td>
         </tr>"""
-        for p in profiles
-    ) or '<tr><td colspan="5">No profiles yet.</td></tr>'
+            for p in profiles
+        )
+        or '<tr><td colspan="5">No profiles yet.</td></tr>'
+    )
 
     def video_card(v):
         title = e(v["title"] or "(no caption)")
@@ -242,10 +286,10 @@ def render_page(message=""):
         if v["status"] == "saved" and v["post_id"]:
             link = f"{OFFTIKTOK_URL}/post/{v['post_id']}"
             return f"""<a class="card" href="{link}"><img src="{thumb}" loading="lazy" alt="">
-              <div><b>@{e(v['handle'])}</b> {format_date(v['upload_date'])}<p>{title}</p></div></a>"""
-        return f"""<div class="card {e(v['status'])}"><div class="placeholder">{e(v['status'])}</div>
-          <div><b>@{e(v['handle'])}</b> {format_date(v['upload_date'])}<p>{title}</p>
-          <p class="error">{e(v['error'] or '')}</p></div></div>"""
+              <div><b>@{e(v["handle"])}</b> {format_date(v["upload_date"])}<p>{title}</p></div></a>"""
+        return f"""<div class="card {e(v["status"])}"><div class="placeholder">{e(v["status"])}</div>
+          <div><b>@{e(v["handle"])}</b> {format_date(v["upload_date"])}<p>{title}</p>
+          <p class="error">{e(v["error"] or "")}</p></div></div>"""
 
     cards = "".join(video_card(v) for v in videos) or "<p>No videos yet.</p>"
     notice = f'<p class="notice">{e(message)}</p>' if message else ""
@@ -298,7 +342,10 @@ class Handler(BaseHTTPRequestHandler):
 
     def redirect(self, message=""):
         self.send_response(303)
-        self.send_header("Location", "/?" + urllib.parse.urlencode({"message": message}) if message else "/")
+        self.send_header(
+            "Location",
+            "/?" + urllib.parse.urlencode({"message": message}) if message else "/",
+        )
         self.end_headers()
 
     def form(self):
@@ -335,7 +382,9 @@ class Handler(BaseHTTPRequestHandler):
                 ).rowcount
             if inserted:
                 run_checks_in_background({handle})
-                self.redirect(f"Following @{handle}. Fetching the latest {BACKFILL_COUNT} videos in the background.")
+                self.redirect(
+                    f"Following @{handle}. Fetching the latest {BACKFILL_COUNT} videos in the background."
+                )
             else:
                 self.redirect(f"Already following @{handle}.")
         elif self.path == "/remove":
@@ -344,19 +393,29 @@ class Handler(BaseHTTPRequestHandler):
                 with db() as conn:
                     conn.execute("DELETE FROM videos WHERE handle = ?", (handle,))
                     conn.execute("DELETE FROM profiles WHERE handle = ?", (handle,))
-            self.redirect(f"Stopped following @{handle}. Saved videos stay in offtiktok.")
+            self.redirect(
+                f"Stopped following @{handle}. Saved videos stay in offtiktok."
+            )
         elif self.path == "/save":
             tiktok_url = fields.get("url", [""])[0].strip()
             parsed = urllib.parse.urlparse(tiktok_url)
             hostname = parsed.hostname or ""
-            if parsed.scheme not in ("http", "https") or not (hostname == "tiktok.com" or hostname.endswith(".tiktok.com")):
+            if parsed.scheme not in ("http", "https") or not (
+                hostname == "tiktok.com" or hostname.endswith(".tiktok.com")
+            ):
                 self.redirect("That doesn't look like a TikTok link.")
                 return
-            threading.Thread(target=save_single_video, args=(tiktok_url,), daemon=True).start()
-            self.redirect("Saving the video in the background. Reload in a few seconds.")
+            threading.Thread(
+                target=save_single_video, args=(tiktok_url,), daemon=True
+            ).start()
+            self.redirect(
+                "Saving the video in the background. Reload in a few seconds."
+            )
         elif self.path == "/check":
             run_checks_in_background()
-            self.redirect("Checking all profiles in the background. Reload in a minute.")
+            self.redirect(
+                "Checking all profiles in the background. Reload in a minute."
+            )
         else:
             self.send_html("<p>Not found</p>", 404)
 

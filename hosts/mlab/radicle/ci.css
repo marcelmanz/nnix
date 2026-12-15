@@ -38,24 +38,58 @@ body {
   padding: 2rem 2vw 4rem;
   background: var(--bg);
   color: var(--fg);
-  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  font:
+    15px/1.55 system-ui,
+    -apple-system,
+    "Segoe UI",
+    sans-serif;
 }
 
-h1 { font-size: 1.6rem; margin: 0 0 1rem; }
-h2 { font-size: 1.1rem; margin: 2.2rem 0 0.8rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--line); }
+h1 {
+  font-size: 1.6rem;
+  margin: 0 0 1rem;
+}
+h2 {
+  font-size: 1.1rem;
+  margin: 2.2rem 0 0.8rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--line);
+}
 
-a { color: var(--link); text-decoration: none; }
-a:hover { text-decoration: underline; }
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
 
-ul { padding-left: 1.2rem; }
-li { margin: 0.2rem 0; }
+ul {
+  padding-left: 1.2rem;
+}
+li {
+  margin: 0.2rem 0;
+}
 
-code, pre, span.who, span.run_id, span.adapter-run-id, span.broker-run-id, span.timestamp {
+code,
+pre,
+span.who,
+span.run_id,
+span.adapter-run-id,
+span.broker-run-id,
+span.timestamp {
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
-code { padding: 0.1em 0.35em; border-radius: 4px; background: var(--code); font-size: 0.88em; }
+code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--code);
+  font-size: 0.88em;
+}
 
-blockquote { margin: 0.6rem 0; }
+blockquote {
+  margin: 0.6rem 0;
+}
 pre {
   margin: 0;
   padding: 0.9rem 1rem;
@@ -67,40 +101,123 @@ pre {
   line-height: 1.45;
 }
 
-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-th { color: var(--muted); font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-th, td { padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--line); word-break: break-word; }
-tr:nth-child(even) { background: transparent; }
-tbody tr:hover, tr:hover td { background: var(--row); }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+th {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+th,
+td {
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  word-break: break-word;
+}
+tr:nth-child(even) {
+  background: transparent;
+}
+tbody tr:hover,
+tr:hover td {
+  background: var(--row);
+}
 
-span.adapter-run-id, span.broker-run-id, span.timestamp, span.job-cob-id { color: var(--muted); font-size: 0.78rem; }
+span.adapter-run-id,
+span.broker-run-id,
+span.timestamp,
+span.job-cob-id {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
 
-span.success, span.failure, span.unknown, .run-status span[class~="success"], .run-status span[class~="failure"], .run-status span[class~="running"] {
+span.success,
+span.failure,
+span.unknown,
+.run-status span[class~="success"],
+.run-status span[class~="failure"],
+.run-status span[class~="running"] {
   display: inline-block;
   padding: 0.1rem 0.6rem;
   border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 600;
 }
-span.success, .run-status span[class~="success"] { color: var(--ok); background: var(--ok-bg); }
-span.failure, .run-status span[class~="failure"] { color: var(--bad); background: var(--bad-bg); }
-span.running, .run-status span[class~="running"] { color: var(--run); background: var(--run-bg); }
-span.unknown { color: var(--muted); background: var(--row); }
+span.success,
+.run-status span[class~="success"] {
+  color: var(--ok);
+  background: var(--ok-bg);
+}
+span.failure,
+.run-status span[class~="failure"] {
+  color: var(--bad);
+  background: var(--bad-bg);
+}
+span.running,
+.run-status span[class~="running"] {
+  color: var(--run);
+  background: var(--run-bg);
+}
+span.unknown {
+  color: var(--muted);
+  background: var(--row);
+}
 
-b { font-weight: 700; }
+b {
+  font-weight: 700;
+}
 
-b.result { display: inline-block; padding: 0.05rem 0.6rem; border-radius: 999px; font-size: 0.8rem; letter-spacing: 0.03em; }
-b.result.success { color: var(--ok); background: var(--ok-bg); }
-b.result.failure { color: var(--bad); background: var(--bad-bg); }
+b.result {
+  display: inline-block;
+  padding: 0.05rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+}
+b.result.success {
+  color: var(--ok);
+  background: var(--ok-bg);
+}
+b.result.failure {
+  color: var(--bad);
+  background: var(--bad-bg);
+}
 
 /* Run log: collapse the noisy steps, keep the last one (the real output) open. */
-body > div h2 + pre, blockquote pre { max-height: 14rem; }
-body > div > blockquote:last-of-type pre { max-height: none; }
+body > div h2 + pre,
+blockquote pre {
+  max-height: 14rem;
+}
+body > div > blockquote:last-of-type pre {
+  max-height: none;
+}
 
 /* Table of contents: one line per step. */
-body > div:first-of-type ul { list-style: none; padding-left: 0; }
-body > div:first-of-type li { margin: 0.1rem 0; }
-body > div:first-of-type li a code { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+body > div:first-of-type ul {
+  list-style: none;
+  padding-left: 0;
+}
+body > div:first-of-type li {
+  margin: 0.1rem 0;
+}
+body > div:first-of-type li a code {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
 
-.crumbs { margin-bottom: 1.2rem; font-size: 0.85rem; color: var(--muted); }
-.crumbs .sep { margin: 0 0.45rem; }
+.crumbs {
+  margin-bottom: 1.2rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.crumbs .sep {
+  margin: 0 0.45rem;
+}

@@ -779,7 +779,9 @@ def cmd_export(args: argparse.Namespace) -> int:
                 else []
             )
             prefetch_index = {str(p): i for i, p in enumerate(prefetch_paths)}
-            prefetch = prefetching(prefetch_paths, getattr(lib, "ffmpeg_location", None))
+            prefetch = prefetching(
+                prefetch_paths, getattr(lib, "ffmpeg_location", None)
+            )
             with batch, prefetch as analysis_ahead:
                 dirty = 0
                 for index, (rel, path) in enumerate(audio, start=1):
@@ -885,7 +887,9 @@ def cmd_export(args: argparse.Namespace) -> int:
                             relinked = True
                             by_path.pop(previous_dest_rel.casefold(), None)
                             by_path[dest_rel.casefold()] = dest_rel
-                            LOG.info("~ %s moved %s -> %s", rel, previous_dest_rel, dest_rel)
+                            LOG.info(
+                                "~ %s moved %s -> %s", rel, previous_dest_rel, dest_rel
+                            )
                         existed = bool(previous_track or dest_rel.casefold() in by_path)
 
                         track = lib.add_track(
