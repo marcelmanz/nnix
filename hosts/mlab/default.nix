@@ -33,6 +33,7 @@
     ./kittygram.nix
     ./lan-ipv6-prefix.nix
     ./laptop-netconsole.nix
+    ./uplink-failover.nix
     ./livekit.nix
     ./matrix.nix
     ./metube.nix
@@ -319,7 +320,13 @@
         # Wavlink 10G (atlantic) — primary cable NIC
         matchConfig.MACAddress = "80:3f:5d:fd:d0:35";
         address = ["192.168.1.140/24"];
-        routes = [{Gateway = "192.168.1.1";}];
+        routes = [
+          {
+            Gateway = "192.168.1.1";
+            # Must stay above uplink-failover's metric, see uplink-failover.nix.
+            Metric = 100;
+          }
+        ];
         networkConfig = {
           DHCP = "ipv6"; # SLAAC/DHCPv6 only; static IPv4 (was dhcpcd noipv4)
           LLDP = false; # LLDP client socket fails here ("Address family not
@@ -344,7 +351,13 @@
         # Built-in 2.5G (igc) — fallback cable NIC, same .140
         matchConfig.MACAddress = "38:05:25:35:30:0a";
         address = ["192.168.1.140/24"];
-        routes = [{Gateway = "192.168.1.1";}];
+        routes = [
+          {
+            Gateway = "192.168.1.1";
+            # Must stay above uplink-failover's metric, see uplink-failover.nix.
+            Metric = 100;
+          }
+        ];
         networkConfig = {
           DHCP = "ipv6";
           LLDP = false; # see 10-lan10g above

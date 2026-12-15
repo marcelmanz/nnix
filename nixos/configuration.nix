@@ -25,17 +25,18 @@
   programs.nix-ld.enable = true;
 
   nix.distributedBuilds = true;
+  # Temporarily off: mlab is unreachable while its fiber is down, and every derivation waits out the SSH timeout.
   nix.buildMachines = [
-    {
-      hostName = "mlab";
-      system = "x86_64-linux";
-      protocol = "ssh-ng";
-      # sshUser = "root";
-      # sshKey = "/home/${username}/.ssh/mlab_key";
-      maxJobs = 8;
-      speedFactor = 2;
-      supportedFeatures = ["nixos-test" "benchmark" "big-parallel" "kvm"];
-    }
+    # {
+    #   hostName = "mlab";
+    #   system = "x86_64-linux";
+    #   protocol = "ssh-ng";
+    #   # sshUser = "root";
+    #   # sshKey = "/home/${username}/.ssh/mlab_key";
+    #   maxJobs = 8;
+    #   speedFactor = 2;
+    #   supportedFeatures = ["nixos-test" "benchmark" "big-parallel" "kvm"];
+    # }
   ];
 
   programs.ssh.extraConfig = ''
@@ -78,7 +79,8 @@
     experimental-features = ["nix-command" "flakes"];
 
     substituters = [
-      "https://cache.marcel.cool/system"
+      # Temporarily off: mlab is unreachable while its fiber is down, and every build waits out the timeouts.
+      # "https://cache.marcel.cool/system"
       "https://psysonic.cachix.org"
       "https://cache.nixos.org"
     ];
