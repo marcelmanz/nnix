@@ -270,7 +270,8 @@ in {
     fallback = true;
     "builders-use-substitutes" = true;
     substituters = [
-      "https://cache.marcel.cool/system"
+      # Temporarily off: mlab is unreachable while its fiber is down, and every build waits out the timeouts.
+      # "https://cache.marcel.cool/system"
       "https://cache.nixos.org"
     ];
     trusted-public-keys = [
