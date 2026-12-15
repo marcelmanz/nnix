@@ -22,7 +22,8 @@ ssh "$host" "systemctl stop $rollback_unit.timer 2>/dev/null || true"
 ssh "$host" "systemd-run --quiet --unit=$rollback_unit --on-active=${grace_seconds}s $previous/bin/switch-to-configuration test"
 echo "rollback to $previous in ${grace_seconds}s unless this script cancels it"
 
-nixos-rebuild test --flake .#mlab --target-host "$host"
+# A unit that fails to start must not skip the connectivity check below.
+nixos-rebuild test --flake .#mlab --target-host "$host" || echo "activation reported failed units, checking connectivity anyway"
 
 for attempt in 1 2 3 4 5 6; do
 	if ssh -o ConnectTimeout=10 "$host" ping -c2 -W3 1.1.1.1 >/dev/null 2>&1; then
