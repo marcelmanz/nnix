@@ -221,6 +221,25 @@ in {
         # device terminfo db is minimal
         SetEnv = {TERM = "vt100";};
       };
+      "tgw40" = {
+        hostname = "test40.gateways-x4.vpn";
+        user = "root";
+        # sshd ignores authorized_keys, so share one password-authenticated connection
+        controlMaster = "auto";
+        controlPath = "~/.ssh/cm-%r@%h:%p";
+        controlPersist = "8h";
+        serverAliveInterval = 60;
+        # device terminfo db is minimal
+        SetEnv = {TERM = "vt100";};
+      };
+      "*.gateways-x4.vpn" = {
+        # Pritunl Zero signs this key for a few hours; refresh it with `pritunl-ssh`
+        identityFile = "~/.ssh/id_ed25519_pritunl";
+        certificateFile = "~/.ssh/id_ed25519_pritunl-cert.pub";
+        identitiesOnly = true;
+        serverAliveInterval = 60;
+        SetEnv = {TERM = "vt100";};
+      };
     };
   };
 
