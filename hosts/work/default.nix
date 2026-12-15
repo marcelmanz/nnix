@@ -233,6 +233,92 @@ in {
     fi
   '';
 
+  # TEMPORARY while mlab's fiber is down: remove this, the warning below and the /etc/hosts block once it is back.
+  warnings = [
+    "TEMPORARY: mlabTailnetHosts routes *.marcel.cool over the tailnet while mlab's fiber is down; remove it from hosts/work/default.nix once the fiber is back."
+  ];
+
+  # mlab's uplink accepts no inbound connections, so *.marcel.cool is reached over the tailnet while tailscale knows mlab.
+  home.activation.mlabTailnetHosts = let
+    mlabHostnames = [
+      "marcel.cool"
+      "ssh.marcel.cool"
+      "git.marcel.cool"
+      "cache.marcel.cool"
+      "matrix.marcel.cool"
+      "agent.marcel.cool"
+      "ai.marcel.cool"
+      "audiobooks.marcel.cool"
+      "auth.marcel.cool"
+      "bazarr.marcel.cool"
+      "bcsync.marcel.cool"
+      "blog.marcel.cool"
+      "calibre.marcel.cool"
+      "chaptarr.marcel.cool"
+      "djexport.marcel.cool"
+      "files.marcel.cool"
+      "grafana.marcel.cool"
+      "home.marcel.cool"
+      "img.marcel.cool"
+      "insta.marcel.cool"
+      "jellyfin.marcel.cool"
+      "lidarr.marcel.cool"
+      "live.marcel.cool"
+      "livedj.marcel.cool"
+      "maintenance.marcel.cool"
+      "metube.marcel.cool"
+      "music.marcel.cool"
+      "navi.marcel.cool"
+      "nitter.marcel.cool"
+      "notes.marcel.cool"
+      "offtiktok.marcel.cool"
+      "offtiktok-api.marcel.cool"
+      "paperless.marcel.cool"
+      "pinchflat.marcel.cool"
+      "prowlarr.marcel.cool"
+      "qbit.marcel.cool"
+      "radarr.marcel.cool"
+      "radio.marcel.cool"
+      "rss.marcel.cool"
+      "sabnzbd.marcel.cool"
+      "seafile.marcel.cool"
+      "search.marcel.cool"
+      "seerr.marcel.cool"
+      "shoko.marcel.cool"
+      "slskd.marcel.cool"
+      "sonarr.marcel.cool"
+      "soulbeet.marcel.cool"
+      "status.marcel.cool"
+      "streamcam.marcel.cool"
+      "studio.marcel.cool"
+      "sync.marcel.cool"
+      "tags.marcel.cool"
+      "tiktok.marcel.cool"
+      "todo.marcel.cool"
+      "vault.marcel.cool"
+      "vpn.marcel.cool"
+      "yt.marcel.cool"
+    ];
+  in
+    config.lib.dag.entryAfter ["writeBoundary"] ''
+      begin="# mlab-tailnet begin (home-manager)"
+      end="# mlab-tailnet end (home-manager)"
+      wanted=""
+      if mlabIp=$(/usr/bin/tailscale ip -4 mlab 2>/dev/null) && [ -n "$mlabIp" ]; then
+        wanted="$begin
+      $mlabIp ${builtins.concatStringsSep " " mlabHostnames}
+      $end"
+      fi
+      current=$(${pkgs.gawk}/bin/awk -v b="$begin" -v e="$end" '$0==b{p=1} p{print} $0==e{p=0}' /etc/hosts)
+      if [ "$current" != "$wanted" ]; then
+        newHosts=$(mktemp)
+        ${pkgs.gawk}/bin/awk -v b="$begin" -v e="$end" '$0==b{p=1} !p{print} $0==e{p=0}' /etc/hosts > "$newHosts"
+        [ -n "$wanted" ] && printf '%s\n' "$wanted" >> "$newHosts"
+        run /usr/bin/sudo /usr/bin/cp "$newHosts" /etc/hosts
+        rm -f "$newHosts"
+      fi
+    '';
+
   systemd.user.services.openlogi-agent = {
     Unit = {
       Description = "OpenLogi background agent (Logitech HID++ device control)";
