@@ -375,6 +375,10 @@ in {
         source = link "${dots}/.agents/skills/tp-search";
         force = true;
       };
+      ".claude/skills/home-router" = {
+        source = link "${dots}/.agents/skills/home-router";
+        force = true;
+      };
       ".agents/AGENTS.md".source = link "${dots}/.agents/AGENTS.md";
       ".config/btop/btop.conf".source = link "${dots}/.config/btop/btop.conf";
       ".codex/AGENTS.md".source = link "${dots}/.agents/AGENTS.md";

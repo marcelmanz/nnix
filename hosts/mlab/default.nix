@@ -33,7 +33,6 @@
     ./kittygram.nix
     ./lan-ipv6-prefix.nix
     ./laptop-netconsole.nix
-    ./tailscale.nix
     ./uplink-failover.nix
     ./livekit.nix
     ./matrix.nix
