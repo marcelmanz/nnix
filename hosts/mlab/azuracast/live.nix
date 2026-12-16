@@ -1,9 +1,16 @@
 {
   config,
+  lib,
   pkgs,
   services,
   ...
-}: {
+}: let
+  scarlettUnplugged = true;
+in {
+  warnings =
+    lib.optional scarlettUnplugged
+    "azuracast/live.nix: scarlettUnplugged = true, so azuracast-live-mix and azuracast-live-monitor don't start at boot. Set it to false once the Scarlett 2i2 and the USB mic are plugged back in.";
+
   sops.secrets."azuracast_dj_password" = {};
 
   # snd-aloop: a virtual sound card whose device 0 and device 1 are cross-wired - whatever's
@@ -32,7 +39,7 @@
   systemd.services.azuracast-live-mix = {
     description = "Mix Scarlett 2i2 + USB mic into the loopback device darkice reads from";
     after = ["sound.target"];
-    wantedBy = ["multi-user.target"];
+    wantedBy = lib.optionals (!scarlettUnplugged) ["multi-user.target"];
     serviceConfig = {
       Type = "simple"; # ffmpeg's own alsa output negotiates a 128-frame (~3ms) period against Loopback's
       # 131072-frame buffer - impossible for a non-hard-realtime filter pipeline to service
@@ -219,7 +226,7 @@
     description = "Publish the live mix to mediamtx for sub-second LAN monitoring";
     after = ["sound.target" "azuracast-live-mix.service" "mediamtx.service"];
     bindsTo = ["azuracast-live-mix.service"];
-    wantedBy = ["multi-user.target"];
+    wantedBy = lib.optionals (!scarlettUnplugged) ["multi-user.target"];
     serviceConfig = {
       Type = "simple";
       Restart = "on-failure";
