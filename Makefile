@@ -1,4 +1,4 @@
-.PHONY: format nixos nixos-nixbuild mlab mlab-safe mlab-gc nixos-nixbuild-mlab droid hm news sops android-mirror whatsapp-register whatsapp-update azuracast-connect azuracast-report azuracast-clear-chat purge-offtiktok radicle-app
+.PHONY: format nixos nixos-nixbuild prepare-dev mlab mlab-safe mlab-gc nixos-nixbuild-mlab droid hm news sops android-mirror whatsapp-register whatsapp-update azuracast-connect azuracast-report azuracast-clear-chat purge-offtiktok radicle-app
 
 lint: 
 	@nix run .#ruff -- check --fix
@@ -27,8 +27,10 @@ nixos-nixbuild:
 		--option builders-use-substitutes true \
 		--option max-jobs 0
 
-mlab:
+prepare-dev:
 	nix flake update nvim dots
+
+mlab: prepare-dev
 	@if ssh -q -o ConnectTimeout=5 root@mlab-local exit 2>/dev/null; then \
 		nixos-rebuild switch  --flake .#mlab --target-host root@mlab-local; \
 	else \
@@ -39,8 +41,7 @@ mlab:
 	@mkdir -p $(HOME)/.cache/nix-roots
 	@nix build .#nixosConfigurations.mlab.config.system.build.toplevel --out-link $(HOME)/.cache/nix-roots/mlab
 
-mlab-safe:
-	nix flake update nvim dots
+mlab-safe: prepare-dev
 	scripts/deploy-mlab-safe.sh
 
 mlab-gc:
@@ -77,7 +78,7 @@ radicle-app:
 	echo "seeding $$rid on mlab"; \
 	radit "$$rid"
 
-nixos-nixbuild-mlab:
+nixos-nixbuild-mlab: prepare-dev
 	sudo nixos-rebuild switch --flake .#mlab --target-host root@mlab-local; \
 		--option builders "@/tmp/nixbuild-machines" \
 		--option builders-use-substitutes true \
