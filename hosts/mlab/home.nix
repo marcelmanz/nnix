@@ -26,6 +26,7 @@
     file.".config/direnv/direnv.toml".source = "${inputs.dots}/.config/direnv/direnv.toml";
 
     file.".bash_aliases".source = "${inputs.dots}/.bash_aliases";
+    file.".vimrc".source = "${inputs.dots}/.vimrc";
     file."clones/forks/xelabash".source = inputs.xelabash;
 
     activation.cloneDevTemplates = lib.hm.dag.entryAfter ["writeBoundary"] ''
