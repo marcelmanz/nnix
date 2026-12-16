@@ -55,7 +55,6 @@
       ConnectTimeout 5
       ExitOnForwardFailure yes
       Ciphers aes128-gcm@openssh.com
-      IPQoS=throughput
       # Toggle Compression: ssh -o Compression=no mlab
   '';
 

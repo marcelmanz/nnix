@@ -169,12 +169,14 @@ in {
         identityFile = "~/.ssh/mlab_key";
         identitiesOnly = true;
         addressFamily = "inet";
+        obscureKeystrokeTiming = "no";
       };
       "mlab-local" = {
         hostname = "192.168.1.140";
         user = "root";
         identityFile = "~/.ssh/mlab_key";
         identitiesOnly = true;
+        obscureKeystrokeTiming = "no";
       };
       "droid" = {
         hostname = "100.112.164.46";
