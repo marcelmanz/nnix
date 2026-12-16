@@ -243,6 +243,9 @@
     '';
   };
 in {
+  # Needed because the dns-leak rule failed without these modules on 2026-12-16.
+  boot.kernelModules = [ "xt_limit" "xt_LOG" ];
+
   sops.secrets."pia_user" = {};
   sops.secrets."pia_pass" = {};
 
