@@ -33,6 +33,8 @@
         $DRY_RUN_CMD mkdir -p "$HOME/clones/own"
         $DRY_RUN_CMD ${pkgs.git}/bin/git clone https://github.com/marcelmanz/dev-templates.git \
           "$HOME/clones/own/dev-templates"
+      else
+        $DRY_RUN_CMD ${pkgs.git}/bin/git -C "$HOME/clones/own/dev-templates" pull --ff-only -q || true
       fi
     '';
 

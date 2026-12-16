@@ -75,7 +75,7 @@ in {
 
   programs.mpv = {
     enable = true;
-    package = pkgsStable.mpv;
+    package = pkgs.mpv;
     # scripts = [pkgsStable.mpvScripts.mpris];
   };
 

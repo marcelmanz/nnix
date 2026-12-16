@@ -235,6 +235,7 @@ with pkgs; [
   wlr-layout-ui
   wlr-randr
   wob
+  iamb
   wifitui
   xan
   xlsx2csv

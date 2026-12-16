@@ -278,6 +278,7 @@ in {
       ".config/zk"
       ".config/cliflux"
       ".config/bluetuith"
+      ".config/iamb"
       ".pi"
       ".newsboat"
     ])

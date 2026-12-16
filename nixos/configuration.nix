@@ -471,6 +471,10 @@
         owner = username;
       };
       "attic_token" = {};
+      "matrix_admin_password" = {
+        owner = username;
+        mode = "0400";
+      };
       "github_ssh_key" = {
         sopsFile = ../secrets/ssh.yaml;
         owner = username;

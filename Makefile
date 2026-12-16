@@ -1,4 +1,4 @@
-.PHONY: format nixos nixos-nixbuild mlab mlab-gc nixos-nixbuild-mlab droid hm news sops android-mirror whatsapp-register whatsapp-update azuracast-connect azuracast-report azuracast-clear-chat purge-offtiktok radicle-app
+.PHONY: format nixos nixos-nixbuild mlab mlab-safe mlab-gc nixos-nixbuild-mlab droid hm news sops android-mirror whatsapp-register whatsapp-update azuracast-connect azuracast-report azuracast-clear-chat purge-offtiktok radicle-app
 
 lint: 
 	@nix run .#ruff -- check --fix
@@ -28,6 +28,7 @@ nixos-nixbuild:
 		--option max-jobs 0
 
 mlab:
+	nix flake update nvim dots
 	@if ssh -q -o ConnectTimeout=5 root@mlab-local exit 2>/dev/null; then \
 		nixos-rebuild switch  --flake .#mlab --target-host root@mlab-local; \
 	else \
@@ -37,6 +38,10 @@ mlab:
 	@# reuses the toplevel just built above (instant), just adds the root.
 	@mkdir -p $(HOME)/.cache/nix-roots
 	@nix build .#nixosConfigurations.mlab.config.system.build.toplevel --out-link $(HOME)/.cache/nix-roots/mlab
+
+mlab-safe:
+	nix flake update nvim dots
+	scripts/deploy-mlab-safe.sh
 
 mlab-gc:
 	@host=root@mlab-local; \
