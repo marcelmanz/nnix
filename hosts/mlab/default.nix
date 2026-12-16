@@ -661,6 +661,18 @@
     users.dev = {
       imports = [./home.nix];
       home.packages = [pkgs.prq];
+      home.file.".gitconfig".text = ''
+        [includeIf "hasconfig:remote.*.url:git@github.com:*/**"]
+          path = ~/.gitconfig-github
+        [includeIf "hasconfig:remote.*.url:https://github.com/**"]
+          path = ~/.gitconfig-github
+        [includeIf "hasconfig:remote.*.url:ssh://git@github.com/**"]
+          path = ~/.gitconfig-github
+      '';
+      home.file.".gitconfig-github".text = ''
+        [user]
+          email = 62728887+marcelmanz@users.noreply.github.com
+      '';
       home.file.".config/prq/config.toml".text = ''
         inputs = ["~/clones/own"]
         use_inputs = "fallback"

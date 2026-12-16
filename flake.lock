@@ -73,11 +73,11 @@
     "dots": {
       "flake": false,
       "locked": {
-        "lastModified": 1796131172,
-        "narHash": "sha256-v8ILPkF1upcu9fTt/7/lv4I+Dp13BNBNuQD+jaNf+IE=",
+        "lastModified": 1797360646,
+        "narHash": "sha256-XRVZ4W3gHVSVNCea+vIkuQHKZWw9ptLuFaLs53mttyQ=",
         "owner": "marcelmanz",
         "repo": "dots",
-        "rev": "caf44c651d4f3701a38014dd31b7d84243bda7eb",
+        "rev": "57034cfcbbc2c953612c30d966b900a90e1a6149",
         "type": "github"
       },
       "original": {
@@ -876,11 +876,11 @@
         "nixpkgs-unstable": "nixpkgs-unstable"
       },
       "locked": {
-        "lastModified": 1795996603,
-        "narHash": "sha256-tdrNdWNGTlR5x/+nF4xdUsWDwdEg3sktiipJDJHGqZc=",
+        "lastModified": 1796435498,
+        "narHash": "sha256-lW3nFD7cTSnHUFLGqslQoQMF7nt0KtFZlmqdyTa4BW4=",
         "owner": "marcelmanz",
         "repo": "nvim-lua",
-        "rev": "d8485bc77554399065f5bf3ee26384bfd2cd9998",
+        "rev": "8f46aeddb9f169178b1dc43030d13e468a5e2f44",
         "type": "github"
       },
       "original": {

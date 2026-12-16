@@ -36,6 +36,10 @@
       else
         $DRY_RUN_CMD ${pkgs.git}/bin/git -C "$HOME/clones/own/dev-templates" pull --ff-only -q || true
       fi
+      if [ -e "$HOME/clones/own/dev-templates/.git" ]; then
+        $DRY_RUN_CMD ${pkgs.git}/bin/git -C "$HOME/clones/own/dev-templates" remote set-url --push origin \
+          git@github.com:marcelmanz/dev-templates.git
+      fi
     '';
 
     # tea: log into codeberg using the sops token.
@@ -98,6 +102,9 @@
     initExtra = ''
       source ${inputs.dots}/.bashrc
       export SYNTHETIC_API_KEY="$(cat /run/secrets/synthetic_api_key 2>/dev/null)"
+      if [ -r /run/secrets/github_dev_token ]; then
+        export GH_TOKEN="$(cat /run/secrets/github_dev_token)"
+      fi
     '';
   };
 
