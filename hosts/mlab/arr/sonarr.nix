@@ -9,12 +9,13 @@
 
   services.sonarr = {
     enable = true;
+    group = "media";
     openFirewall = false; # nginx fronts this
   };
 
   users.users.sonarr = {
     isSystemUser = true;
-    group = "sonarr";
+    group = "media";
     extraGroups = ["media"];
   };
   users.groups.sonarr = {};

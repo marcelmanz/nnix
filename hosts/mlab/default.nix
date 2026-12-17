@@ -183,8 +183,8 @@
     "d /var/lib/media/downloads/incomplete 2775 root media -"
 
     # Media Folders
-    "d /var/lib/media/tv 0775 root media -"
-    "d /var/lib/media/movies 0775 root media -"
+    "d /var/lib/media/tv 2775 root media -"
+    "d /var/lib/media/movies 2775 root media -"
     # Owner 1000 (dev on host == azuracast in the container): AzuraCast writes
     # .albumart/.covers cache dot-dirs at this root. The container's UID 1000
     # worker can't use the media group for write — podman --group-add=986 only
