@@ -391,7 +391,10 @@
   };
 
   services.dnsmasq.enable = true;
+  services.dnsmasq.resolveLocalQueries = false;
   services.dnsmasq.settings = {
+    no-resolv = true;
+    server = config.networking.nameservers;
     interface = "enp1s0";
     bind-interfaces = true;
     # Answer only queries from directly-attached subnets.
