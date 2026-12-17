@@ -22,6 +22,8 @@ in {
   ];
 
   systemd.services.shoko = {
+    after = ["network-online.target"];
+    wants = ["network-online.target"];
     path = [pkgs.dotnet-runtime];
     preStart = ''
       rm -rf /var/lib/shoko/AVDump
