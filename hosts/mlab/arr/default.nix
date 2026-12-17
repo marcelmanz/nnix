@@ -9,5 +9,7 @@
     ./chaptarr.nix
     ./unpackerr.nix
     ./spanish-profile.nix
+    ./anime-root.nix
+    ./bazarr-subtitles.nix
   ];
 }

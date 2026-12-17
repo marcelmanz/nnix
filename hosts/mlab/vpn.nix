@@ -279,7 +279,7 @@ in {
   systemd.services.sonarr.vpnConfinement = piaConfined;
   systemd.services.radarr.vpnConfinement = piaConfined;
   systemd.services.lidarr.vpnConfinement = piaConfined;
-  systemd.services.bazarr.vpnConfinement = piaConfined;
+  systemd.services."podman-bazarr".vpnConfinement = piaConfined;
   systemd.services.prowlarr.vpnConfinement = piaConfined;
   systemd.services."podman-chaptarr".vpnConfinement = piaConfined;
   systemd.services."podman-buildarr".vpnConfinement = piaConfined;
@@ -294,7 +294,7 @@ in {
       "sonarr.service"
       "radarr.service"
       "lidarr.service"
-      "bazarr.service"
+      "podman-bazarr.service"
       "prowlarr.service"
       "podman-chaptarr.service"
       "podman-buildarr.service"

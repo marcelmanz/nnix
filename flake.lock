@@ -876,11 +876,11 @@
         "nixpkgs-unstable": "nixpkgs-unstable"
       },
       "locked": {
-        "lastModified": 1796435498,
-        "narHash": "sha256-lW3nFD7cTSnHUFLGqslQoQMF7nt0KtFZlmqdyTa4BW4=",
+        "lastModified": 1797460192,
+        "narHash": "sha256-2euHdGdOHDu4/v1x/G7/noizLx2qOhXMs8Lw8//NgvA=",
         "owner": "marcelmanz",
         "repo": "nvim-lua",
-        "rev": "8f46aeddb9f169178b1dc43030d13e468a5e2f44",
+        "rev": "79daf4652f437b81cd6690ec99e6857d4f749e3e",
         "type": "github"
       },
       "original": {
