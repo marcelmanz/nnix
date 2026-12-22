@@ -53,6 +53,10 @@
         avg-size = 65536;
         max-size = 262144;
       };
+      garbage-collection = {
+        interval = "12 hours";
+        default-retention-period = "30 days";
+      };
     };
   };
 }

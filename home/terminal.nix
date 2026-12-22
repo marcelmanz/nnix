@@ -331,7 +331,6 @@ in {
       ".inputrc".source = link "${dots}/.inputrc";
       ".taskrc".source = link "${dots}/.taskrc";
       ".config/direnv/direnv.toml".source = link "${dots}/.config/direnv/direnv.toml";
-      ".config/clangd/config.yaml".source = link "${dots}/.config/clangd/config.yaml";
       ".claude/settings.json".source = link "${dots}/.claude/settings.json";
       ".symposium/config.toml" = {
         source = link "${dots}/.symposium/config.toml";
@@ -343,10 +342,6 @@ in {
       };
       ".claude/skills/antislop" = {
         source = link "${dots}/.agents/skills/antislop";
-        force = true;
-      };
-      ".claude/skills/bbpr-review" = {
-        source = link "${dots}/.agents/skills/bbpr-review";
         force = true;
       };
       ".claude/skills/branch-explained" = {
@@ -363,10 +358,6 @@ in {
       };
       ".claude/skills/summarize-changes" = {
         source = link "${dots}/.agents/skills/summarize-changes";
-        force = true;
-      };
-      ".claude/skills/agent-rules" = {
-        source = link "${dots}/.agents/skills/agent-rules";
         force = true;
       };
       ".claude/skills/changelog-enrich" = {

@@ -1,4 +1,4 @@
-.PHONY: format nixos nixos-nixbuild prepare-dev mlab mlab-safe mlab-gc nixos-nixbuild-mlab droid hm news sops android-mirror whatsapp-register whatsapp-update azuracast-connect azuracast-report azuracast-clear-chat purge-offtiktok radicle-app
+.PHONY: format nixos nixos-nixbuild prepare-dev mlab mlab-safe mlab-gc nixos-nixbuild-mlab droid hm news sops android-mirror whatsapp-register whatsapp-update azuracast-connect azuracast-report azuracast-clear-chat purge-offtiktok purge-watched radicle-app
 
 lint: 
 	@nix run .#ruff -- check --fix
@@ -66,6 +66,18 @@ purge-offtiktok:
 		runuser -u offtiktokapi -- sqlite3 $$db \"PRAGMA foreign_keys = ON; DELETE FROM Video WHERE postId IN (SELECT id FROM Post WHERE tiktokId = '\$$id'); DELETE FROM Carousel WHERE postId IN (SELECT id FROM Post WHERE tiktokId = '\$$id'); DELETE FROM Post WHERE tiktokId = '\$$id';\"; \
 		if [ -f /var/lib/tiktok-follow/follow.db ]; then runuser -u tiktok-follow -- sqlite3 /var/lib/tiktok-follow/follow.db \"UPDATE videos SET status = 'purged', post_id = NULL, error = NULL WHERE tiktok_id = '\$$id';\"; fi; \
 		echo \"removed \$$id\"; done"
+
+purge-watched:
+	@host=root@mlab-local; \
+	ssh -n -q -o ConnectTimeout=5 $$host exit 2>/dev/null || host=root@mlab; \
+	selected=$$(ssh -n $$host purge-watched list \
+		| fzf --multi --delimiter='\t' --with-nth=2 --prompt='delete watched (tab selects)> '); \
+	[ -n "$$selected" ] || { echo "nothing selected"; exit 0; }; \
+	echo "$$selected" | cut -f2-; \
+	printf 'Delete these %s file(s) from mlab? [y/N] ' "$$(echo "$$selected" | wc -l)"; \
+	read answer; \
+	[ "$$answer" = y ] || { echo "aborted"; exit 0; }; \
+	echo "$$selected" | cut -f1 | ssh $$host purge-watched delete
 
 # make radicle-app APP=<name-or-rid>; names resolve through local `rad ls`
 radicle-app:
