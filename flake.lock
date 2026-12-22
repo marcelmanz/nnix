@@ -73,11 +73,11 @@
     "dots": {
       "flake": false,
       "locked": {
-        "lastModified": 1797469366,
-        "narHash": "sha256-p/9YMYy+fSmtal9+69P3KqnwJuBIQs9ydbuq4NfAyXo=",
+        "lastModified": 1797857056,
+        "narHash": "sha256-+jiheXhcRHNW+EPU0gzDvBgTBA+JBjbKnnfBE56qPU8=",
         "owner": "marcelmanz",
         "repo": "dots",
-        "rev": "2ba499e1783b45de4a01ac7cdc79beb1ba8956cf",
+        "rev": "7d6146be38c10955fe8a6c05c767dbb3550946c9",
         "type": "github"
       },
       "original": {
