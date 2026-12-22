@@ -983,11 +983,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797350419,
-        "narHash": "sha256-PYTlOWamXO0FZ2DP5l/+gnyxezMaHWbZV6bh+HJZAMc=",
+        "lastModified": 1797940230,
+        "narHash": "sha256-QlHphVYb6uKfCojCuTyOQW7pDUfdKRvwvozaT+vPnPc=",
         "ref": "refs/heads/main",
-        "rev": "c2cec8cc7d10219f2b68149fad9b4737fb1c4370",
-        "revCount": 243,
+        "rev": "a23cfb8bf544ebbd4c44ddc4272bd9b5ecce278f",
+        "revCount": 244,
         "type": "git",
         "url": "https://git.marcel.cool/prq.git"
       },

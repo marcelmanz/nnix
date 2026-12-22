@@ -94,7 +94,7 @@ with pkgs; [
   hax
   hcloud
   htmlq
-  htop
+  htop-vim
   hyprland-workspaces
   imagemagick
   ink-md

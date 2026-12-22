@@ -21,6 +21,7 @@ https://git.marcel.cool and served to peers on `ssh.marcel.cool:8776`.
 | `../proxy.nix`               | `git.marcel.cool`: explorer UI + httpd API/git routes        |
 | `home/terminal-packages.nix` | `rad` CLI (`radicle-node`)                                   |
 | `home/terminal.nix`          | `radit`, seeds the current repo on mlab                      |
+| `home/terminal.nix`          | `mlab-radicle-tunnel`, connects the laptop node to mlab      |
 | `home/gui.nix`               | `radicle-desktop`, GUI for issues/patches/comments           |
 | dots `.bashrc`               | `rad` wrapper: `rad init` is public + radit reminder         |
 
@@ -33,12 +34,15 @@ https://git.marcel.cool and served to peers on `ssh.marcel.cool:8776`.
 3. Connect to mlab and start the node:
 
    ```sh
-   rad config edit   # node.connect: ["z6MkhWXz...@ssh.marcel.cool:8776"]
-   rad node start
+   systemctl --user start mlab-radicle-tunnel radicle-node
    rad node status   # mlab should show as connected
    ```
 
-SSH access to mlab is only needed for `radit`.
+SSH access to mlab is needed for `radit` and the tunnel.
+
+mlab takes 128 inbound peers and rejects the rest, except loopback ones. The
+tunnel ends at `[::1]` there, so laptops always get in. `127.0.0.1` would not
+count as loopback, as the node listens on `[::]`.
 
 ## Publish a repo
 
@@ -110,4 +114,4 @@ ssh-keygen -t ed25519 -N "" -C "" -f /tmp/radicle
 
 Put the private key in `secrets/ssh.yaml` as `radicle_node_key`, the public
 key in `radicle.pub` (no comment), deploy. The Node ID changes, so update
-`node.connect` on every laptop.
+`mlabRadicleNodeId` in `home/terminal.nix`.

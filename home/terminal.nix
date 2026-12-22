@@ -8,6 +8,8 @@
 }: let
   homeDir = config.home.homeDirectory;
   pstore = "${homeDir}/clones/own/password-store";
+  mlabRadicleNodeId = "z6MkhWXzth9QTkmC34zcJ83BfEyzwBcKHUqN3GavcGWPkMBj";
+  mlabRadicleTunnel = "127.0.0.1:18776";
   terminalPackages = import ./terminal-packages.nix {inherit config pkgs pkgsStable;};
   cowsayFiles = pkgs.fetchFromGitHub {
     owner = "paulkaefer";
@@ -50,9 +52,23 @@ in {
     fi
   '';
 
+  systemd.user.services.mlab-radicle-tunnel = {
+    Unit = {
+      Description = "SSH tunnel to the Radicle node on mlab";
+      StartLimitIntervalSec = 0;
+    };
+    Service = {
+      ExecStart = "${pkgs.openssh}/bin/ssh -N -o BatchMode=yes -o ControlMaster=no -o ControlPath=none -o ExitOnForwardFailure=yes -o ServerAliveInterval=15 -L ${mlabRadicleTunnel}:[::1]:8776 mlab";
+      Restart = "always";
+      RestartSec = "10s";
+    };
+    Install.WantedBy = ["default.target"];
+  };
+
   systemd.user.services.radicle-node = {
     Unit = {
       Description = "Radicle node";
+      Wants = ["mlab-radicle-tunnel.service"];
       StartLimitIntervalSec = 0;
     };
     Service = {
@@ -251,7 +267,6 @@ in {
     dots = "${clonesOwn}/dots";
     nvim = "${clonesOwn}/nvim";
     notes = "${clonesOwn}/notes";
-    mlabRadicleSeed = "z6MkhWXzth9QTkmC34zcJ83BfEyzwBcKHUqN3GavcGWPkMBj@git.marcel.cool:8776";
 
     mirrorDir = p: {
       name = p;
@@ -288,10 +303,10 @@ in {
       ".radicle/config.json" = {
         force = true;
         text = builtins.toJSON {
-          preferredSeeds = [mlabRadicleSeed];
+          preferredSeeds = ["${mlabRadicleNodeId}@git.marcel.cool:8776"];
           node = {
             alias = "marcelmanz";
-            connect = [mlabRadicleSeed];
+            connect = ["${mlabRadicleNodeId}@${mlabRadicleTunnel}"];
             seedingPolicy.default = "block";
           };
         };
