@@ -165,6 +165,7 @@ in {
     };
 
     Service = {
+      ExecStartPre = "${pkgs.coreutils}/bin/rm -f %t/hypr/\${HYPRLAND_INSTANCE_SIGNATURE}/.pyprland.sock";
       ExecStart = "${pkgs.pyprland}/bin/pypr";
       Restart = "always";
       RestartSec = 1;

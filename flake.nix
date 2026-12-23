@@ -191,7 +191,13 @@
         (final: prev: {psysonic = inputs.psysonic.packages.${system}.psysonic;})
         (final: prev: {omnidiff = inputs.omnidiff.packages.${system}.omnidiff;})
         (final: prev: {ironbar = inputs.ironbar.packages.${system}.ironbar;})
-        (final: prev: {ripdrag = prev.ripdrag.overrideAttrs {src = inputs.ripdrag;};})
+        (final: prev: {
+          ripdrag = prev.ripdrag.overrideAttrs {
+            version = (prev.lib.importTOML "${inputs.ripdrag}/Cargo.toml").package.version;
+            src = inputs.ripdrag;
+            cargoDeps = prev.rustPlatform.importCargoLock {lockFile = "${inputs.ripdrag}/Cargo.lock";};
+          };
+        })
         (final: prev: {
           # Remove once a nixpkgs bump builds these without the overrides (cargo hook regression).
           mdwatch = prev.mdwatch.overrideAttrs (old: {
