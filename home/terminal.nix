@@ -102,7 +102,7 @@ in {
           rid="''${1:-$(rad .)}"
           host=root@mlab-local
           ssh -q -o ConnectTimeout=5 "$host" exit 2>/dev/null || host=root@mlab
-          ssh "$host" rad-system seed "$rid"
+          ssh "$host" rad-system seed --scope all "$rid"
         '';
       })
       (writeShellApplication {

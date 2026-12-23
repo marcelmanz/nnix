@@ -53,7 +53,7 @@
         `fingerprint.shared-old`.
   - [x] Done on NixOS 2026-12-09 for prq: work laptop added as a delegate
         with threshold 1, and `rad sync --announce` synced it to the seed.
-  - [ ] Same on NixOS for every other repo the work laptop pushes to:
+  - [x] Same on NixOS for every other repo the work laptop pushes to:
         `rad id update --title "Add work laptop" --delegate did:key:z6MkenGiFhswhDk6F8oMiX6TAikepwHez3myZyYmva6JGXQ8 --threshold 1`
         then `rad sync --announce`.
   - [x] Then on work, re-`rad clone` each repo, or point its push URL at the
