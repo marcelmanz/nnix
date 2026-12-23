@@ -252,7 +252,8 @@ in {
   };
 
   nix.package = pkgs.nix;
-  nix.distributedBuilds = true;
+  # TODO: go back to using mlab for builds when it gets more RAM and disk
+  nix.distributedBuilds = false;
   nix.buildMachines = [
     {
       hostName = "ssh.marcel.cool";

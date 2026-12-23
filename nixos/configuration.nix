@@ -24,7 +24,8 @@
 
   programs.nix-ld.enable = true;
 
-  nix.distributedBuilds = true;
+  # TODO: go back to using mlab for builds when it gets more RAM and disk
+  nix.distributedBuilds = false;
   nix.buildMachines = [
     {
       hostName = "mlab";
@@ -60,16 +61,15 @@
 
   nix.package = pkgs.lixPackageSets.lix_2_96.lix;
   nix.settings = {
-    # cores = 0; # Use all cores
+    cores = 4;
     builders-use-substitutes = true;
-    builders = "@/etc/nix/machines";
     auto-optimise-store = true;
     connect-timeout = 15;
     http-connections = 0;
     keep-derivations = true;
     keep-going = true;
     keep-outputs = true;
-    max-jobs = "auto";
+    max-jobs = 4;
     max-substitution-jobs = 128;
     warn-dirty = false;
 

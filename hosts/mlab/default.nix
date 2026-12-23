@@ -558,7 +558,7 @@
         "flakes"
       ];
       auto-optimise-store = true;
-      cores = 0;
+      cores = 4;
       max-jobs = "auto";
     };
   };
