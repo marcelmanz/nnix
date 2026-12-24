@@ -4,7 +4,19 @@
   lib,
   username,
   ...
-}: {
+}: let
+  ratspaceSession =
+    (pkgs.writeTextDir "share/wayland-sessions/ratspace.desktop" ''
+      [Desktop Entry]
+      Name=Ratspace
+      Comment=Your terminals and apps, together in one space
+      Exec=${pkgs.ratspace}/bin/ratspace --tty
+      Type=Application
+      DesktopNames=ratspace
+    '').overrideAttrs {
+      passthru.providedSessions = ["ratspace"];
+    };
+in {
   imports = [
     ./hardware-configuration.nix
     # ./nixbuild-enabler.nix # enable this for external building with nixbuild.net
@@ -382,6 +394,7 @@
     };
     sessionPackages = [
       pkgs.hyprland
+      ratspaceSession
       # pkgs.niri
     ];
     defaultSession = "hyprland";

@@ -690,6 +690,7 @@ in {
     # ".config/mako/config".source = link "${dots}/.config/mako/config";
     ".config/ironbar/config.toml".source = link "${dots}/.config/ironbar/config.toml";
     ".config/projectw/config.toml".source = link "${dots}/.config/projectw/config.toml";
+    ".config/ratspace/ratspace.toml".source = link "${dots}/.config/ratspace/ratspace.toml";
     ".config/ostui/config".source = link "${dots}/.config/ostui/config";
     ".config/zathura/dark/zathurarc".source = link "${dots}/.config/zathura/dark/zathurarc";
     ".config/zathura/light/zathurarc".source = link "${dots}/.config/zathura/light/zathurarc";
