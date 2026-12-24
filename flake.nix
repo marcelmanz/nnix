@@ -248,6 +248,7 @@
       "merman-cli" = pkgs."merman-cli";
       "audio-select" = pkgs."audio-select";
       rff = pkgs.rff;
+      ratspace = pkgs.ratspace;
       "reedline-bash" = pkgs."reedline-bash";
       "pulseaudio-next-output" = pkgs."pulseaudio-next-output";
       "git-commit-search" = pkgs."git-commit-search";

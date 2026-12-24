@@ -12,5 +12,6 @@
     ./anime-root.nix
     ./bazarr-subtitles.nix
     ./purge-watched.nix
+    ./native-metadata.nix
   ];
 }

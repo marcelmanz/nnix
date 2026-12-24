@@ -69,6 +69,7 @@ in {
     pyprland
     qbittorrent
     # radicle-desktop
+    (config.lib.nixGL.wrap ratspace)
     ripdrag
     # TODO: re-enable; upstream CameraServer now needs libyuv (see overlays/ladybird.nix).
     # ladybird

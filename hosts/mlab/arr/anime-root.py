@@ -1,7 +1,8 @@
 """Keep anime under the anime root folder, where Shoko watches, instead of the Jellyfin movie/tv libraries.
 
 A Radarr movie counts as anime when it carries the "anime" tag (auto-tagged for Japanese animation);
-a Sonarr series when its type is Anime. Anything outside the anime root is moved there with its files.
+a Sonarr series when it carries that tag or its type is Anime. Anything outside the anime root is moved there with its files,
+and any other Sonarr series inside it is moved to the tv root folder.
 
 `anime-move TITLE` marks a movie or series as anime and moves it right away.
 """
@@ -15,6 +16,7 @@ import urllib.request
 from pathlib import Path
 
 ANIME_ROOT = "/var/lib/media/anime"
+TV_ROOT = "/var/lib/media/tv"
 TAG = "anime"
 AUTO_TAG_NAME = "Japanese animation"
 INSTANCES = {
@@ -95,7 +97,7 @@ def ensure_auto_tagging(base, key, tag):
         "removeTagsAutomatically": False,
         "tags": [tag["id"]],
         "specifications": [
-            specification(schemas, "GenreSpecification", "Animation", ["Animation"]),
+            specification(schemas, "GenreSpecification", "Animation", ["Animation", "Anime"]),
             specification(
                 schemas, "OriginalLanguageSpecification", "Japanese", japanese["id"]
             ),
@@ -139,7 +141,22 @@ def move_movies(base, key, movies):
         )
 
 
-def move_series(base, key, series):
+def set_anime_type(base, key, series):
+    if not series:
+        return
+    api(
+        base,
+        key,
+        "PUT",
+        "/series/editor",
+        {"seriesIds": [s["id"] for s in series], "seriesType": "anime"},
+    )
+    for show in series:
+        show["seriesType"] = "anime"
+        print(f"sonarr: set {show['title']} to the anime series type")
+
+
+def move_series(base, key, series, root):
     if not series:
         return
     api(
@@ -149,12 +166,12 @@ def move_series(base, key, series):
         "/series/editor",
         {
             "seriesIds": [s["id"] for s in series],
-            "rootFolderPath": ANIME_ROOT,
+            "rootFolderPath": root,
             "moveFiles": True,
         },
     )
     for show in series:
-        print(f"sonarr: moved {show['title']} to {ANIME_ROOT}")
+        print(f"sonarr: moved {show['title']} to {root}")
         api(
             base,
             key,
@@ -178,12 +195,30 @@ def sync_radarr(base, key):
 
 def sync_sonarr(base, key):
     ensure_root_folder(base, key)
-    misplaced = [
+    tag = ensure_tag(base, key)
+    ensure_auto_tagging(base, key, tag)
+    series = api(base, key, "GET", "/series")
+    set_anime_type(
+        base,
+        key,
+        [
+            show
+            for show in series
+            if tag["id"] in show["tags"] and show["seriesType"] != "anime"
+        ],
+    )
+    misplaced_anime = [
         show
-        for show in api(base, key, "GET", "/series")
+        for show in series
         if show["seriesType"] == "anime" and movable("sonarr", show)
     ]
-    move_series(base, key, misplaced)
+    misplaced_tv = [
+        show
+        for show in series
+        if show["seriesType"] != "anime" and under_anime_root(show["path"])
+    ]
+    move_series(base, key, misplaced_anime, ANIME_ROOT)
+    move_series(base, key, misplaced_tv, TV_ROOT)
 
 
 def matching(items, title):

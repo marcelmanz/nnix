@@ -17,6 +17,8 @@ SPANISH_SCORE = 1000
 # Indexers report Latin American dubs as plain "Spanish", so the release title has to say Castilian
 SPAIN_TITLE = r"\b(castellano|spanish|espa[ñn]ol|esp|spa)\b"
 LATIN_TITLE = r"\b(latino|lat|latam|latin)\b"
+LOW_BITRATE_TITLE = r"\bmicro[ ._-]?hd"
+CUTOFF_QUALITY = "Bluray-1080p"
 INSTANCES = {
     "radarr": (os.environ["RADARR_URL"], os.environ["RADARR_API_KEY_FILE"]),
     "sonarr": (os.environ["SONARR_URL"], os.environ["SONARR_API_KEY_FILE"]),
@@ -77,6 +79,13 @@ def ensure_custom_format(base, key):
                 LATIN_TITLE,
                 negate=True,
             ),
+            specification(
+                schemas,
+                "ReleaseTitleSpecification",
+                "Low bitrate title",
+                LOW_BITRATE_TITLE,
+                negate=True,
+            ),
         ],
     }
     existing = by_name(api(base, key, "GET", "/customformat"), NAME)
@@ -106,6 +115,16 @@ def ensure_quality_profile(base, key, custom_format, any_language):
     )
     profile["formatItems"] = format_items
     profile["minFormatScore"] = SPANISH_SCORE
+
+    cutoff = next(
+        item
+        for item in profile["items"]
+        if item.get("quality", {}).get("name") == CUTOFF_QUALITY
+    )
+    cutoff["allowed"] = True
+    profile["cutoff"] = cutoff["quality"]["id"]
+    profile["upgradeAllowed"] = True
+
     # Radarr rejects releases outside the profile language before custom formats are scored
     if "language" in profile:
         profile["language"] = any_language
