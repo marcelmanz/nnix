@@ -54,7 +54,7 @@
         exit 1
       fi
 
-      regions=$(curl -s https://serverlist.piaservers.net/vpninfo/servers/v6 | head -1) || {
+      regions=$(curl -s https://serverlist.piaservers.net/vpninfo/servers/v6 | awk 'NR==1') || {
         echo "pia-wg-config: could not reach the PIA server list" >&2
         exit 1
       }

@@ -10,7 +10,7 @@
     "d /var/lib/azuracast 0755 1000 1000 -"
     "d /var/lib/azuracast/stations 0755 1000 1000 -"
     "d /var/lib/azuracast/backups 0755 1000 1000 -"
-    "d /var/lib/azuracast/mysql 0755 1000 1000 -"
+    "d /var/lib/azuracast/mysql 0755 101 103 -"
     "d /var/lib/azuracast/storage 0755 1000 1000 -"
   ];
 

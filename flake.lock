@@ -57,11 +57,11 @@
     },
     "crane_2": {
       "locked": {
-        "lastModified": 1755993354,
-        "narHash": "sha256-FCRRAzSaL/+umLIm3RU3O/+fJ2ssaPHseI2SSFL8yZU=",
+        "lastModified": 1797626930,
+        "narHash": "sha256-nyuiKlVSUR0uSPxoChkjRiOyr9zib9OAqIDFeCLYntU=",
         "owner": "ipetkov",
         "repo": "crane",
-        "rev": "25bd41b24426c7734278c2ff02e53258851db914",
+        "rev": "d34be037e76a38deabf3b0e5605781e667f806f0",
         "type": "github"
       },
       "original": {
@@ -73,11 +73,11 @@
     "dots": {
       "flake": false,
       "locked": {
-        "lastModified": 1797946811,
-        "narHash": "sha256-8/hjwvKf1/us0R4o/gJlqatn43/Gw6uSRPmkQ6HKf+s=",
+        "lastModified": 1798070254,
+        "narHash": "sha256-fcCUvekt34J0SFFur831DS4Xdqj8gWrvOL1POTHoe+k=",
         "owner": "marcelmanz",
         "repo": "dots",
-        "rev": "b863404ab3f2a661d452bda6aff2ef85866d024e",
+        "rev": "c1112210305cb68ab968816e0e86dd2eb88b8667",
         "type": "github"
       },
       "original": {
@@ -837,11 +837,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1756109613,
-        "narHash": "sha256-0KajPtvsMKXex1Nxta5zlukwVW02gXwtt+fQSr75urY=",
+        "lastModified": 1798111769,
+        "narHash": "sha256-MevPjCK8wkgy6Sv++l5/S1Hfqp0uzjDDyedXz4+62qc=",
         "owner": "marcelmanz",
         "repo": "nu-alias-converter",
-        "rev": "68eb1f24ed0f796e601972cf57d82aadaf76276a",
+        "rev": "4874e6f5d5c9a2087f177b214100199ccbd32b47",
         "type": "github"
       },
       "original": {

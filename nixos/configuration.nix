@@ -60,8 +60,9 @@
   '';
 
   nix.package = pkgs.lixPackageSets.lix_2_96.lix;
+  nix.daemonCPUSchedPolicy = "idle";
   nix.settings = {
-    cores = 4;
+    cores = 0;
     builders-use-substitutes = true;
     auto-optimise-store = true;
     connect-timeout = 15;
@@ -69,7 +70,7 @@
     keep-derivations = true;
     keep-going = true;
     keep-outputs = true;
-    max-jobs = 4;
+    max-jobs = 2;
     max-substitution-jobs = 128;
     warn-dirty = false;
 
