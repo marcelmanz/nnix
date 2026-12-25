@@ -1047,6 +1047,23 @@
         "type": "github"
       }
     },
+    "ratspace": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798205627,
+        "narHash": "sha256-+NMFrDwrRxDGCCYQ2lR31UJ46qGjhqLPF26VB4ORDao=",
+        "owner": "marcelmanz",
+        "repo": "ratspace",
+        "rev": "46b1dc10e0ba0615cc3da71e30802d7ed3fc2614",
+        "type": "github"
+      },
+      "original": {
+        "owner": "marcelmanz",
+        "ref": "manz",
+        "repo": "ratspace",
+        "type": "github"
+      }
+    },
     "reedline-bash": {
       "flake": false,
       "locked": {
@@ -1125,6 +1142,7 @@
         "projectw": "projectw",
         "prq": "prq",
         "psysonic": "psysonic",
+        "ratspace": "ratspace",
         "reedline-bash": "reedline-bash",
         "resona": "resona",
         "ripdrag": "ripdrag",

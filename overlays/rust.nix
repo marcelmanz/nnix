@@ -15,6 +15,6 @@ in
     pulseaudio-next-output = call "pulseaudio-next-output";
     git-commit-search = call "git-commit-search";
     ferrosonic = call "ferrosonic";
-    ratspace = call "ratspace";
+    ratspace = import ../packages/ratspace/package.nix {inherit craneLib pkgs inputs;};
     reedline-bash = import ../packages/reedline-bash/package.nix {inherit craneLib pkgs inputs;};
   }

@@ -1,6 +1,7 @@
 {
   craneLib,
   pkgs,
+  inputs,
 }: let
   dlopenedLibraries = with pkgs; [libGL libxkbcommon wayland];
   # Drop once nixpkgs has libinput 1.33.1: https://gitlab.freedesktop.org/libinput/libinput/-/issues/1389
@@ -17,16 +18,11 @@
 in
   craneLib.buildPackage {
     pname = "ratspace";
-    version = "0.2.0";
+    version = (pkgs.lib.importTOML "${inputs.ratspace}/Cargo.toml").workspace.package.version;
     cargoArtifacts = null;
     doCheck = false;
     cargoExtraArgs = "--locked --package ratspace --features tty";
-    src = pkgs.fetchFromGitHub {
-      owner = "marcelmanz";
-      repo = "ratspace";
-      rev = "45a5be64e3b8e9f5b38d2a78cbc7c14fbdbcc18f";
-      hash = "sha256-5gaaIcSIgIVXERlhAtI7G7MwLWtjmj28+0CEYWDc7EE=";
-    };
+    src = inputs.ratspace;
     nativeBuildInputs = [pkgs.pkg-config];
     buildInputs = [
       pkgs.fontconfig

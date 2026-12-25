@@ -63,6 +63,10 @@
       url = "github:marcelmanz/ripdrag";
       flake = false;
     };
+    ratspace = {
+      url = "github:marcelmanz/ratspace/manz";
+      flake = false;
+    };
     ladybird = {
       url = "github:LadybirdBrowser/ladybird";
       flake = false;
