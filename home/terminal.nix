@@ -80,6 +80,32 @@ in {
     Install.WantedBy = ["default.target"];
   };
 
+  systemd.user.services.radicle-announce = {
+    Unit = {
+      Description = "Announce own Radicle repositories to seeds";
+      After = ["radicle-node.service"];
+    };
+    Service = {
+      Type = "oneshot";
+      ExecStart = lib.getExe (pkgs.writeShellApplication {
+        name = "radicle-announce";
+        runtimeInputs = with pkgs; [radicle-node git gnugrep findutils];
+        text = ''
+          rad ls | grep -o 'rad:z[[:alnum:]]*' | xargs -rn1 rad sync --announce
+        '';
+      });
+    };
+  };
+
+  systemd.user.timers.radicle-announce = {
+    Unit.Description = "Retry Radicle announcements missed while offline";
+    Timer = {
+      OnStartupSec = "2min";
+      OnUnitInactiveSec = "5min";
+    };
+    Install.WantedBy = ["timers.target"];
+  };
+
   home.packages =
     terminalPackages
     ++ (with pkgs; [

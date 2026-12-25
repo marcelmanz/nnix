@@ -1,6 +1,7 @@
 {
   config,
   inputs,
+  pkgs,
   services,
   ...
 }: let
@@ -16,6 +17,11 @@ in {
 
   services.open-webui = {
     enable = true;
+    package =
+      (import inputs.nixpkgsOpenWebui {
+        inherit (pkgs.stdenv.hostPlatform) system;
+        config.allowUnfree = true;
+      }).open-webui;
     host = "0.0.0.0";
     port = services.openwebui.port;
     environmentFile = config.sops.templates."open-webui.env".path;
