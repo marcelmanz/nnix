@@ -340,6 +340,12 @@ in {
     pulse.enable = true;
     wireplumber = {
       enable = true;
+      extraConfig."51-edifier-software-volume"."monitor.bluez.rules" = [
+        {
+          matches = [{"device.name" = "bluez_card.FC_E8_06_5A_8D_B2";}];
+          actions.update-props."bluez5.hw-volume" = [];
+        }
+      ];
     };
   };
 
