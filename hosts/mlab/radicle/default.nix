@@ -1,10 +1,15 @@
 {
   config,
   lib,
+  pkgs,
   services,
   ...
 }: let
   meilisearchUrl = "http://127.0.0.1:${toString config.services.meilisearch.listenPort}";
+  radicleUid = 960;
+  radiclePasswd = pkgs.writeText "radicle-passwd" ''
+    radicle:x:${toString radicleUid}:954::/var/lib/radicle:/bin/sh
+  '';
 in {
   imports = [./codeberg-mirror.nix ./ci.nix];
 
@@ -43,7 +48,12 @@ in {
     masterKeyFile = config.sops.secrets.meilisearch_master_key.path;
   };
 
-  systemd.services.radicle-node.serviceConfig.MemoryMax = "2G";
+  systemd.services.radicle-node.serviceConfig = {
+    MemoryMax = "2G";
+    # radicle-node runs `ssh -V` at startup, which exits if its uid has no passwd entry.
+    BindReadOnlyPaths = ["${radiclePasswd}:/etc/passwd"];
+  };
+  users.users.radicle.uid = radicleUid;
   systemd.services.radicle-httpd.environment.RADICLE_SEARCH_URL = meilisearchUrl;
   systemd.services.radicle-httpd.serviceConfig = {
     MemoryMax = "2G";
