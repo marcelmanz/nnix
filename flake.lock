@@ -1015,11 +1015,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798204457,
-        "narHash": "sha256-hXMoXeHZx9bhhxF0qh50FoIPRGEtyMWm4sheeC+5/uw=",
+        "lastModified": 1798290652,
+        "narHash": "sha256-BF5FTizJHtyZWcHNI7OKbDJaqSMU1+BH/lrvgji18V0=",
         "ref": "refs/heads/main",
-        "rev": "6c603848ab7d6a25641fc164dc2dea60e8f23537",
-        "revCount": 251,
+        "rev": "a09160a11f1816c796142f369c209a2b791c677f",
+        "revCount": 255,
         "type": "git",
         "url": "https://git.marcel.cool/prq.git"
       },
@@ -1050,11 +1050,11 @@
     "ratspace": {
       "flake": false,
       "locked": {
-        "lastModified": 1798205627,
-        "narHash": "sha256-+NMFrDwrRxDGCCYQ2lR31UJ46qGjhqLPF26VB4ORDao=",
+        "lastModified": 1798340666,
+        "narHash": "sha256-GRfZLbloovl/10a0x0Ru/h4PvcRq3EPWX0inBXjo304=",
         "owner": "marcelmanz",
         "repo": "ratspace",
-        "rev": "46b1dc10e0ba0615cc3da71e30802d7ed3fc2614",
+        "rev": "f7d9961d71765b7aa7f9a62299ec19b6a76d27c0",
         "type": "github"
       },
       "original": {
