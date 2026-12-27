@@ -400,6 +400,15 @@ in {
       limit_req_zone $binary_remote_addr zone=webcam:10m rate=10r/m;
       limit_req_zone $binary_remote_addr zone=radicle:10m rate=10r/s;
       limit_conn_zone $binary_remote_addr zone=webcam_conn:10m;
+      js_shared_dict_zone zone=jellyfin_playbacks:1m timeout=6h evict;
+
+      map $request $redacted_request {
+        default $request;
+        "~*^(?<request_before_token>.*[?&](?:api_?key|access_token|token|secret)=)[^& ]+(?<request_after_token>.*)$" "$request_before_token<hidden>$request_after_token";
+      }
+      log_format redacted '$remote_addr - $remote_user [$time_local] "$redacted_request" '
+                          '$status $body_bytes_sent "$http_referer" "$http_user_agent"';
+      access_log /var/log/nginx/access.log redacted;
     '';
 
     virtualHosts =
@@ -572,12 +581,72 @@ in {
 
         "jellyfin.marcel.cool" = let
           base = mkProxyHost "jellyfin" services.jellyfin;
+          jellyfinUrl = "http://127.0.0.1:${toString services.jellyfin.port}";
         in
           base
           // {
+            extraConfig =
+              base.extraConfig
+              + ''
+                js_import share_links from ${./jellyfin/share-links.js};
+                subrequest_output_buffer_size 4m;
+                set $share_secret_file /var/lib/jellyfin-share/secret;
+                js_var $share_disposition;
+                js_set $jellyfin_recent_playback share_links.isRecentPlayback;
+              '';
             locations =
               base.locations
               // {
+                # https://github.com/jellyfin/jellyfin/issues/5415
+                "~* /(videos|audio|livetv/liverecordings|livetv/livestreamfiles)/[^/]+/stream" =
+                  base.locations."/"
+                  // {
+                    extraConfig =
+                      base.locations."/".extraConfig
+                      + ''
+                        set $stream_args $args;
+                        auth_request /internal/jellyfin/auth;
+                      '';
+                  };
+                # Jellyfin for Android TV direct plays without credentials, right after this authenticated request.
+                "~* ^/items/[^/]+/playbackinfo$" =
+                  base.locations."/"
+                  // {
+                    extraConfig =
+                      base.locations."/".extraConfig
+                      + ''
+                        js_header_filter share_links.rememberPlayback;
+                      '';
+                  };
+                "= /internal/jellyfin/auth" = {
+                  proxyPass = "${jellyfinUrl}/System/Endpoint?$stream_args";
+                  extraConfig = ''
+                    internal;
+                    if ($jellyfin_recent_playback) {
+                      return 204;
+                    }
+                    proxy_pass_request_body off;
+                    proxy_set_header Content-Length "";
+                  '';
+                };
+                "/internal/jellyfin/item/" = {
+                  proxyPass = "${jellyfinUrl}/Items/";
+                  extraConfig = ''
+                    internal;
+                    proxy_set_header Accept-Encoding "";
+                  '';
+                };
+                "^~ /internal/jellyfin/stream/" = {
+                  proxyPass = "${jellyfinUrl}/";
+                  extraConfig =
+                    base.locations."/".extraConfig
+                    + ''
+                      internal;
+                      add_header Content-Disposition $share_disposition;
+                    '';
+                };
+                "= /share/create".extraConfig = "js_content share_links.create;";
+                "^~ /share/".extraConfig = "js_content share_links.open;";
                 "/web/" = {
                   proxyPass = "http://127.0.0.1:${toString services.jellyfin.port}";
                   proxyWebsockets = true;

@@ -479,6 +479,19 @@
         };
       };
 
+      jellyfin = {
+        filter.Definition.failregex = ''^<HOST> \S+ \S+ \[\] "POST (?i:(?:/emby|/mediabrowser)?/Users/AuthenticateByName)\S* HTTP/[\d.]+" 401 '';
+        settings = {
+          enabled = true;
+          backend = "polling";
+          logpath = "/var/log/nginx/access.log";
+          port = "80,443";
+          maxretry = 5;
+          findtime = "10m";
+          bantime = "1h";
+        };
+      };
+
       nginx-botsearch.settings = {
         enabled = true;
         filter = "nginx-botsearch";
