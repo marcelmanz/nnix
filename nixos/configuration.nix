@@ -5,12 +5,17 @@
   username,
   ...
 }: let
+  ratspaceLogin = pkgs.writeShellScript "ratspace-login" ''
+    ${pkgs.ratspace}/bin/ratspace --tty
+    ${pkgs.systemd}/bin/systemctl --user stop graphical-session.target
+    ${pkgs.systemd}/bin/systemctl --user unset-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
+  '';
   ratspaceSession =
     (pkgs.writeTextDir "share/wayland-sessions/ratspace.desktop" ''
       [Desktop Entry]
       Name=Ratspace
       Comment=Your terminals and apps, together in one space
-      Exec=${pkgs.ratspace}/bin/ratspace --tty
+      Exec=${ratspaceLogin}
       Type=Application
       DesktopNames=ratspace
     '').overrideAttrs {
@@ -393,10 +398,15 @@ in {
   programs.ssh.askPassword = lib.mkForce "${pkgs.kdePackages.ksshaskpass.out}/bin/ksshaskpass";
 
   services.displayManager = {
-    sddm = {
+    ly = {
       enable = true;
-      wayland.enable = true;
-      theme = "breeze";
+      settings = {
+        vi_mode = true;
+        vi_default_mode = "insert";
+        default_input = "password";
+        hide_borders = true;
+        clear_password = true;
+      };
     };
     sessionPackages = [
       pkgs.hyprland
@@ -404,6 +414,15 @@ in {
       # pkgs.niri
     ];
     defaultSession = "hyprland";
+  };
+
+  systemd.services.kernel-log-console = {
+    wantedBy = ["display-manager.service"];
+    before = ["display-manager.service"];
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.kbd}/bin/setlogcons 12";
+    };
   };
 
   programs.seahorse.enable = true;
@@ -448,10 +467,6 @@ in {
     chromium
     localsend
     proton-authenticator
-    (pkgs.writeTextDir "share/sddm/themes/breeze/theme.conf.user" ''
-      [General]
-      background=/etc/sddm/black.png
-    '')
   ];
 
   sops = {

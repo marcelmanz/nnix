@@ -141,6 +141,7 @@ in {
       Description = "Ironbar status bar";
       After = ["graphical-session.target"];
       PartOf = ["graphical-session.target"];
+      StartLimitIntervalSec = 0;
     };
 
     Install = {
@@ -159,6 +160,7 @@ in {
       Description = "Pyprland Hyprland extensions daemon";
       After = ["graphical-session.target"];
       PartOf = ["graphical-session.target"];
+      ConditionEnvironment = "HYPRLAND_INSTANCE_SIGNATURE";
     };
 
     Install = {
