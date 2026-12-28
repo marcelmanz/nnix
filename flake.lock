@@ -1050,11 +1050,11 @@
     "ratspace": {
       "flake": false,
       "locked": {
-        "lastModified": 1798340666,
-        "narHash": "sha256-GRfZLbloovl/10a0x0Ru/h4PvcRq3EPWX0inBXjo304=",
+        "lastModified": 1798426286,
+        "narHash": "sha256-M+PpM8ON4dpZY/JP+cE3mWjdixTEVwx4RwFh8PEIpjI=",
         "owner": "marcelmanz",
         "repo": "ratspace",
-        "rev": "f7d9961d71765b7aa7f9a62299ec19b6a76d27c0",
+        "rev": "ab883aa1dcd72bcc45d7134d65fff4193c03b3cd",
         "type": "github"
       },
       "original": {
