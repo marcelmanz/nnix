@@ -26,6 +26,15 @@ PORT = int(os.environ.get("PORT", "8298"))
 VAAPI_DEVICE = os.environ.get("VAAPI_DEVICE", "/dev/dri/renderD128")
 
 CHANNEL_ID = "ccc.tv"
+# Jellyfin only relays playlists: for a bare .ts it sends players to its own 127.0.0.1 address
+# https://github.com/jellyfin/jellyfin/blob/master/src/Jellyfin.LiveTv/TunerHosts/M3UTunerHost.cs
+PLAYLIST = b"""#EXTM3U
+#EXT-X-VERSION:3
+#EXT-X-TARGETDURATION:86400
+#EXTINF:86400,
+ccc.ts
+#EXT-X-ENDLIST
+"""
 OLDEST_CONGRESS = 30
 TALKS_PER_CONGRESS = 25
 MIN_TALK_SECONDS = 20 * 60
@@ -524,6 +533,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/ccc.ts":
             self.stream()
+        elif self.path == "/ccc.m3u8":
+            self.reply("application/vnd.apple.mpegurl", PLAYLIST)
         elif self.path == "/guide.xml":
             self.reply("application/xml", guide_xml(self.schedule.upcoming()))
         elif self.path == "/health":
