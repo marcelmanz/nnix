@@ -218,12 +218,12 @@ in {
             }
           ]
           ++ (map (svc:
-            svc
-            // {
-              policy = "one_factor";
-              networks = ["lan"];
-            })
-          protectedServices)
+              svc
+              // {
+                policy = "one_factor";
+                networks = ["lan"];
+              })
+            protectedServices)
           ++ [
             {
               domain = "nitter.marcel.cool";

@@ -57,7 +57,9 @@ def widest(images):
 
 
 def top_rated(images):
-    return max(images, key=lambda image: image.get("CommunityRating") or 0, default=None)
+    return max(
+        images, key=lambda image: image.get("CommunityRating") or 0, default=None
+    )
 
 
 def set_native_images(items, image_type, pick, state_file, dry_run):
@@ -87,7 +89,10 @@ def set_native_images(items, image_type, pick, state_file, dry_run):
 
 def native_title(item):
     original, english = item["OriginalTitle"], item["Name"]
-    if item["OriginalLanguage"] in EUROPEAN_LANGUAGES or original.casefold() == english.casefold():
+    if (
+        item["OriginalLanguage"] in EUROPEAN_LANGUAGES
+        or original.casefold() == english.casefold()
+    ):
         return original
     return f"{original} ({english})"
 
@@ -125,10 +130,14 @@ def main():
         includeItemTypes="Movie,Series",
         fields="OriginalLanguage,OriginalTitle",
     )["Items"]
-    foreign = [item for item in items if item.get("OriginalLanguage") not in (None, "", "en")]
+    foreign = [
+        item for item in items if item.get("OriginalLanguage") not in (None, "", "en")
+    ]
     set_native_titles(foreign, STATE_DIRECTORY / "titles.json", dry_run)
     set_native_images(foreign, "Logo", widest, STATE_DIRECTORY / "logos.json", dry_run)
-    set_native_images(foreign, "Primary", top_rated, STATE_DIRECTORY / "posters.json", dry_run)
+    set_native_images(
+        foreign, "Primary", top_rated, STATE_DIRECTORY / "posters.json", dry_run
+    )
 
 
 if __name__ == "__main__":

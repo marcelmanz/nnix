@@ -97,7 +97,9 @@ def ensure_auto_tagging(base, key, tag):
         "removeTagsAutomatically": False,
         "tags": [tag["id"]],
         "specifications": [
-            specification(schemas, "GenreSpecification", "Animation", ["Animation", "Anime"]),
+            specification(
+                schemas, "GenreSpecification", "Animation", ["Animation", "Anime"]
+            ),
             specification(
                 schemas, "OriginalLanguageSpecification", "Japanese", japanese["id"]
             ),

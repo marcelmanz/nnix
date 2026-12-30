@@ -118,7 +118,12 @@ def delete_episode_file(episode_file):
     episodes = arr(SONARR, "GET", f"/episode?episodeFileId={episode_file['id']}")
     episode_ids = [episode["id"] for episode in episodes]
     if episode_ids:
-        arr(SONARR, "PUT", "/episode/monitor", {"episodeIds": episode_ids, "monitored": False})
+        arr(
+            SONARR,
+            "PUT",
+            "/episode/monitor",
+            {"episodeIds": episode_ids, "monitored": False},
+        )
     arr(SONARR, "DELETE", f"/episodefile/{episode_file['id']}")
 
 
@@ -175,7 +180,9 @@ def main():
     elif command == "delete":
         delete_watched([line.rstrip("\n") for line in sys.stdin if line.strip()])
     else:
-        print("usage: purge-watched list | purge-watched delete < paths", file=sys.stderr)
+        print(
+            "usage: purge-watched list | purge-watched delete < paths", file=sys.stderr
+        )
         sys.exit(2)
 
 
