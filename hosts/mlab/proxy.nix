@@ -593,6 +593,8 @@ in {
                 set $share_secret_file /var/lib/jellyfin-share/secret;
                 js_var $share_disposition;
                 js_set $jellyfin_recent_playback share_links.isRecentPlayback;
+                # Players stop reading while paused, and Jellyfin Desktop never reconnects.
+                send_timeout 6h;
               '';
             locations =
               base.locations
