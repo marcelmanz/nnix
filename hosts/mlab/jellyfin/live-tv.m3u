@@ -27,3 +27,5 @@ https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8
 https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8
 #EXTINF:-1 tvg-chno="14" tvg-id="Al.Jazeera.HD.uk" tvg-name="Al Jazeera English" group-title="International",Al Jazeera English
 https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8
+#EXTINF:-1 tvg-chno="15" tvg-id="ccc.tv" tvg-name="CCC" group-title="Culture",CCC
+http://127.0.0.1:8298/ccc.ts

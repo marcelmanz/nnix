@@ -19,6 +19,7 @@
     ./bandcampsync.nix
     ./brave-origin-bump.nix
     ./calibre.nix
+    ./ccc-tv.nix
     ./ddclient.nix
     ./dj-rekordbox.nix
     ./filebrowser.nix
