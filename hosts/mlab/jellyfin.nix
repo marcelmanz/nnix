@@ -1,4 +1,9 @@
-{pkgs, ...}: {
+{
+  config,
+  pkgs,
+  services,
+  ...
+}: {
   sops.secrets."jellyfin_api" = {};
 
   services.jellyfin = {
@@ -26,6 +31,20 @@
     script = ''
       [ -s /var/lib/jellyfin-share/secret ] || openssl rand -hex 32 > /var/lib/jellyfin-share/secret
     '';
+  };
+  systemd.services.marcel-favorites = {
+    description = "Show Marcel's favorite movies to every Jellyfin account";
+    after = ["jellyfin.service"];
+    startAt = "*:0/10";
+    environment = {
+      JELLYFIN_URL = "http://127.0.0.1:${toString services.jellyfin.port}";
+      JELLYFIN_API_KEY_FILE = config.sops.secrets."jellyfin_api".path;
+      FAVORITES_USER = "jellyfin";
+    };
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.python3}/bin/python3 ${./jellyfin/marcel-favorites.py}";
+    };
   };
   users.users.jellyfin.extraGroups = [
     "render"

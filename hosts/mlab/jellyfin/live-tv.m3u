@@ -1,31 +1,31 @@
 #EXTM3U
-#EXTINF:-1 tvg-chno="1" tvg-name="History Hit" group-title="Documentaries",History Hit
+#EXTINF:-1 tvg-chno="1" tvg-name="History Hit" tvg-logo="https://i.imgur.com/ulHoqlP.png" group-title="Documentaries",History Hit
 https://lds-timeline-rakuten.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-chno="2" tvg-name="Curiosity NOW" group-title="Documentaries",Curiosity NOW
+#EXTINF:-1 tvg-chno="2" tvg-name="Curiosity NOW" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/curiosity-now-de.png" group-title="Documentaries",Curiosity NOW
 https://eafbca58.wurl.com/master/319dc4325e352117ff2ba16d22f2fb8968990c39/U2VsZWN0VFZfQ3VyaW9zaXR5Tk9XVVNfSExT/playlist.m3u8
-#EXTINF:-1 tvg-chno="3" tvg-name="Documentary+" group-title="Documentaries",Documentary+
+#EXTINF:-1 tvg-chno="3" tvg-name="Documentary+" tvg-logo="https://i.imgur.com/x57klfS.png" group-title="Documentaries",Documentary+
 https://ef79b15c8c7c46c7a9de9d33001dbd07.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-859-DOCUMENTARYPLUS-DOCUMENTARYPLUS/mt/documentaryplus/859/hls/master/playlist.m3u8
-#EXTINF:-1 tvg-chno="4" tvg-name="DocuBay" group-title="Documentaries",DocuBay
+#EXTINF:-1 tvg-chno="4" tvg-name="DocuBay" tvg-logo="https://i.imgur.com/OGyeLLR.png" group-title="Documentaries",DocuBay
 https://cc-mgr91yrk4pehy.akamaized.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-mgr91yrk4pehy/playlist.m3u8
-#EXTINF:-1 tvg-chno="5" tvg-name="CGTN Documentary" group-title="Documentaries",CGTN Documentary
+#EXTINF:-1 tvg-chno="5" tvg-name="CGTN Documentary" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/international/cgtn-documentary-int.png" group-title="Documentaries",CGTN Documentary
 https://english-livebkali.cgtn.com/live/doccgtn.m3u8
-#EXTINF:-1 tvg-chno="6" tvg-name="Terra Mater WILD" group-title="Nature",Terra Mater WILD
+#EXTINF:-1 tvg-chno="6" tvg-name="Terra Mater WILD" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/germany/terra-mater-wild-de.png" group-title="Nature",Terra Mater WILD
 https://53ff3982.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmxheHhUVi1ldV9UZXJyYU1hdGVyV2lsZF9ITFM/playlist.m3u8
-#EXTINF:-1 tvg-chno="7" tvg-id="WildEarth.uk" tvg-name="WildEarth" group-title="Nature",WildEarth
+#EXTINF:-1 tvg-chno="7" tvg-id="WildEarth.uk" tvg-name="WildEarth" tvg-logo="https://i.imgur.com/Vhv5gjN.png" group-title="Nature",WildEarth
 https://dqga3jatxofgx.cloudfront.net/WildEarth.m3u8
-#EXTINF:-1 tvg-chno="8" tvg-id="La2.TV" tvg-name="La 2" group-title="Culture",La 2
+#EXTINF:-1 tvg-chno="8" tvg-id="La2.TV" tvg-name="La 2" tvg-logo="https://i.ibb.co/rfsr9PSh/La-2.png" group-title="Culture",La 2
 https://rtvelivestream.rtve.es/rtvesec/la2/la2_main_dvr.m3u8
-#EXTINF:-1 tvg-chno="9" tvg-id="C33.TV" tvg-name="El 33" group-title="Culture",El 33
+#EXTINF:-1 tvg-chno="9" tvg-id="C33.TV" tvg-name="El 33" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/spain/el-33-es.png" group-title="Culture",El 33
 https://directes-tv-es.3catdirectes.cat/live-content/c33-super3-hls/master.m3u8
-#EXTINF:-1 tvg-chno="10" tvg-id="TV5Monde.TV" tvg-name="TV5Monde Europe" group-title="Culture",TV5Monde Europe
+#EXTINF:-1 tvg-chno="10" tvg-id="TV5Monde.TV" tvg-name="TV5Monde Europe" tvg-logo="https://i.imgur.com/rPAbMSu.png" group-title="Culture",TV5Monde Europe
 https://ott.tv5monde.com/Content/HLS/Live/channel(europe)/variant.m3u8
-#EXTINF:-1 tvg-chno="11" tvg-id="NHK.World.HD.uk" tvg-name="NHK World Japan" group-title="Culture",NHK World Japan
+#EXTINF:-1 tvg-chno="11" tvg-id="NHK.World.HD.uk" tvg-name="NHK World Japan" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/international/nhk-world-japan-int.png" group-title="Culture",NHK World Japan
 https://media-tyo.hls.nhkworld.jp/hls/w/live/master.m3u8
-#EXTINF:-1 tvg-chno="12" tvg-name="DW English" group-title="International",DW English
+#EXTINF:-1 tvg-chno="12" tvg-name="DW English" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/international/dw-english-int.png" group-title="International",DW English
 https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8
-#EXTINF:-1 tvg-chno="13" tvg-id="FRANCE.24.HD.uk" tvg-name="France 24 English" group-title="International",France 24 English
+#EXTINF:-1 tvg-chno="13" tvg-id="FRANCE.24.HD.uk" tvg-name="France 24 English" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/international/france-24-english-int.png" group-title="International",France 24 English
 https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8
-#EXTINF:-1 tvg-chno="14" tvg-id="Al.Jazeera.HD.uk" tvg-name="Al Jazeera English" group-title="International",Al Jazeera English
+#EXTINF:-1 tvg-chno="14" tvg-id="Al.Jazeera.HD.uk" tvg-name="Al Jazeera English" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/main/countries/united-kingdom/aljazeera-uk.png" group-title="International",Al Jazeera English
 https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8
-#EXTINF:-1 tvg-chno="15" tvg-id="ccc.tv" tvg-name="CCC" group-title="Culture",CCC
+#EXTINF:-1 tvg-chno="15" tvg-id="ccc.tv" tvg-name="CCC" tvg-logo="https://media.ccc.de/apple-touch-icon.png" group-title="Culture",CCC
 http://127.0.0.1:8298/ccc.m3u8
