@@ -5,6 +5,7 @@
   services,
   ...
 }: let
+  # Live sets are still recorded now and then: plug both devices in and start from livedj.marcel.cool.
   scarlettUnplugged = true;
 in {
   warnings =
@@ -40,6 +41,7 @@ in {
     description = "Mix Scarlett 2i2 + USB mic into the loopback device darkice reads from";
     after = ["sound.target"];
     wantedBy = lib.optionals (!scarlettUnplugged) ["multi-user.target"];
+    unitConfig.ConditionPathExists = ["/proc/asound/USB" "/proc/asound/Mic"];
     serviceConfig = {
       Type = "simple"; # ffmpeg's own alsa output negotiates a 128-frame (~3ms) period against Loopback's
       # 131072-frame buffer - impossible for a non-hard-realtime filter pipeline to service

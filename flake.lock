@@ -628,6 +628,22 @@
         "type": "github"
       }
     },
+    "nixpkgsOllama": {
+      "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      }
+    },
     "nixpkgsOpenWebui": {
       "locked": {
         "lastModified": 1798025806,
@@ -908,11 +924,11 @@
         "nixpkgs-unstable": "nixpkgs-unstable"
       },
       "locked": {
-        "lastModified": 1798472404,
-        "narHash": "sha256-Z/12H8z7FodrMFYzqlopScf5G8nAzWb4xUUw9EVv1u8=",
+        "lastModified": 1798658765,
+        "narHash": "sha256-YQUjxybZGqBIMOEidcFppNc+Ag1eaELtDpNG2l+tSlM=",
         "owner": "marcelmanz",
         "repo": "nvim-lua",
-        "rev": "bdabed7e9e28831f93128c1c2b4944dff21c81f0",
+        "rev": "c58556d6bef321e1be34e2f99a01f26d912a285a",
         "type": "github"
       },
       "original": {
@@ -1130,6 +1146,7 @@
         "nixpkgs": "nixpkgs_4",
         "nixpkgs2405": "nixpkgs2405",
         "nixpkgsNitter": "nixpkgsNitter",
+        "nixpkgsOllama": "nixpkgsOllama",
         "nixpkgsOpenWebui": "nixpkgsOpenWebui",
         "nixpkgsRadicle": "nixpkgsRadicle",
         "nixpkgsStable": "nixpkgsStable",

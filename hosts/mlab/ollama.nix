@@ -1,7 +1,11 @@
-{pkgs, ...}: {
+{
+  inputs,
+  pkgs,
+  ...
+}: {
   services.ollama = {
     enable = true;
-    package = pkgs.ollama-vulkan;
+    package = inputs.nixpkgsOllama.legacyPackages.${pkgs.stdenv.hostPlatform.system}.ollama-vulkan;
     loadModels = [
       "huihui_ai/qwen3-abliterated:4b-instruct-2507-q4_K_M"
     ];

@@ -17,8 +17,7 @@
       PAPERLESS_DBHOST = "/run/postgresql";
       PAPERLESS_DBNAME = "paperless";
       PAPERLESS_DBUSER = "paperless";
-      # (add "spa" for spanish, "cat" for catalan, etc., if needed)
-      PAPERLESS_OCR_LANGUAGE = "eng";
+      # Setting PAPERLESS_OCR_LANGUAGE (e.g. "eng+spa") makes paperless build locally instead of coming from the cache.
       PAPERLESS_TIME_ZONE = config.time.timeZone;
     };
   };

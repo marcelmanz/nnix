@@ -3,11 +3,6 @@
 
   services.jellyfin = {
     enable = true;
-    package = pkgs.jellyfin.override {
-      jellyfin-web = pkgs.jellyfin-web.overrideAttrs (old: {
-        patches = (old.patches or []) ++ [./jellyfin/share-link-button.patch];
-      });
-    };
     openFirewall = false; # nginx fronts this
   };
   systemd.services.jellyfin.serviceConfig = {

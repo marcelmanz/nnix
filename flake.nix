@@ -15,6 +15,8 @@
     nixpkgsOpenWebui.url = "github:NixOS/nixpkgs/82c52cb7334c9e0405ba0d05ee3ed903c8ae3cc3";
     # radicle-node 1.11.0, drop once nixpkgs is updated past it
     nixpkgsRadicle.url = "github:NixOS/nixpkgs/cdaea047fcab9e534ffff5011e32872ec500665d";
+    # ollama-vulkan 0.40.22, drop once ollama-vulkan builds in nixos-unstable (0.40.26 downloads shaderc in the sandbox)
+    nixpkgsOllama.url = "github:NixOS/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6";
     openlogi.url = "github:AprilNEA/OpenLogi?dir=packaging";
     omnidiff.url = "github:ivankovic/omnidiff";
     ironbar = {
@@ -157,7 +159,6 @@
       overlays = [
         nur.overlays.default
         (import ./overlays/neovim-nightly.nix {inherit inputs;})
-        (import ./overlays/mautrix-whatsapp.nix)
         (import ./overlays/hyprland-glaze-fix.nix)
         (import ./overlays/myna-font.nix {inherit inputs;})
         (import ./overlays/open-webui-mcp1.nix)
@@ -220,14 +221,9 @@
           });
           gelly = prev.gelly.overrideAttrs (old: {preBuild = (old.preBuild or "") + "unset AWS_LC_SYS_USE_SYSTEM\n";});
           rabbitmqadmin-ng = prev.rabbitmqadmin-ng.overrideAttrs (old: {preBuild = (old.preBuild or "") + "unset AWS_LC_SYS_USE_SYSTEM\n";});
-          lk-jwt-service = prev.lk-jwt-service.overrideAttrs (old: {preBuild = (old.preBuild or "") + "unset AWS_LC_SYS_USE_SYSTEM\n";});
-          radicle-httpd = prev.radicle-httpd.overrideAttrs (old: {
-            nativeBuildInputs = (old.nativeBuildInputs or []) ++ [prev.pkg-config];
-            buildInputs = (old.buildInputs or []) ++ [prev.libgit2 prev.zstd];
-          });
         })
         (final: prev: {
-          radicle-node =
+          inherit
             (import inputs.nixpkgsRadicle {
               inherit system;
               config.permittedInsecurePackages = [
@@ -236,7 +232,12 @@
                 # https://radicle.network/nodes/seed.radicle.dev/rad%3Az3gqcJUoA1n9HaHKufZs5FCSGazv5/patches/828581ae87d842dcdc67c3b08bb3bc9d940f3d8f
                 "radicle-node-1.11.0"
               ];
-            }).radicle-node;
+            })
+            radicle-node
+            # Not in the public cache: pinned so a nixpkgs bump doesn't recompile them.
+            radicle-ci-broker
+            radicle-native-ci
+            ;
         })
         (final: prev: {
           offtiktok = pkgs.callPackage ./packages/offtiktok/frontend.nix {};
@@ -315,13 +316,8 @@
       specialArgs = {inherit inputs;};
       modules = [
         inputs.sops-nix.nixosModules.sops
-        inputs.openlogi.nixosModules.default
         inputs.vpn-confinement.nixosModules.default
         inputs.resona.nixosModules.default
-        {
-          disabledModules = ["programs/openlogi.nix"];
-          programs.openlogi.enable = true;
-        }
         ./hosts/mlab/default.nix
       ];
     };
