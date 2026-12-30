@@ -5,6 +5,7 @@
     enable = true;
     openFirewall = false; # nginx fronts this
   };
+  environment.etc."jellyfin/live-tv.m3u".source = ./jellyfin/live-tv.m3u;
   systemd.services.jellyfin.serviceConfig = {
     CPUQuota = "800%";
     MemoryHigh = "18G";
