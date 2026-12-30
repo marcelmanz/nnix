@@ -598,7 +598,7 @@ in {
               base.locations
               // {
                 # https://github.com/jellyfin/jellyfin/issues/5415
-                "~* /(videos|audio|livetv/liverecordings|livetv/livestreamfiles)/[^/]+/stream" =
+                "~* ^(?:/[^/]+)*/(videos|audio|livetv/liverecordings|livetv/livestreamfiles)/[^/]+/stream" =
                   base.locations."/"
                   // {
                     extraConfig =
@@ -717,7 +717,7 @@ in {
               base.locations
               // {
                 "/.well-known/webfinger".extraConfig = ''
-                  add_header Content-Type application/jrd+json;
+                  types {} default_type application/jrd+json;
                   return 200 '{"subject":"acct:authelia@auth.marcel.cool","links":[{"rel":"http://openid.net/specs/connect/1.0/issuer","href":"https://auth.marcel.cool"}]}';
                 '';
               };
@@ -787,6 +787,7 @@ in {
               + ''
                 proxy_hide_header Permissions-Policy;
                 add_header Permissions-Policy "autoplay=*, fullscreen=*" always;
+                add_header_inherit merge;
               '';
             locations =
               base.locations

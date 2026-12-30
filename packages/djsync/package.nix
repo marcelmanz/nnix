@@ -19,7 +19,7 @@ pkgs.python313Packages.buildPythonPackage rec {
 
     setup(
         name="djsync",
-        version="1.4.3",
+        version="${version}",
         description="Rekordbox USB export without Rekordbox",
         packages=find_packages(include=["djsync", "djsync.*"]),
         python_requires=">=3.9",

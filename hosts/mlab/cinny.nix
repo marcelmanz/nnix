@@ -24,7 +24,7 @@ in {
 
     locations."/config.json" = {
       extraConfig = ''
-        add_header Content-Type application/json;
+        types {} default_type application/json;
         add_header Access-Control-Allow-Origin *;
         return 200 '${builtins.readFile cinnyConfig}';
       '';

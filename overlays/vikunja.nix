@@ -1,7 +1,7 @@
 {inputs}: final: prev: let
   src = inputs.vikunja;
   version = "2.8.0-unstable-${builtins.substring 0 8 src.lastModifiedDate}";
-  # Both hashes go stale on every `nix flake update vikunja`.
+  # All hashes go stale on every `nix flake update vikunja`.
   frontend = prev.vikunja.frontend.overrideAttrs (old: rec {
     inherit src version;
     sourceRoot = "source/frontend";
@@ -13,9 +13,13 @@
       hash = "sha256-6R88EwrN35KVNK4ln58bp+XTUNfaPxMeCqZutbPJYe4=";
     };
   });
+  veans = prev.vikunja.veans.overrideAttrs {
+    inherit src version;
+    vendorHash = "sha256-cCRPfJDZXIlufMg3SkqtI7Hb5Dphu2Eofxuls3eSS+Q=";
+  };
 in {
   vikunja-git = prev.vikunja.overrideAttrs {
-    inherit src version frontend;
+    inherit src version frontend veans;
     vendorHash = "sha256-IWowYwcpP9AOPf+n5a5LD6f7hbPxyDBA6FB9X1IsbrE=";
   };
 

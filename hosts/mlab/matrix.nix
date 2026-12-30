@@ -98,7 +98,7 @@ in {
       extraConfig = "proxy_set_header Host $host; proxy_set_header X-Real-IP $remote_addr; proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for; proxy_set_header X-Forwarded-Proto https; proxy_http_version 1.1; proxy_set_header Connection \"\";";
     };
     locations."/.well-known/matrix/client" = {
-      extraConfig = ''add_header Content-Type application/json; return 200 '${lib.toJSON clientConfig}';'';
+      extraConfig = ''types {} default_type application/json; return 200 '${lib.toJSON clientConfig}';'';
     };
   };
 
@@ -109,10 +109,10 @@ in {
       extraConfig = "return 301 https://followthetrace.com$request_uri;";
     };
     locations."/.well-known/matrix/client" = {
-      extraConfig = ''add_header Content-Type application/json; return 200 '${lib.toJSON clientConfig}';'';
+      extraConfig = ''types {} default_type application/json; return 200 '${lib.toJSON clientConfig}';'';
     };
     locations."/.well-known/matrix/server" = {
-      extraConfig = "add_header Content-Type application/json; return 200 '{\"m.server\": \"marcel.cool:443\"}';";
+      extraConfig = "types {} default_type application/json; return 200 '{\"m.server\": \"marcel.cool:443\"}';";
     };
     locations."~ ^/_matrix/" = {
       proxyPass = "http://127.0.0.1:8088";
