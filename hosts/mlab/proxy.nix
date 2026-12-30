@@ -656,6 +656,8 @@ in {
                     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
                     proxy_set_header X-Forwarded-Proto https;
                     proxy_set_header X-Forwarded-Host $host;
+                    proxy_set_header If-None-Match "";
+                    proxy_set_header If-Modified-Since "";
                     proxy_hide_header Cache-Control;
                     add_header Cache-Control "no-cache" always;
                     error_page 502 503 504 = @maintenance;

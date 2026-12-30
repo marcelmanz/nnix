@@ -73,11 +73,11 @@
     "dots": {
       "flake": false,
       "locked": {
-        "lastModified": 1798341758,
-        "narHash": "sha256-s564xiFKY7TXMQ91G9rAkkCYfmjp2W2sNAPJEzaZ49Y=",
+        "lastModified": 1798413646,
+        "narHash": "sha256-4SWl5viI8Vqt1COv6s2P8PXz0SqGQFsOE1DUk9fmi6c=",
         "owner": "marcelmanz",
         "repo": "dots",
-        "rev": "0d6542f423094f7d0cbd3b0271683d9fe12a0d22",
+        "rev": "cd55f827ff430aac1cd914c9a0a462aa5f643b71",
         "type": "github"
       },
       "original": {
@@ -908,11 +908,11 @@
         "nixpkgs-unstable": "nixpkgs-unstable"
       },
       "locked": {
-        "lastModified": 1798113234,
-        "narHash": "sha256-2AES2HWKu3w2CLIuhYoXZJDmcpI07AAULT0mt4VeqCw=",
+        "lastModified": 1798472404,
+        "narHash": "sha256-Z/12H8z7FodrMFYzqlopScf5G8nAzWb4xUUw9EVv1u8=",
         "owner": "marcelmanz",
         "repo": "nvim-lua",
-        "rev": "3089f8c4f35caab172e1b41257a1b25fa7d42e22",
+        "rev": "bdabed7e9e28831f93128c1c2b4944dff21c81f0",
         "type": "github"
       },
       "original": {
@@ -1015,11 +1015,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798290652,
-        "narHash": "sha256-BF5FTizJHtyZWcHNI7OKbDJaqSMU1+BH/lrvgji18V0=",
+        "lastModified": 1798472219,
+        "narHash": "sha256-YVvQh1iMk5JVFS6DTQgDNALxcV1OoxDiFIdc4nK2/20=",
         "ref": "refs/heads/main",
-        "rev": "a09160a11f1816c796142f369c209a2b791c677f",
-        "revCount": 255,
+        "rev": "84a62a1101127eacdbb25d7e6cece27f8dd6ca4c",
+        "revCount": 256,
         "type": "git",
         "url": "https://git.marcel.cool/prq.git"
       },
