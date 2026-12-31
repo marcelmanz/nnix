@@ -170,6 +170,27 @@
     };
   };
 
+  systemd.services.azuracast-genre-flow = {
+    description = "Order the default AzuraCast playlist into genre sets";
+    after = ["podman-azuracast.service" "azuracast-autoplaylist.service"];
+    path = [pkgs.podman];
+    serviceConfig = {
+      Type = "oneshot";
+      ExecCondition = "${pkgs.podman}/bin/podman exec azuracast sh -c 'MYSQL_PWD=\"$$MYSQL_PASSWORD\" mariadb -u azuracast azuracast -e \"DO 1\"'";
+      ExecStart = "${pkgs.python3}/bin/python3 ${./genre-flow.py}";
+      StateDirectory = "azuracast-genre-flow";
+    };
+  };
+
+  systemd.timers.azuracast-genre-flow = {
+    wantedBy = ["timers.target"];
+    timerConfig = {
+      OnBootSec = "4min";
+      OnUnitActiveSec = "5min";
+      AccuracySec = "30s";
+    };
+  };
+
   # Public page at radio.marcel.cool: radio, live video+desk audio, chat (codeberg.org/marcelmanz/resona).
   services.resona = {
     enable = true;
