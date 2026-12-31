@@ -49,6 +49,7 @@
     ./paperless.nix
     ./pinchflat.nix
     ./podcast-adcut.nix
+    ./podman-stale-forwards.nix
     ./proxy.nix
     ./qbittorrent.nix
     ./radicle

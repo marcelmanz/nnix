@@ -51,6 +51,9 @@ in {
         host = "0.0.0.0";
         port = services.sabnzbd.port;
         script_dir = "${scriptDir}";
+        download_free = "50G";
+        complete_free = "50G";
+        fulldisk_autoresume = true;
       };
       # "*" is what every category's script = Default resolves to
       categories."*" = {
