@@ -82,6 +82,21 @@
       ExecStart = "${pkgs.python3}/bin/python3 ${./jellyfin/live-tv-guides.py}";
     };
   };
+  systemd.services.jellyfin-live-tv-backdrops = {
+    description = "Give Jellyfin's live TV channels an opaque backdrop";
+    after = ["jellyfin.service"];
+    startAt = "*:0/10";
+    path = [pkgs.imagemagick];
+    environment = {
+      JELLYFIN_URL = "http://127.0.0.1:${toString services.jellyfin.port}";
+      JELLYFIN_API_KEY_FILE = config.sops.secrets."jellyfin_api".path;
+    };
+    serviceConfig = {
+      Type = "oneshot";
+      StateDirectory = "jellyfin-live-tv-backdrops";
+      ExecStart = "${pkgs.python3}/bin/python3 ${./jellyfin/live-tv-backdrops.py}";
+    };
+  };
   users.users.jellyfin.extraGroups = [
     "render"
     "video"
