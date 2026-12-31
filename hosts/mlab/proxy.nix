@@ -46,6 +46,11 @@
       href = "https://djexport.marcel.cool";
       protected = true;
     };
+    ersatztv = {
+      port = 8409;
+      href = "https://ersatztv.marcel.cool";
+      protected = true;
+    };
     grafana = {
       port = 3005;
       href = "https://grafana.marcel.cool";
