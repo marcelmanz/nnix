@@ -40,6 +40,9 @@ CARD_FADE_SECONDS = 0.8
 CARD_BRIGHT_SECONDS = 15
 CARD_DIM_ALPHA = 0.7
 LOOKUP_ATTEMPTS = 4
+WARMUP_SECONDS = 15
+MIN_LEAD_SECONDS = 5
+MAX_PICTURE_LAG_SECONDS = 1
 BENCHMARK_WARMUP_FRAMES = 5
 BENCHMARK_FRAMES = 90
 BENCHMARK_LOAD_SECONDS = 10
@@ -190,6 +193,38 @@ class SongCard:
         return 1.0 - (1.0 - CARD_DIM_ALPHA) * faded
 
 
+class SoundFirst:
+    """Skips frames when the visuals fall behind, so the sound never waits for them."""
+
+    def __init__(self):
+        self.started = None
+        self.sound = 0
+        self.catching_up_until = 0
+
+    def on_audio(self, _pad, info):
+        self.started = self.started or time.monotonic()
+        self.sound = info.get_buffer().pts / Gst.SECOND
+        return Gst.PadProbeReturn.OK
+
+    def on_video_frame(self, pad, info):
+        pts = info.get_buffer().pts
+        picture = pts / Gst.SECOND
+        elapsed = time.monotonic() - self.started
+        behind = min(elapsed + MIN_LEAD_SECONDS, self.sound) - picture
+        if (
+            elapsed > WARMUP_SECONDS
+            and behind > MAX_PICTURE_LAG_SECONDS
+            and picture >= self.catching_up_until
+        ):
+            log(f"visuals {behind:.1f}s behind, skipping frames")
+            self.catching_up_until = picture + behind
+            # The visualizer skips twice the reported delay
+            delay = int(behind * Gst.SECOND / 2)
+            late = Gst.Event.new_qos(Gst.QOSType.UNDERFLOW, 1.0, delay, pts)
+            pad.push_event(late)
+        return Gst.PadProbeReturn.OK
+
+
 def projectm(preset, seconds):
     return (
         f'projectm name=visuals preset="{preset}" texture-dir="{TEXTURES}"'
@@ -203,7 +238,7 @@ AUDIO = "audioconvert ! audioresample ! audio/x-raw,format=F32LE,rate=44100,chan
 VIDEO_ENCODER = (
     f"vapostproc ! queue ! vah264lpenc bitrate=15000 key-int-max={FPS} b-frames=0"
 )
-QUEUE = "queue max-size-buffers=0 max-size-bytes=0 max-size-time=4000000000"
+QUEUE = "queue max-size-buffers=0 max-size-bytes=0 max-size-time=20000000000"
 
 
 def broadcast_pipeline(directory, sink):
@@ -265,6 +300,13 @@ def broadcast(sink, seconds):
         overlay.get_static_pad("sink").add_probe(
             Gst.PadProbeType.BUFFER, card.on_video_frame
         )
+        sound_first = SoundFirst()
+        pipeline.get_by_name("audio").get_static_pad("sink").add_probe(
+            Gst.PadProbeType.BUFFER, sound_first.on_audio
+        )
+        overlay.get_static_pad("sink").add_probe(
+            Gst.PadProbeType.BUFFER, sound_first.on_video_frame
+        )
         run_until_finished(pipeline, seconds)
 
 
@@ -308,7 +350,6 @@ def benchmark(preset_list):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--rtsp", help="publish to this RTSP URL")
     parser.add_argument("--file", help="record to this MPEG-TS file")
     parser.add_argument("--seconds", type=int, help="stop after this long")
     parser.add_argument("--benchmark", help="measure the presets named in this file")
@@ -319,13 +360,8 @@ def main():
     elif arguments.file:
         sink = f'mpegtsmux name=sink ! filesink location="{arguments.file}"'
         broadcast(sink, arguments.seconds)
-    elif arguments.rtsp:
-        sink = f"rtspclientsink name=sink protocols=tcp location={arguments.rtsp}"
-        # rtspclientsink prefers LATM audio, which mediamtx cannot serve as HLS
-        Gst.Registry.get().lookup_feature("rtpmp4apay").set_rank(Gst.Rank.NONE)
-        broadcast(sink, arguments.seconds)
     else:
-        parser.error("choose --rtsp, --file or --benchmark")
+        parser.error("choose --file or --benchmark")
 
 
 main()

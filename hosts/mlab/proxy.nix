@@ -565,6 +565,13 @@ in {
               };
           };
 
+        "fm.marcel.cool" = {
+          serverName = "fm.marcel.cool";
+          forceSSL = true;
+          useACMEHost = "marcel.cool";
+          locations."/".return = "302 https://radio.marcel.cool$request_uri";
+        };
+
         # Old bookmarks and phone shortcuts.
         "livedj.marcel.cool" = {
           serverName = "livedj.marcel.cool";

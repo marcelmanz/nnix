@@ -208,7 +208,7 @@ class Handler(BaseHTTPRequestHandler):
                 # only by the radio-lan vhost (bound to 192.168.1.140, mediamtx's own
                 # listener is loopback), and RTSP 8554 is firewalled to the LAN v4 subnet
                 # and v6 prefix - see the source-scoped rules in webcam.nix.
-                if req.get("path") in ("livemix", "visuals"):
+                if req.get("path") == "livemix":
                     allowed = True
                 # webcamav carries the desk mic (resona's module), so it stays shut off air even
                 # with the camera published.

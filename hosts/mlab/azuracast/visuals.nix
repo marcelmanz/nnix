@@ -61,7 +61,6 @@
     pkgs.gst_all_1.gst-plugins-good
     pkgs.gst_all_1.gst-plugins-bad
     pkgs.gst_all_1.gst-libav
-    pkgs.gst_all_1.gst-rtsp-server
     gst-projectm
   ];
 
@@ -85,14 +84,23 @@
     '';
   };
 in {
-  services.mediamtx.settings.paths.visuals = {
-    # mediamtx execs this without a shell, so the variables need a script.
-    runOnDemand = pkgs.writeShellScript "visuals-publish" ''
-      exec ${lib.getExe radio-visuals} --rtsp rtsp://127.0.0.1:$RTSP_PORT/$RTSP_PATH
-    '';
-    runOnDemandRestart = true;
+  systemd.services.radio-tv = {
+    description = "Radio Marcel with visuals as a Jellyfin live TV channel";
+    wantedBy = ["multi-user.target"];
+    environment = {
+      PORT = "8293";
+      RENDERER = lib.getExe radio-visuals;
+    };
+    serviceConfig = {
+      ExecStart = "${pkgs.python3}/bin/python3 ${./radio-tv.py}";
+      DynamicUser = true;
+      SupplementaryGroups = ["render"];
+      CacheDirectory = "radio-tv";
+      Restart = "on-failure";
+      RestartSec = 10;
+      CPUWeight = 50;
+    };
   };
 
-  systemd.services.mediamtx.serviceConfig.CacheDirectory = "mediamtx";
   environment.systemPackages = [radio-visuals];
 }

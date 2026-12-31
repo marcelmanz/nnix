@@ -64,4 +64,4 @@ http://127.0.0.1:8299/live-cdn/live/ypf/stream.m3u8
 #EXTINF:-1 tvg-chno="32" tvg-name="Adult Swim: Black Jesus" tvg-logo="https://i.imgur.com/QWzEK8i.png" group-title="Adult Swim",Adult Swim: Black Jesus
 http://127.0.0.1:8299/live-cdn/live/black-jesus/stream.m3u8
 #EXTINF:-1 tvg-chno="33" tvg-id="radio.marcel.cool" tvg-name="Radio Marcel" tvg-logo="https://radio.marcel.cool/marcel-cool-fm.png" group-title="Music",Radio Marcel
-http://127.0.0.1:8890/visuals/index.m3u8
+http://127.0.0.1:8293/radio.m3u8

@@ -93,6 +93,15 @@
             fi
           fi
 
+          # About 10s of head start, so short delays never reach the viewers of the TV channel.
+          TV_MOUNT_CFG='{"burst-size":400000}'
+          if [ "$(mysql "SELECT frontend_config FROM station_mounts WHERE station_id=$SID AND name='/radio-320.mp3';")" != "$TV_MOUNT_CFG" ]; then
+            if mysql "UPDATE station_mounts SET frontend_config='$TV_MOUNT_CFG' WHERE station_id=$SID AND name='/radio-320.mp3';"; then
+              RADIO_CHANGED=1
+              echo "azuracast-settings: 320k mount burst-size=400000"
+            fi
+          fi
+
           if [ "$RADIO_CHANGED" = "1" ]; then
             podman exec azuracast azuracast_cli azuracast:radio:restart radio_marcel 2>/dev/null \
               && echo "azuracast-settings: radio restarted"

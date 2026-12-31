@@ -40,13 +40,11 @@
   - [x] Write presets.txt with the ones that hold 30 fps and look good
   - [x] Build the curated preset directory from that list
 
-- [x] Publish the visuals path
-  - [x] Add paths.visuals with runOnDemand and runOnDemandRestart
-  - [x] Set the GStreamer, typelib, EGL and font environment
-  - [x] Give mediamtx a cache directory for the shader cache
-  - [x] Import visuals.nix from the azuracast module
-  - [x] Allow public reads of visuals in authcheck, next to livemix
-  - [x] Deploy, and play the HLS URL on mlab
+- [x] Serve the channel from its own service
+  - [x] Add radio-tv.py, with one render shared by every viewer
+  - [x] Add the 320k mount with a 10 second burst
+  - [x] Skip frames when the visuals fall behind, so the sound never waits
+  - [x] Test the sound with deliberately slowed visuals
   - [x] Check the renderer stops after the last viewer leaves
 
 - [x] Add the channel to Jellyfin

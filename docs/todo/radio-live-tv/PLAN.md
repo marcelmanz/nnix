@@ -8,8 +8,12 @@ with projectM visuals reacting to it, and a song card on top.
 The card shows cover, title, artist and album. No clock, elapsed time or
 progress bar.
 
-mlab renders it as a mediamtx path, `visuals`, that runs only while someone
-watches. Jellyfin reads that path like any other channel in `live-tv.m3u`.
+Its own service, `radio-tv`, renders it only while someone watches and shares
+one render between all viewers. It is separate from mediamtx, so the channel and
+the webcam never interrupt each other.
+
+The channel runs about 10s behind the radio. Jellyfin starts playing with 3s
+buffered, and that ran out when a segment came late.
 
 The same stream can later feed the box and resona consumers planned in
 `docs/todo/projectm-visuals`. This plan replaces that plan's renderer.
@@ -54,18 +58,22 @@ libprojectM functions, so nixpkgs' 4.1.8 is too old.
 
 ## Stream contract
 
-| Path | Video | Audio | Read access |
-| --- | --- | --- | --- |
-| `visuals` | H.264 1080p60, no B-frames, GOP 60, 15 Mbit/s | AAC 320k | always, it only carries the public broadcast |
+H.264 1080p60, no B-frames, GOP 60, 15 Mbit/s, with AAC 320k, in MPEG-TS.
 
 | Who | URL |
 | --- | --- |
-| Jellyfin | `http://127.0.0.1:8890/visuals/index.m3u8` |
+| Jellyfin | `http://127.0.0.1:8293/radio.m3u8` |
 | Renderer, audio in | `http://127.0.0.1:8280/listen/radio_marcel/radio-320.mp3` |
 | Renderer, song data | `http://127.0.0.1:8280/api/nowplaying/radio_marcel` |
 
 The API answers 307 to https on loopback unless the request has
 `X-Forwarded-Proto: https`. The mp3 does not need it.
+
+The 10s head start comes from Icecast: the 320k mount has a `burst-size` of
+400000 bytes. The service also keeps the last 20 MB for viewers who join later.
+
+Sound comes first: when the visuals fall behind, the renderer skips frames until
+they catch up.
 
 Pipeline:
 
@@ -76,7 +84,7 @@ t. ! queue ! projectm ! GLMemory RGBA 1920x1080@60
    ! gloverlay name=card ! glcolorconvert ! gldownload (NV12)
    ! vapostproc ! vah264lpenc ! h264parse ! sink.
 t. ! queue ! audioconvert ! avenc_aac ! aacparse ! sink.
-rtspclientsink name=sink location=rtsp://127.0.0.1:$RTSP_PORT/$RTSP_PATH
+mpegtsmux name=sink ! filesink location=/dev/stdout
 ```
 
 ---
@@ -127,14 +135,13 @@ plain white text readable over presets that turn almost white.
    - `presets` and `textures`: `fetchFromGitHub` of
      `presets-cream-of-the-crop` and `presets-milkdrop-texture-pack`.
    - `curatedPresets`: only the presets listed in `presets.txt`.
-   - `services.mediamtx.settings.paths.visuals`: `runOnDemand` as a
-     `writeShellScript` that sets the GStreamer and typelib paths,
-     `GST_GL_PLATFORM=egl` and `GST_GL_WINDOW=surfaceless`, then `exec`s
-     `visuals.py`. `runOnDemandRestart = true`.
-   - `MESA_SHADER_CACHE_DIR` in a mediamtx `CacheDirectory`.
+   - `radio-visuals`: wrapper that sets the GStreamer, typelib, font and
+     headless EGL environment for `visuals.py`.
+   - `systemd.services.radio-tv`: runs `radio-tv.py` on port 8293 with its own
+     cache directory and a lower CPU weight.
 2. `hosts/mlab/azuracast/visuals.py` (NEW)
    - Builds the pipeline with PyGObject and exits on any pipeline error, so
-     mediamtx restarts it.
+     `radio-tv.py` can end the stream.
    - Reads ICY title tags as they pass with the audio and updates the card.
    - Fills the SVG with escaped values, shortens long text and drives the fade
      through the `alpha` property of `gloverlay`.
@@ -144,20 +151,23 @@ plain white text readable over presets that turn almost white.
    - The template: dark panel, cover, text lines, live badge and the channel
      logo in the top right corner.
 4. `hosts/mlab/azuracast/presets.txt` (NEW)
-   - Presets that hold 30 fps on mlab, minus the ones that look bad.
+   - Presets that hold 60 fps on mlab, minus the ones that look bad.
 5. `hosts/mlab/azuracast/default.nix` (MODIFY)
    - Add `./visuals.nix` to `imports`.
+   - Add the hidden `/radio-320.mp3` mount and its `burst-size`.
 6. `hosts/mlab/azuracast/webcam-control.py` (MODIFY)
-   - Allow every read of path `visuals` in `/authcheck`, like `livemix`.
+   - Not needed: the channel does not go through mediamtx.
 7. `hosts/mlab/jellyfin/live-tv.m3u` (MODIFY)
    - Channel 33, `tvg-id="radio.marcel.cool"`, name "Radio Marcel", group
-     "Music", pointing at the HLS URL above.
-
+     "Music", pointing at the URL above.
 8. `hosts/mlab/jellyfin/branding/marcel-cool-fm.svg` and `.png` (DONE)
    - The channel logo. The white outline keeps it readable on dark themes.
 9. `hosts/mlab/proxy.nix` (MODIFY)
    - `"= /marcel-cool-fm.png"` on `radio.marcel.cool`, serving the PNG for
      `tvg-logo`.
+10. `hosts/mlab/azuracast/radio-tv.py` (NEW)
+    - Starts the renderer for the first viewer, stops it 30s after the last one
+      leaves and serves playlists plus the MPEG-TS stream.
 
 The m3u change reloads Jellyfin's channels by itself, and the backdrop job uses
 the logo when a channel has no artwork.
@@ -171,8 +181,8 @@ the logo when a channel has no artwork.
 3. Run it by hand on mlab into a file. Measure fps, CPU and iGPU load while
    Jellyfin transcodes something else.
 4. Benchmark the presets on mlab and write `presets.txt`.
-5. Add the mediamtx path, the import and the `/authcheck` rule. Deploy.
-6. Play the HLS URL on mlab. Check sync, and that the renderer stops when the
+5. Add the `radio-tv` service, the import and the 320k mount. Deploy.
+6. Play the stream on mlab. Check sync, and that the renderer stops when the
    last viewer leaves.
 7. Add the channel to `live-tv.m3u` and deploy.
 8. Test in the Jellyfin web client and on the TV box: start time, a song
@@ -182,13 +192,14 @@ the logo when a channel has no artwork.
 
 ## Open questions / assumptions
 
-- **Audio format**: `rtspclientsink` prefers LATM, which mediamtx cannot serve
-  as HLS, so the renderer disables that payloader.
+- **Website and box**: they would read `radio-tv` too. Visuals mixed over the
+  webcam need a render without the head start.
+- **Radio restarts**: they end the channel, and viewers have to open it again.
 - **ICY tags**: they travel with the audio, so the card changes in step with
   what is heard.
 - **Preset change**: assumed every 30s with a 3s blend, and not tied to songs.
 - **Fonts**: titles may hold Japanese or Cyrillic. The renderer needs a
-  fontconfig with Noto fallbacks, since mediamtx runs without a user profile.
+  fontconfig with Noto fallbacks, since the service runs without a user profile.
 - **Live shows**: the channel keeps the visuals and shows the badge. It does
   not switch to the webcam.
 - **Guide**: none for now. Jellyfin reloads guides too rarely to list songs.
