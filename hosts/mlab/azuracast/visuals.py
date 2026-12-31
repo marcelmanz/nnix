@@ -107,7 +107,7 @@ def cover_image(art_url):
             return fetch(f"{AZURACAST_URL}{path}")
         except OSError as error:
             log(f"cover unavailable: {error}")
-    return Path(LOGO).read_bytes(), "image/svg+xml"
+    return b"", ""
 
 
 def rasterize(svg, output, *options):
@@ -123,6 +123,8 @@ def render_card(song, streamer, output):
         "badge": f"● LIVE · {streamer}" if streamer else "",
         "badge_display": "inline" if streamer else "none",
         "cover_type": cover_type,
+        "cover_display": "inline" if cover else "none",
+        "text_shift": "0" if cover else "-192",
     }
     escaped = {name: html.escape(value) for name, value in fields.items()}
     svg = CARD_TEMPLATE.substitute(escaped, cover=base64.b64encode(cover).decode())

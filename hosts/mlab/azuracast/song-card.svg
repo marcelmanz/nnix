@@ -10,15 +10,15 @@
     <clipPath id="cover">
       <rect x="90" y="150" width="160" height="160" rx="8"/>
     </clipPath>
-    <g id="text" font-family="'Rounded Mgen+ 1cp', 'Noto Sans', 'Noto Sans CJK JP', sans-serif">
+    <g id="text" transform="translate($text_shift)" font-family="'Rounded Mgen+ 1cp', 'Noto Sans', 'Noto Sans CJK JP', sans-serif">
       <text x="282" y="207" font-size="44" font-weight="700">$title</text>
       <text x="282" y="254" font-size="32" font-weight="500">$artist</text>
-      <text x="282" y="296" font-size="24" font-weight="400" fill-opacity="0.75">$album</text>
+      <text x="282" y="296" font-size="24" font-weight="500" fill-opacity="0.8">$album</text>
       <text x="282" y="150" font-size="24" font-weight="700" display="$badge_display">$badge</text>
     </g>
   </defs>
   <rect width="1920" height="380" fill="url(#shade)"/>
-  <image x="90" y="150" width="160" height="160" clip-path="url(#cover)" preserveAspectRatio="xMidYMid meet" opacity="0.92" xlink:href="data:$cover_type;base64,$cover"/>
+  <image display="$cover_display" x="90" y="150" width="160" height="160" clip-path="url(#cover)" preserveAspectRatio="xMidYMid meet" opacity="0.92" xlink:href="data:$cover_type;base64,$cover"/>
   <use xlink:href="#text" fill="#000" filter="url(#shadow)"/>
   <use xlink:href="#text" fill="#000" filter="url(#shadow)"/>
   <use xlink:href="#text" fill="#fff"/>

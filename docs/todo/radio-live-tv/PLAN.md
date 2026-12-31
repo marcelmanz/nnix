@@ -5,7 +5,7 @@
 Add radio.marcel.cool to Jellyfin as live TV channel 33: the broadcast audio
 with projectM visuals reacting to it, and a song card on top.
 
-The card shows cover, title, artist, album and genre. No clock, elapsed time or
+The card shows cover, title, artist and album. No clock, elapsed time or
 progress bar.
 
 mlab renders it as a mediamtx path, `visuals`, that runs only while someone
@@ -42,7 +42,8 @@ Run on the laptop (AMD iGPU), with no display server:
 - 20.8 fps on average over a few random presets, below the 30 needed.
 
 mlab is much faster: of 600 random presets the slowest ran at 35 fps and the
-median at 127. `presets.txt` holds the 366 that ran above 60 fps and were not
+median at 127. `presets.txt` holds the 350 that also reach 110 fps at the final
+quality, encoding included, which leaves room for blending two presets. None are
 too bright, dark or flat.
 
 `docs/todo/projectm-visuals` assumed the element was in gst-plugins-bad. It is
@@ -55,12 +56,12 @@ libprojectM functions, so nixpkgs' 4.1.8 is too old.
 
 | Path | Video | Audio | Read access |
 | --- | --- | --- | --- |
-| `visuals` | H.264 1080p30, no B-frames, GOP 30, 6 Mbit/s | AAC 160k | always, it only carries the public broadcast |
+| `visuals` | H.264 1080p60, no B-frames, GOP 60, 15 Mbit/s | AAC 320k | always, it only carries the public broadcast |
 
 | Who | URL |
 | --- | --- |
 | Jellyfin | `http://127.0.0.1:8890/visuals/index.m3u8` |
-| Renderer, audio in | `http://127.0.0.1:8280/listen/radio_marcel/radio.mp3` |
+| Renderer, audio in | `http://127.0.0.1:8280/listen/radio_marcel/radio-320.mp3` |
 | Renderer, song data | `http://127.0.0.1:8280/api/nowplaying/radio_marcel` |
 
 The API answers 307 to https on loopback unless the request has
@@ -69,11 +70,11 @@ The API answers 307 to https on loopback unless the request has
 Pipeline:
 
 ```
-souphttpsrc (radio.mp3, ICY on) ! decodebin ! audioconvert ! audioresample
+souphttpsrc (radio-320.mp3, ICY on) ! decodebin ! audioconvert ! audioresample
   ! audio/x-raw,format=F32LE,rate=44100,channels=2 ! tee name=t
-t. ! queue ! projectm ! GLMemory RGBA 1920x1080@30
+t. ! queue ! projectm ! GLMemory RGBA 1920x1080@60
    ! gloverlay name=card ! glcolorconvert ! gldownload (NV12)
-   ! vapostproc ! vah264enc ! h264parse ! sink.
+   ! vapostproc ! vah264lpenc ! h264parse ! sink.
 t. ! queue ! audioconvert ! avenc_aac ! aacparse ! sink.
 rtspclientsink name=sink location=rtsp://127.0.0.1:$RTSP_PORT/$RTSP_PATH
 ```
@@ -82,8 +83,8 @@ rtspclientsink name=sink location=rtsp://127.0.0.1:$RTSP_PORT/$RTSP_PATH
 
 ## Song card
 
-The template is an SVG file with `$title`, `$artist`, `$album`, `$genre`,
-`$cover` and `$badge` placeholders. Changing the design means editing the SVG.
+The template is an SVG file with `$title`, `$artist`, `$album`, `$cover`
+and `$badge` placeholders. Changing the design means editing the SVG.
 
 On each song the renderer fills it in, turns it into a transparent PNG with
 `rsvg-convert` (0.2s) and points `gloverlay` at it. The GPU does the blending.
@@ -98,7 +99,6 @@ When to switch and what to show come from different places:
 | Field | Source |
 | --- | --- |
 | Title, artist, album | `song.title`, `song.artist`, `song.album` |
-| Genre | first three of `song.genre`, which is separated by `;` |
 | Cover | `song.art`, fetched through loopback and embedded in the SVG |
 | Badge | `LIVE` plus `live.streamer_name` when `live.is_live` |
 
@@ -107,13 +107,12 @@ Layout, bottom left inside a 5% TV safe area:
 ```
 +-------+  Hands All Over My Body
 | cover |  Coco Bryce
-|       |  Eraser / Hands All Over My Body
-+-------+  Breakbeat · Drum and bass · Hip hop
++-------+  Eraser / Hands All Over My Body
 ```
 
 The card fades in on a new song, stays bright for 15s, then dims to 60% so it
-stays readable without dominating. The text sits on a dark panel, because some
-presets turn almost white.
+stays readable without dominating. A soft shadow and a light shade keep the
+plain white text readable over presets that turn almost white.
 
 ---
 
