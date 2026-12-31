@@ -40,7 +40,6 @@ CARD_FADE_SECONDS = 0.8
 CARD_BRIGHT_SECONDS = 15
 CARD_DIM_ALPHA = 0.7
 LOOKUP_ATTEMPTS = 4
-MAX_GENRES = 3
 BENCHMARK_WARMUP_FRAMES = 5
 BENCHMARK_FRAMES = 90
 BENCHMARK_LOAD_SECONDS = 10
@@ -74,7 +73,7 @@ def song_from_icy(icy_title):
     artist, separator, title = icy_title.partition(" - ")
     if not separator:
         artist, title = "", icy_title
-    return {"title": title, "artist": artist, "album": "", "genre": "", "art": None}
+    return {"title": title, "artist": artist, "album": "", "art": None}
 
 
 def find_song(icy_title):
@@ -117,12 +116,10 @@ def rasterize(svg, output, *options):
 
 def render_card(song, streamer, output):
     cover, cover_type = cover_image(song["art"])
-    genres = [genre.strip() for genre in (song["genre"] or "").split(";")]
     fields = {
-        "title": shorten(song["title"] or "", 42),
-        "artist": shorten(song["artist"] or "", 58),
-        "album": shorten(song["album"] or "", 76),
-        "genre": shorten(" · ".join(filter(None, genres[:MAX_GENRES])), 90),
+        "title": shorten(song["title"] or "", 56),
+        "artist": shorten(song["artist"] or "", 76),
+        "album": shorten(song["album"] or "", 100),
         "badge": f"● LIVE · {streamer}" if streamer else "",
         "badge_display": "inline" if streamer else "none",
         "cover_type": cover_type,
