@@ -10,6 +10,7 @@
     ./hardware-configuration.nix
     inputs.home-manager.nixosModules.home-manager
     inputs.pir.nixosModules.pir-server
+    ./adult-swim.nix
     ./arr
     ./agent-sandbox.nix
     ./attic.nix

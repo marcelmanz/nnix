@@ -33,3 +33,33 @@ http://127.0.0.1:8298/ccc.m3u8
 http://127.0.0.1:8409/iptv/channel/16.m3u8?mode=segmenter
 #EXTINF:-1 tvg-chno="17" tvg-name="South Park" tvg-logo="https://images.pluto.tv/channels/63d7a8e5a9957100086bfc23/colorLogoPNG_1797843147589.png" group-title="Animation",South Park
 https://jmp2.uk/plu-62bdb1c5e25122000798ac79.m3u8
+#EXTINF:-1 tvg-chno="18" tvg-name="Adult Swim: Rick and Morty" tvg-logo="https://i.imgur.com/uPV5CT1.png" group-title="Adult Swim",Adult Swim: Rick and Morty
+http://127.0.0.1:8299/live-cdn/live/rick-and-morty/stream.m3u8
+#EXTINF:-1 tvg-chno="19" tvg-name="Adult Swim: Robot Chicken" tvg-logo="https://i.imgur.com/E6EJ14j.png" group-title="Adult Swim",Adult Swim: Robot Chicken
+http://127.0.0.1:8299/live-cdn/live/robot-chicken/stream.m3u8
+#EXTINF:-1 tvg-chno="20" tvg-name="Adult Swim: Aqua Teen Hunger Force" tvg-logo="https://i.imgur.com/cvnniFH.png" group-title="Adult Swim",Adult Swim: Aqua Teen Hunger Force
+http://127.0.0.1:8299/live-cdn/live/aqua-teen/stream.m3u8
+#EXTINF:-1 tvg-chno="21" tvg-name="Adult Swim: Samurai Jack" tvg-logo="https://i.imgur.com/UOZ4VTH.png" group-title="Adult Swim",Adult Swim: Samurai Jack
+http://127.0.0.1:8299/live-cdn/live/samurai-jack/stream.m3u8
+#EXTINF:-1 tvg-chno="22" tvg-name="Adult Swim: Metalocalypse" tvg-logo="https://i.imgur.com/CaKq6Mt.png" group-title="Adult Swim",Adult Swim: Metalocalypse
+http://127.0.0.1:8299/live-cdn/live/metalocalypse/stream.m3u8
+#EXTINF:-1 tvg-chno="23" tvg-name="Adult Swim: The Venture Bros" tvg-logo="https://i.imgur.com/ZwNmt8Y.png" group-title="Adult Swim",Adult Swim: The Venture Bros
+http://127.0.0.1:8299/live-cdn/live/venture-bros/stream.m3u8
+#EXTINF:-1 tvg-chno="24" tvg-name="Adult Swim: Primal" tvg-logo="https://i.imgur.com/fRysIrL.png" group-title="Adult Swim",Adult Swim: Primal
+http://127.0.0.1:8299/live-cdn/live/primal/stream.m3u8
+#EXTINF:-1 tvg-chno="25" tvg-name="Adult Swim: The Eric Andre Show" tvg-logo="https://i.imgur.com/47za7Yq.png" group-title="Adult Swim",Adult Swim: The Eric Andre Show
+http://127.0.0.1:8299/live-cdn/live/eric-andre/stream.m3u8
+#EXTINF:-1 tvg-chno="26" tvg-name="Adult Swim: Off The Air" tvg-logo="https://i.imgur.com/X2qhBpO.png" group-title="Adult Swim",Adult Swim: Off The Air
+http://127.0.0.1:8299/live-cdn/live/off-the-air/stream.m3u8
+#EXTINF:-1 tvg-chno="27" tvg-name="Adult Swim: Infomercials" tvg-logo="https://i.imgur.com/gu8luP0.png" group-title="Adult Swim",Adult Swim: Infomercials
+http://127.0.0.1:8299/live-cdn/live/infomercials/stream.m3u8
+#EXTINF:-1 tvg-chno="28" tvg-name="Adult Swim: Channel 5" tvg-logo="https://i.imgur.com/G9TyeCN.png" group-title="Adult Swim",Adult Swim: Channel 5
+http://127.0.0.1:8299/live-cdn/live/channel-5/stream.m3u8
+#EXTINF:-1 tvg-chno="29" tvg-name="Adult Swim: Last Stream On The Left" tvg-logo="https://i.imgur.com/bnZCZD2.png" group-title="Adult Swim",Adult Swim: Last Stream On The Left
+http://127.0.0.1:8299/live-cdn/live/lsotl/stream.m3u8
+#EXTINF:-1 tvg-chno="30" tvg-name="Adult Swim: Dream Corp LLC" tvg-logo="https://i.imgur.com/TSuWOBP.png" group-title="Adult Swim",Adult Swim: Dream Corp LLC
+http://127.0.0.1:8299/live-cdn/live/DREAM-CORP-LLC/stream.m3u8
+#EXTINF:-1 tvg-chno="31" tvg-name="Adult Swim: Your Pretty Face Is Going To Hell" tvg-logo="https://i.imgur.com/uLoRE4F.png" group-title="Adult Swim",Adult Swim: Your Pretty Face Is Going To Hell
+http://127.0.0.1:8299/live-cdn/live/ypf/stream.m3u8
+#EXTINF:-1 tvg-chno="32" tvg-name="Adult Swim: Black Jesus" tvg-logo="https://i.imgur.com/QWzEK8i.png" group-title="Adult Swim",Adult Swim: Black Jesus
+http://127.0.0.1:8299/live-cdn/live/black-jesus/stream.m3u8
