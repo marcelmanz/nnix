@@ -803,6 +803,9 @@ in {
                 "/logout" = {
                   return = "302 https://studio.marcel.cool$request_uri";
                 };
+                "= /marcel-cool-fm.png" = {
+                  alias = "${./jellyfin/branding/marcel-cool-fm.png}";
+                };
                 "= /stream" = {
                   proxyPass = "http://127.0.0.1:${toString services.azuracast.port}/listen/radio_marcel/radio.mp3";
                   extraConfig = ''

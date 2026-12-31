@@ -4,7 +4,7 @@
   services,
   ...
 }: {
-  imports = [./radio-bot ./live.nix ./webcam.nix];
+  imports = [./radio-bot ./live.nix ./visuals.nix ./webcam.nix];
 
   systemd.tmpfiles.rules = [
     "d /var/lib/azuracast 0755 1000 1000 -"
@@ -157,5 +157,9 @@
   services.resona = {
     enable = true;
     domain = "radio.marcel.cool";
+    logo = {
+      dark = ../jellyfin/branding/marcel-cool-fm.svg;
+      light = ../jellyfin/branding/marcel-cool-fm-navy.svg;
+    };
   };
 }

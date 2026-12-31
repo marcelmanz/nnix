@@ -41,8 +41,9 @@ Run on the laptop (AMD iGPU), with no display server:
 - First frame after 0.3s, with all 9795 presets in the playlist.
 - 20.8 fps on average over a few random presets, below the 30 needed.
 
-The last point is the main risk. mlab has a different iGPU and has not been
-measured.
+mlab is much faster: of 600 random presets the slowest ran at 35 fps and the
+median at 127. `presets.txt` holds the 366 that ran above 60 fps and were not
+too bright, dark or flat.
 
 `docs/todo/projectm-visuals` assumed the element was in gst-plugins-bad. It is
 not: it lives in `projectM-visualizer/gst-projectm`, which needs unreleased
@@ -135,7 +136,7 @@ presets turn almost white.
 2. `hosts/mlab/azuracast/visuals.py` (NEW)
    - Builds the pipeline with PyGObject and exits on any pipeline error, so
      mediamtx restarts it.
-   - Listens for ICY title tags on the bus and updates the card.
+   - Reads ICY title tags as they pass with the audio and updates the card.
    - Fills the SVG with escaped values, shortens long text and drives the fade
      through the `alpha` property of `gloverlay`.
    - `--benchmark <dir>`: renders each preset for a few seconds and prints its
@@ -182,13 +183,10 @@ the logo when a channel has no artwork.
 
 ## Open questions / assumptions
 
-- **Speed on mlab**: if the curated presets cannot hold 30 fps, render at 720p
-  and let `vapostproc` scale up.
-- **HLS into Jellyfin**: mediamtx serves low-latency HLS with audio as a
-  separate rendition. Assumed Jellyfin's ffmpeg reads it. Fallback: serve
-  MPEG-TS over HTTP behind a playlist, like `ccc-tv.py`.
-- **ICY tags**: assumed they reach the bus in step with the audio through
-  `decodebin`. Fallback: poll the API and delay by a fixed offset.
+- **Audio format**: `rtspclientsink` prefers LATM, which mediamtx cannot serve
+  as HLS, so the renderer disables that payloader.
+- **ICY tags**: they travel with the audio, so the card changes in step with
+  what is heard.
 - **Preset change**: assumed every 30s with a 3s blend, and not tied to songs.
 - **Fonts**: titles may hold Japanese or Cyrillic. The renderer needs a
   fontconfig with Noto fallbacks, since mediamtx runs without a user profile.
