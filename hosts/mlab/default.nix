@@ -64,6 +64,7 @@
     ./sway.nix
     ./syncthing.nix
     ./tagr.nix
+    ./terra-mater.nix
     ./tiktok-follow
     ./tv-mouse.nix
     ./uptime-kuma.nix
