@@ -46,6 +46,19 @@
       ExecStart = "${pkgs.python3}/bin/python3 ${./jellyfin/marcel-favorites.py}";
     };
   };
+  systemd.services.jellyfin-live-tv-default-tab = {
+    description = "Open Jellyfin Live TV on the Channels tab for every account";
+    after = ["jellyfin.service"];
+    startAt = "daily";
+    environment = {
+      JELLYFIN_URL = "http://127.0.0.1:${toString services.jellyfin.port}";
+      JELLYFIN_API_KEY_FILE = config.sops.secrets."jellyfin_api".path;
+    };
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.python3}/bin/python3 ${./jellyfin/live-tv-default-tab.py}";
+    };
+  };
   users.users.jellyfin.extraGroups = [
     "render"
     "video"
