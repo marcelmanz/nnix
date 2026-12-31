@@ -13,6 +13,7 @@ import time
 from collections import Counter, defaultdict, deque
 from datetime import datetime
 from itertools import pairwise
+from statistics import median
 
 NAVIDROME_DB = os.environ.get("NAVIDROME_DB", "/var/lib/navidrome/navidrome.db")
 STATE_FILE = os.environ.get("STATE_FILE", "/var/lib/azuracast-genre-flow/state.json")
@@ -59,13 +60,32 @@ def genre_family(genre):
     return None
 
 
-def track_family(genres, bpm):
+def tagged_family(genres):
     votes = Counter(filter(None, map(genre_family, genres)))
-    if votes:
-        return max(votes, key=lambda family: (votes[family], -FAMILIES.index(family)))
+    if not votes:
+        return None
+    return max(votes, key=lambda family: (votes[family], -FAMILIES.index(family)))
+
+
+def bpm_family(bpm):
     if bpm < 105:
         return "ambient"
     return "house" if bpm < 128 else "techno"
+
+
+def assign_families(tracks):
+    albums = defaultdict(list)
+    for track in tracks:
+        track["family"] = tagged_family(track["genres"])
+        albums[os.path.dirname(track["path"])].append(track)
+    for album in albums.values():
+        tagged = Counter(t["family"] for t in album if t["family"])
+        if tagged:
+            fallback = tagged.most_common(1)[0][0]
+        else:
+            fallback = bpm_family(median(t["bpm"] for t in album))
+        for track in album:
+            track["family"] = track["family"] or fallback
 
 
 def spread(groups, rng):
@@ -193,8 +213,8 @@ def load_tracks(playlist_id):
             "last_played": int(last_played),
             **tags.get(path, untagged),
         }
-        track["family"] = track_family(track["genres"], track["bpm"])
         tracks.append(track)
+    assign_families(tracks)
     return tracks
 
 
@@ -212,8 +232,14 @@ def self_check():
     assert genre_family("Dubstep") == "bass"
     assert genre_family("Dub") == "dub"
     assert genre_family("Electronic") is None
-    assert track_family([], 90) == "ambient"
-    assert track_family(["Electronic"], 140) == "techno"
+    album = [
+        {"path": "a/1", "genres": ["Jazz"], "bpm": 90},
+        {"path": "a/2", "genres": [], "bpm": 180},
+        {"path": "b/1", "genres": ["Electronic"], "bpm": 140},
+        {"path": "c/1", "genres": [], "bpm": 0},
+    ]
+    assign_families(album)
+    assert [t["family"] for t in album] == ["jazz", "jazz", "techno", "ambient"]
     assert {family for family, _ in GENRE_KEYWORDS} == set(FAMILIES)
 
     tracks = [
