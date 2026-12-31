@@ -59,6 +59,29 @@
       ExecStart = "${pkgs.python3}/bin/python3 ${./jellyfin/live-tv-default-tab.py}";
     };
   };
+  systemd.services.jellyfin-live-tv-guides = {
+    description = "Add Jellyfin's TV guides and reload its channels";
+    wantedBy = ["multi-user.target"];
+    after = ["jellyfin.service"];
+    restartTriggers = [./jellyfin/live-tv.m3u];
+    environment = {
+      JELLYFIN_URL = "http://127.0.0.1:${toString services.jellyfin.port}";
+      JELLYFIN_API_KEY_FILE = config.sops.secrets."jellyfin_api".path;
+      GUIDES = toString [
+        "https://www.tdtchannels.com/epg/TV.xml.gz"
+        "https://epgshare01.online/epgshare01/epg_ripper_UK1.xml.gz"
+        "http://127.0.0.1:8298/guide.xml"
+        "http://127.0.0.1:8299/guide.xml"
+      ];
+    };
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      Restart = "on-failure";
+      RestartSec = 15;
+      ExecStart = "${pkgs.python3}/bin/python3 ${./jellyfin/live-tv-guides.py}";
+    };
+  };
   users.users.jellyfin.extraGroups = [
     "render"
     "video"

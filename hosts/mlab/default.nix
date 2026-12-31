@@ -23,7 +23,6 @@
     ./ccc-tv.nix
     ./ddclient.nix
     ./dj-rekordbox.nix
-    ./ersatztv.nix
     ./filebrowser.nix
     ./flaresolverr.nix
     ./dropbox.nix
