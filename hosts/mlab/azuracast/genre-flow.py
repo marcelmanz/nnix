@@ -11,7 +11,7 @@ import subprocess
 import sys
 import time
 from collections import Counter, defaultdict, deque
-from datetime import datetime
+from datetime import datetime, timedelta
 from itertools import pairwise
 from statistics import median
 
@@ -27,8 +27,10 @@ OFF_HOURS_SET_CHANCE = 0.15
 
 # Airing order: neighbours should sound good next to each other, and the last leads to the first.
 DAY_FAMILIES = ["ambient", "dub", "jazz", "house"]
-NIGHT_FAMILIES = ["electro", "techno", "trance", "hard", "bass", "rock"]
-FAMILIES = DAY_FAMILIES + NIGHT_FAMILIES
+NIGHT_FAMILIES = ["electro", "techno", "trance", "hard", "bass"]
+# Shared out over the cycle: one short set every day and every night.
+SHARED_FAMILY = "rock"
+FAMILIES = [*DAY_FAMILIES, *NIGHT_FAMILIES, SHARED_FAMILY]
 
 # First match wins, so specific names go before the generic ones they contain.
 GENRE_KEYWORDS = [
@@ -144,23 +146,69 @@ def is_daytime(timestamp):
     return DAY_START_HOUR <= hour < NIGHT_START_HOUR
 
 
+def period_of(timestamp):
+    """Identify the day or night that contains the timestamp."""
+    shifted = datetime.fromtimestamp(timestamp) - timedelta(hours=DAY_START_HOUR)
+    return shifted.date(), is_daytime(timestamp)
+
+
+def period_end(timestamp):
+    now = datetime.fromtimestamp(timestamp)
+    hour = NIGHT_START_HOUR if is_daytime(timestamp) else DAY_START_HOUR
+    end = now.replace(hour=hour, minute=0, second=0, microsecond=0)
+    return (end if end > now else end + timedelta(days=1)).timestamp()
+
+
+def build_shared_sets(tracks, cycle_hours, rng):
+    if not tracks:
+        return deque()
+    by_artist = defaultdict(list)
+    for track in tracks:
+        by_artist[track["artist"]].append(track)
+    mixed = spread(by_artist.values(), rng)
+    count = min(len(mixed), max(1, round(cycle_hours / 12)))
+    chunks = (
+        mixed[i * len(mixed) // count : (i + 1) * len(mixed) // count]
+        for i in range(count)
+    )
+    return deque(
+        separate_artists(sorted(chunk, key=lambda t: t["bpm"])) for chunk in chunks
+    )
+
+
 def plan(tracks, start_family, start_time, rng):
-    day_tracks = [t for t in tracks if t["family"] in DAY_FAMILIES]
-    night_tracks = [t for t in tracks if t["family"] in NIGHT_FAMILIES]
+    queued = [t for t in tracks if t["queued"]]
+    day_tracks = [t for t in queued if t["family"] in DAY_FAMILIES]
+    night_tracks = [t for t in queued if t["family"] in NIGHT_FAMILIES]
+    shared = [t for t in tracks if t["family"] == SHARED_FAMILY]
     day_sets = deque(build_sets(day_tracks, DAY_FAMILIES, start_family, rng))
     night_sets = deque(build_sets(night_tracks, NIGHT_FAMILIES, start_family, rng))
+    cycle_hours = sum(t["length"] for t in queued) / 3600
+    shared_sets = build_shared_sets(
+        [t for t in shared if t["queued"]], cycle_hours, rng
+    )
+    served_periods = {period_of(t["last_played"]) for t in shared if t["last_played"]}
+    shared_due = {}
     ordered = []
     clock = start_time
     while day_sets or night_sets:
+        period = period_of(clock)
+        if period not in shared_due:
+            wait = rng.uniform(0.2, 0.7) * (period_end(clock) - clock)
+            shared_due[period] = clock + wait
         preferred, other = (
             (day_sets, night_sets) if is_daytime(clock) else (night_sets, day_sets)
         )
-        if ordered and other and rng.random() < OFF_HOURS_SET_CHANCE:
-            preferred = other
-        chunk = (preferred or other).popleft()
+        if shared_sets and period not in served_periods and clock >= shared_due[period]:
+            chunk = shared_sets.popleft()
+            served_periods.add(period)
+        else:
+            if ordered and other and rng.random() < OFF_HOURS_SET_CHANCE:
+                preferred = other
+            chunk = (preferred or other).popleft()
         ordered += chunk
         clock += sum(t["length"] for t in chunk)
-    return ordered
+    return ordered + [t for chunk in shared_sets for t in chunk]
 
 
 def sql(statements):
@@ -248,6 +296,8 @@ def self_check():
             "artist": str(i % 11),
             "bpm": i % 60 + 90,
             "length": 330,
+            "queued": True,
+            "last_played": 0,
             "family": FAMILIES[i % 10],
         }
         for i in range(700)
@@ -295,10 +345,9 @@ def main():
     if not dry_run and read_state() == state:
         return
 
-    queued = [t for t in tracks if t["queued"]]
-    if not queued:
+    if not any(t["queued"] for t in tracks):
         return
-    ordered = plan(queued, latest["family"], start_time, random.Random())
+    ordered = plan(tracks, latest["family"], start_time, random.Random())
 
     if dry_run:
         clock = start_time
