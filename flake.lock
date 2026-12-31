@@ -1098,11 +1098,11 @@
     },
     "resona": {
       "locked": {
-        "lastModified": 1798738516,
-        "narHash": "sha256-AR3qFCwRlqcedxjjYzm2uaAMPtMnflS9DieJ2muiVk4=",
+        "lastModified": 1798744319,
+        "narHash": "sha256-4gkVhtZjUpxxLmLRgn7Gxs0LdLEQuExKnGhWhIEpHms=",
         "ref": "refs/heads/main",
-        "rev": "acff8c61a063ec3db55b3e0b57d82830b046d4a3",
-        "revCount": 51,
+        "rev": "c52c91674bbbe49849c602e46596bf483e937a48",
+        "revCount": 54,
         "type": "git",
         "url": "https://codeberg.org/marcelmanz/resona"
       },
