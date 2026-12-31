@@ -23,14 +23,14 @@ gi.require_version("Gst", "1.0")
 from gi.repository import GLib, GLibUnix, Gst
 
 AZURACAST_URL = os.environ["AZURACAST_URL"]
-STREAM_URL = f"{AZURACAST_URL}/listen/radio_marcel/radio.mp3"
+STREAM_URL = f"{AZURACAST_URL}/listen/radio_marcel/radio-320.mp3"
 NOW_PLAYING_URL = f"{AZURACAST_URL}/api/nowplaying/radio_marcel"
 PRESETS = os.environ["PRESETS"]
 TEXTURES = os.environ["TEXTURES"]
 CARD_TEMPLATE = string.Template(Path(os.environ["CARD_TEMPLATE"]).read_text())
 LOGO = os.environ["LOGO"]
 
-WIDTH, HEIGHT, FPS = 1920, 1080, 30
+WIDTH, HEIGHT, FPS = 1920, 1080, 60
 CARD_HEIGHT = 380
 LOGO_WIDTH = 260
 LOGO_MARGIN = 90
@@ -42,7 +42,7 @@ CARD_DIM_ALPHA = 0.7
 LOOKUP_ATTEMPTS = 4
 MAX_GENRES = 3
 BENCHMARK_WARMUP_FRAMES = 5
-BENCHMARK_FRAMES = 45
+BENCHMARK_FRAMES = 90
 BENCHMARK_LOAD_SECONDS = 10
 
 
@@ -201,6 +201,9 @@ def projectm(preset, seconds):
 
 
 AUDIO = "audioconvert ! audioresample ! audio/x-raw,format=F32LE,rate=44100,channels=2"
+VIDEO_ENCODER = (
+    f"vapostproc ! queue ! vah264lpenc bitrate=15000 key-int-max={FPS} b-frames=0"
+)
 QUEUE = "queue max-size-buffers=0 max-size-bytes=0 max-size-time=4000000000"
 
 
@@ -217,10 +220,9 @@ def broadcast_pipeline(directory, sink):
             ! gloverlay name=card location="{blank}" offset-y={HEIGHT - CARD_HEIGHT} alpha=0
             ! gloverlay location="{logo}" offset-x={WIDTH - LOGO_WIDTH - LOGO_MARGIN} offset-y=54
             ! glcolorconvert ! video/x-raw(memory:GLMemory),format=NV12
-            ! gldownload ! video/x-raw,format=NV12 ! queue
-            ! vapostproc ! vah264enc bitrate=6000 key-int-max={FPS} b-frames=0
+            ! gldownload ! video/x-raw,format=NV12 ! queue ! {VIDEO_ENCODER}
             ! h264parse ! queue ! sink.
-        audio. ! {QUEUE} ! audioconvert ! avenc_aac bitrate=160000 ! aacparse ! queue ! sink.
+        audio. ! {QUEUE} ! audioconvert ! avenc_aac bitrate=320000 ! aacparse ! queue ! sink.
         {sink}
     """)
 
@@ -273,7 +275,8 @@ def benchmark_preset(preset):
         f" ! {projectm(preset, 0)} ! glcolorconvert"
         " ! video/x-raw(memory:GLMemory),format=NV12"
         " ! gldownload ! video/x-raw,format=NV12"
-        " ! appsink name=frames sync=false max-buffers=2"
+        " ! tee name=frame ! queue ! appsink name=frames sync=false max-buffers=2"
+        f" frame. ! queue ! {VIDEO_ENCODER} ! fakesink sync=false"
     )
     frames = pipeline.get_by_name("frames")
     pipeline.set_state(Gst.State.PLAYING)

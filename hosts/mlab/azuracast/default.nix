@@ -85,6 +85,14 @@
             fi
           fi
 
+          # Source of the TV channel (visuals.nix), hidden from the public page.
+          if [ "$(mysql "SELECT COUNT(*) FROM station_mounts WHERE station_id=$SID AND name='/radio-320.mp3';")" = "0" ]; then
+            if mysql "INSERT INTO station_mounts (station_id, name, display_name, is_default, enable_autodj, autodj_format, autodj_bitrate, is_public, is_visible_on_public_pages, listeners_unique, listeners_total, max_listener_duration) VALUES ($SID, '/radio-320.mp3', 'MP3 320k', 0, 1, 'mp3', 320, 0, 0, 0, 0, 0);"; then
+              RADIO_CHANGED=1
+              echo "azuracast-settings: added the 320k mount"
+            fi
+          fi
+
           if [ "$RADIO_CHANGED" = "1" ]; then
             podman exec azuracast azuracast_cli azuracast:radio:restart radio_marcel 2>/dev/null \
               && echo "azuracast-settings: radio restarted"
