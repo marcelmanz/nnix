@@ -90,6 +90,7 @@
     environment = {
       JELLYFIN_URL = "http://127.0.0.1:${toString services.jellyfin.port}";
       JELLYFIN_API_KEY_FILE = config.sops.secrets."jellyfin_api".path;
+      ARTWORK_FILE = "${./jellyfin/live-tv-backdrops.json}";
     };
     serviceConfig = {
       Type = "oneshot";
